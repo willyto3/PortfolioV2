@@ -61,7 +61,6 @@ export const experiencia = [
     ],
     jefe: '[nombre retirado] – Teléfono: [telefono retirado]',
   },
-  ,
   {
     image: 'OTI.jpg',
     alt: 'Imagen Corporativa OTI',
@@ -77,7 +76,6 @@ export const experiencia = [
     ],
     jefe: '[nombre retirado] – Teléfono: [telefono retirado]',
   },
-  ,
   {
     image: 'BV.jpg',
     alt: 'Imagen Corporativa BV',
