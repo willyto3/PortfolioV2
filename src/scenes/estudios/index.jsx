@@ -1,60 +1,79 @@
-// ? IMPORTACION DE COMPONENTES DE DISEÑO
-import Grid from '@mui/material/Grid'
 import Box from '@mui/material/Box'
-import Typography from '@mui/material/Typography'
+import { Grid, Paper, Typography, useTheme } from '@mui/material'
 
-// Importacion de Componentes
-import Herramientas from './Herramientas'
 import CardEstudio from './CardEstudio'
+
+import { t } from '../../locales'
+
+const formales = t.estudios.tarjetas.filter(c => c.tipo === 'formal')
+const cortos   = t.estudios.tarjetas.filter(c => c.tipo === 'corto')
+
+const SeccionEstudios = ({ titulo, tarjetas }) => {
+  const theme = useTheme()
+  const primary = theme.palette.primary.main
+
+  return (
+    <Grid size={{ xs: 10 }}>
+      <Box display='flex' alignItems='stretch' gap='1rem'>
+
+        {/* Título vertical + línea */}
+        <Box display='flex' alignItems='center' gap='0.75rem' flexShrink={0}>
+          <Typography
+            variant='h3'
+            color='primary'
+            sx={{
+              writingMode: 'vertical-rl',
+              transform: 'rotate(180deg)',
+              letterSpacing: '0.1em',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            {titulo}
+          </Typography>
+          <Box sx={{ borderLeft: `3px solid ${primary}`, alignSelf: 'stretch' }} />
+        </Box>
+
+        {/* Cards */}
+        <Grid container gap='1rem' flex={1}>
+          {tarjetas.map(card => (
+            <Grid size={{ xs: 12, lg: 5.8 }} key={card.institucion + card.fecha} sx={{ display: 'flex' }}>
+              <CardEstudio
+                institucion={card.institucion}
+                fecha={card.fecha}
+                estudio={card.estudio}
+                fondo={card.fondo}
+                grado={card.grado}
+                descripcion={card.descripcion}
+                tesis={card.tesis}
+                logros={card.logros}
+                habilidades={card.habilidades}
+                duracion={card.duracion}
+                certificado={card.certificado}
+              />
+            </Grid>
+          ))}
+        </Grid>
+
+      </Box>
+    </Grid>
+  )
+}
 
 const Estudios = () => {
   return (
-    <Box mt='1rem' maxWidth='1800px' alignItems='center'>
-      <Grid container>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Typography variant='h2'>Mis Estudios</Typography>
-
-          <CardEstudio
-            institucion='Universidad Isabel I'
-            fecha='Madrid España - 2020'
-            estudio='Project Management'
-            fondo='isabel.png'
-            grado='Maestria'
-          />
-          <CardEstudio
-            institucion='Universidad del Atlantico'
-            fecha='Barranquilla - 2007'
-            estudio='Ingeniería Química'
-            fondo='ua.png'
-            grado='Pregrado'
-          />
-          <CardEstudio
-            institucion='Servicio Nacional de Aprendizaje - SENA'
-            fecha='Bogota - 2018'
-            estudio='Gestión en Laboratorios de Ensayo y Calibración - Norma ISO/IEC 17025'
-            fondo='sena.png'
-            grado='Especialización Técnica'
-          />
-          <CardEstudio
-            institucion='Universidad del Norte'
-            fecha='Barranquilla - 2021'
-            estudio='Desarrollo de Software'
-            fondo='uninorte.jpg'
-            grado='Curso'
-          />
-          <CardEstudio
-            institucion='Servicio Nacional de Aprendizaje - SENA'
-            fecha='Bogota - 2016'
-            estudio='Manejo de Herramientas : Microsoft Excel'
-            fondo='sena.png'
-            grado='Curso'
-          />
-        </Grid>
-        <Grid size={{ xs: 12, md: 6 }}>
-          <Herramientas />
-        </Grid>
+    <Paper elevation={0} sx={{ backgroundColor: 'transparent' }}>
+      <Grid
+        container
+        mt='2rem'
+        mb='2rem'
+        alignContent='center'
+        justifyContent='center'
+        gap='2rem'
+      >
+        <SeccionEstudios titulo={t.estudios.tituloFormales} tarjetas={formales} />
+        <SeccionEstudios titulo={t.estudios.tituloCortos}   tarjetas={cortos} />
       </Grid>
-    </Box>
+    </Paper>
   )
 }
 export default Estudios
