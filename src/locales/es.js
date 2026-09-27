@@ -62,7 +62,6 @@ export const es = {
     labels: {
       contratante: 'Empresa contratante',
       servicioPara: 'Servicio para',
-      jefe: 'Jefe inmediato',
       logoCliente: 'Logo del cliente',
     },
   },
@@ -88,7 +87,6 @@ export const es = {
         'Coordinar auditorías, inspecciones y planes de mejora en sistemas de medición.',
         'Elaborar reportes técnicos y tableros de control para seguimiento gerencial.',
       ],
-      jefe: '[nombre retirado] - Teléfono [telefono retirado]',
     },
     {
       image: 'copco.jpg',
@@ -102,7 +100,6 @@ export const es = {
       fecha: 'Diciembre 2023 - Diciembre 2024',
       lugar: 'Misión Temporal en Ecopetrol S.A. - Bogotá D.C.',
       actividades: actividadesEcopetrolDigital,
-      jefe: '[nombre retirado] - Teléfono [telefono retirado]',
     },
     {
       image: 'sinmediatas.png',
@@ -116,7 +113,6 @@ export const es = {
       fecha: 'Agosto 2023 - Noviembre 2023',
       lugar: 'Bogotá D.C., Colombia',
       actividades: actividadesEcopetrolDigital,
-      jefe: '[nombre retirado] - Teléfono [telefono retirado]',
     },
     {
       image: 'SGS.png',
@@ -134,7 +130,6 @@ export const es = {
         'Desarrollar el programa Balance para calcular los balances diarios y mensuales.',
         'Desarrollar el programa LabCal para realizar los cálculos de los análisis.',
       ],
-      jefe: '[nombre retirado] - Teléfono [telefono retirado]',
     },
     {
       image: 'Intertek.png',
@@ -152,7 +147,6 @@ export const es = {
         'Implementar estrategias para el desarrollo y seguimiento de indicadores corporativos y desempeño laboral.',
         'Desarrollar el programa Nómina para calcular los recargos y horas extras.',
       ],
-      jefe: '[nombre retirado] - Teléfono [telefono retirado]',
     },
     {
       image: 'OTI.jpg',
@@ -167,7 +161,6 @@ export const es = {
         'Implementar y mantener la Norma ISO 17025:2017.',
         'Desarrollar el programa Analito para realizar los cálculos de los análisis y balances diarios y mensuales.',
       ],
-      jefe: '[nombre retirado] - Teléfono [telefono retirado]',
     },
     {
       image: 'BV.jpg',
@@ -183,7 +176,6 @@ export const es = {
         'Implementar y mantener la Norma ISO 17025:2017.',
         'Realizar las inspecciones de volúmenes en buques tanque.',
       ],
-      jefe: '[nombre retirado] - Teléfono [telefono retirado]',
     },
   ],
 
