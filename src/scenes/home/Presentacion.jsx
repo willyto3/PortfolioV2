@@ -6,6 +6,7 @@ import { Link as RouterLink } from 'react-router-dom'
 import { RotadorRoles } from './RotadorRoles'
 
 import { useT } from '../../locales/useT'
+import TextoFijo from '../../components/TextoFijo'
 
 const Presentacion = () => {
   const t = useT()
@@ -15,7 +16,7 @@ const Presentacion = () => {
   return (
     <Box sx={{ textAlign: { xs: 'center', md: 'left' } }}>
       <Typography variant='h2' component='p' color='text.secondary' sx={{ m: 0 }}>
-        {t.home.saludo}
+        <TextoFijo texto={loc => loc.home.saludo} />
       </Typography>
 
       <Typography
@@ -86,7 +87,7 @@ const Presentacion = () => {
           to='/experiencia'
           endIcon={<ArrowForwardIcon />}
         >
-          {t.home.cta.experiencia}
+          <TextoFijo texto={loc => loc.home.cta.experiencia} align='center' />
         </Button>
 
         <Button
@@ -103,7 +104,7 @@ const Presentacion = () => {
           // limite de un control. A opacidad plena sube a 5.18 y 6.81.
           sx={{ borderColor: primary }}
         >
-          {t.home.cta.contactar}
+          <TextoFijo texto={loc => loc.home.cta.contactar} align='center' />
         </Button>
       </Box>
 
@@ -114,10 +115,12 @@ const Presentacion = () => {
         mt='1.5rem'
         justifyContent={{ xs: 'center', md: 'flex-start' }}
       >
-        {t.home.habilidades.map(habilidad => (
+        {/* Cada chip con el ancho de su texto mas largo: asi la fila parte
+            en el mismo sitio en los dos idiomas. */}
+        {t.home.habilidades.map((habilidad, i) => (
           <Chip
             key={habilidad}
-            label={habilidad}
+            label={<TextoFijo texto={loc => loc.home.habilidades[i]} align='center' />}
             size='small'
             sx={{
               border: `1px solid ${primary}`,
