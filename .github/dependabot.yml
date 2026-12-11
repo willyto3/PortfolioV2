@@ -1,0 +1,30 @@
+# Dependabot revisa cada lunes si hay versiones nuevas y abre PRs.
+# Las menores y parches van agrupados en un solo PR para no llenar el repo.
+# Las correcciones de seguridad llegan aparte en cuanto salen, si en
+# Settings estan activas las alertas y las actualizaciones de seguridad.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: America/Bogota
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    groups:
+      menores-y-parches:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "07:00"
+      timezone: America/Bogota
+    commit-message:
+      prefix: "chore(ci)"
