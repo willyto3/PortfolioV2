@@ -67,40 +67,56 @@ export function RotadorRoles() {
   // derivado, no un efecto: pausado y menosMovimiento mandan sobre visible.
   const mostrar = visible || pausado || menosMovimiento
 
+  // Estilo comun del rol visible y de las copias ocultas que reservan el alto:
+  // si difieren en algo, la reserva deja de medir lo mismo que se ve.
+  const estiloRol = {
+    color: primary,
+    lineHeight: 1.2,
+    m: 0,
+    gridArea: '1 / 1',
+    textAlign: { xs: 'center', md: 'left' },
+  }
+
   return (
     <Box
-      // A 320-360px los roles mas largos ocupan dos lineas y los cortos una,
-      // asi que la caja pasaba de 36 a 56px cada cinco segundos y arrastraba
-      // la bio y los chips. Se reservan las dos lineas: 48px de texto mas los
-      // 8px de py, que con box-sizing: border-box cuentan dentro del minimo.
-      // El rol de una linea se centra en ese alto reservado: pegado arriba
-      // dejaba todo el hueco entre el rol y la bio.
+      // Todos los roles se apilan en la misma celda de la grilla: los que no
+      // se ven quedan con visibility hidden, asi que la caja siempre mide lo
+      // que mide el rol mas largo a ese ancho, sea una linea o dos. Antes se
+      // reservaba un alto fijo (52px), y a unos 960px de ventana, con la foto
+      // al lado, "Automatizacion e Inteligencia de Datos" ocupaba dos lineas
+      // (unos 80px) y la bio y los botones brincaban cada cinco segundos.
       sx={{
         py: '0.25rem',
-        minHeight: { xs: '3.5rem', md: '3.25rem' },
-        display: 'flex',
+        display: 'grid',
         alignItems: 'center',
-        justifyContent: { xs: 'center', md: 'flex-start' },
       }}
       onMouseEnter={() => setPausado(true)}
       onMouseLeave={() => setPausado(false)}
       onFocus={() => setPausado(true)}
       onBlur={() => setPausado(false)}
     >
+      {items.map((rol, i) =>
+        i === indiceSeguro ? null : (
+          <Typography
+            key={rol}
+            variant='h2'
+            component='p'
+            aria-hidden='true'
+            fontSize='clamp(1.25rem, 3.5vw, 2.5rem)'
+            fontWeight='bold'
+            sx={{ ...estiloRol, visibility: 'hidden' }}
+          >
+            {rol}
+          </Typography>
+        ),
+      )}
       <Fade in={mostrar} timeout={menosMovimiento ? 0 : FADE_MS}>
         <Typography
           variant='h2'
           component='p'
           fontSize='clamp(1.25rem, 3.5vw, 2.5rem)'
           fontWeight='bold'
-          sx={{
-            color: primary,
-            lineHeight: 1.2,
-            m: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: { xs: 'center', md: 'flex-start' },
-          }}
+          sx={estiloRol}
         >
           {items[indiceSeguro]}
         </Typography>
