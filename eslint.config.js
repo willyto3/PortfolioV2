@@ -1,10 +1,13 @@
 import js from '@eslint/js'
-import react from 'eslint-plugin-react'
+import eslintReact from '@eslint-react/eslint-plugin'
 import reactHooks from 'eslint-plugin-react-hooks'
 import globals from 'globals'
 
 export default [
   { ignores: ['dist', 'node_modules'] },
+  // @eslint-react reemplaza a eslint-plugin-react, que no funciona con eslint 10.
+  // Las variables usadas solo en JSX ya las reconoce eslint 10 sin plugin.
+  { files: ['**/*.{js,jsx,mjs}'], ...eslintReact.configs.recommended },
   {
     files: ['**/*.{js,jsx,mjs}'],
     languageOptions: {
@@ -19,18 +22,11 @@ export default [
       },
     },
     plugins: {
-      react,
       'react-hooks': reactHooks,
-    },
-    settings: {
-      react: { version: 'detect' },
     },
     rules: {
       ...js.configs.recommended.rules,
-      ...react.configs.flat.recommended.rules,
       ...reactHooks.configs.recommended.rules,
-      'react/react-in-jsx-scope': 'off',
-      'react/prop-types': 'off',
       'no-unused-vars': ['warn', { argsIgnorePattern: '^_', varsIgnorePattern: '^_' }],
     },
   },
