@@ -12,6 +12,7 @@ import Recorrido from '../components/Recorrido'
 // ? IMPORTACION DE MODULOS
 import { useCVStore } from '../store/store'
 import { useMetadatosRuta } from '../hooks/useMetadatosRuta'
+import { useTransicionIdioma } from '../hooks/useTransicionIdioma'
 import { useT } from '../locales/useT'
 // Importacion de Componentes
 
@@ -22,6 +23,8 @@ const LayoutPublic = () => {
   const theme = useMemo(() => createTheme(themeSettings(mode)), [mode])
   // title, description, canonical, og:* y <html lang> segun la ruta y el idioma
   useMetadatosRuta()
+  // Fundido corto del texto al cambiar de idioma
+  useTransicionIdioma()
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
