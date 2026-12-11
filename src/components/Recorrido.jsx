@@ -6,6 +6,7 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import { useTheme } from '@mui/material'
 import { useT } from '../locales/useT'
+import TextoFijo from './TextoFijo'
 
 // Botones al pie de cada pagina para recorrer el portafolio en el orden del
 // menu. Inicio ya trae su propio boton hacia Experiencia, asi que aqui se
@@ -42,7 +43,7 @@ const Recorrido = () => {
         // Borde a opacidad plena: el 50% de MUI no llega al 3:1 de WCAG 1.4.11
         sx={{ borderColor: theme.palette.primary.main }}
       >
-        {textos.anterior}: {anterior.label}
+        <TextoFijo texto={loc => `${loc.nav.recorrido.anterior}: ${loc.nav.items[i - 1].label}`} align='center' />
       </Button>
 
       {siguiente ? (
@@ -53,7 +54,7 @@ const Recorrido = () => {
           to={siguiente.ruta}
           endIcon={<ArrowForwardIcon />}
         >
-          {textos.siguiente}: {siguiente.label}
+          <TextoFijo texto={loc => `${loc.nav.recorrido.siguiente}: ${loc.nav.items[i + 1].label}`} align='center' />
         </Button>
       ) : (
         <Button
@@ -66,7 +67,7 @@ const Recorrido = () => {
           aria-label={t.home.cta.contactarAria}
           startIcon={<WhatsAppIcon />}
         >
-          {t.home.cta.contactar}
+          <TextoFijo texto={loc => loc.home.cta.contactar} align='center' />
         </Button>
       )}
     </Box>

@@ -3,6 +3,7 @@ import { Box, Grid, Typography, useTheme } from '@mui/material'
 import CardExperiencia from './CardExperiencia'
 
 import { useT } from '../../locales/useT'
+import TextoFijo from '../../components/TextoFijo'
 
 const Experiencia = () => {
   const t = useT()
@@ -18,7 +19,7 @@ const Experiencia = () => {
         textAlign='center'
         sx={{ color: primary, mb: { xs: '1rem', md: '1.5rem' } }}
       >
-        {t.experienciaUI.titulo}
+        <TextoFijo texto={loc => loc.experienciaUI.titulo} align='center' />
       </Typography>
 
       <Grid

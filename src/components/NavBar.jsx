@@ -22,6 +22,7 @@ import { Link as RouterLink, useLocation } from 'react-router-dom'
 
 import { useCVStore } from '../store/store'
 import { useT } from '../locales/useT'
+import TextoFijo from './TextoFijo'
 
 const drawerWidth = 280
 
@@ -242,7 +243,9 @@ const NavBar = () => {
           aria-label={t.nav.aria.navegacion}
           sx={{ display: { xs: 'none', lg: 'flex' }, alignSelf: 'stretch' }}
         >
-          {t.nav.items.map(item => {
+          {/* Cada enlace reserva el ancho de su nombre mas largo entre los
+              idiomas: sin eso el menu entero se corria al cambiar de idioma. */}
+          {t.nav.items.map((item, i) => {
             const activo = location.pathname === item.ruta
             return (
               <Box
@@ -266,7 +269,7 @@ const NavBar = () => {
                   '&:hover': { color: principal },
                 }}
               >
-                {item.label}
+                <TextoFijo texto={loc => loc.nav.items[i].label} align='center' />
               </Box>
             )
           })}
