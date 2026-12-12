@@ -11,15 +11,16 @@ const Error404 = () => {
 
   return (
     <Box
-      display='flex'
-      flexDirection='column'
-      alignItems='center'
-      justifyContent='center'
-      textAlign='center'
-      flexGrow={1}
-      px='2rem'
-      py='4rem'
-    >
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        textAlign: 'center',
+        flexGrow: 1,
+        px: '2rem',
+        py: '4rem'
+      }}>
       <Typography
         variant='h1'
         color='primary'
@@ -28,11 +29,20 @@ const Error404 = () => {
         404
       </Typography>
 
-      <Typography variant='h2' mt='1rem'>
+      <Typography variant='h2' sx={{
+        mt: '1rem'
+      }}>
         {t.error404.subtitulo}
       </Typography>
 
-      <Typography variant='h4' component='p' color='text.secondary' mt='1rem' maxWidth='480px'>
+      <Typography
+        variant='h4'
+        component='p'
+        sx={{
+          color: 'text.secondary',
+          mt: '1rem',
+          maxWidth: '480px'
+        }}>
         {t.error404.descripcion}
       </Typography>
 

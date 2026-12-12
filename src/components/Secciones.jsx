@@ -17,13 +17,24 @@ const Seccion = ({ titulo, items, Tarjeta, getKey, anchoTarjeta }) => {
 
   return (
     <Grid size={{ xs: 10 }}>
-      <Box display='flex' flexDirection={{ xs: 'column', lg: 'row' }} alignItems={{ xs: 'flex-start', lg: 'stretch' }} gap='1rem'>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: { xs: 'column', lg: 'row' },
+          alignItems: { xs: 'flex-start', lg: 'stretch' },
+          gap: '1rem'
+        }}>
 
         {/* Título + línea */}
-        <Box display='flex' alignItems='center' gap='0.75rem' flexShrink={0}
-          flexDirection={{ xs: 'column', lg: 'row' }}
-          width={{ xs: '100%', lg: 'auto' }}
-        >
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '0.75rem',
+            flexShrink: 0,
+            flexDirection: { xs: 'column', lg: 'row' },
+            width: { xs: '100%', lg: 'auto' }
+          }}>
           <Typography
             variant='h3'
             component='h2'
@@ -48,7 +59,13 @@ const Seccion = ({ titulo, items, Tarjeta, getKey, anchoTarjeta }) => {
         {/* Cards. Por debajo de lg la seccion es una columna con alignItems
             flex-start, y sin alignSelf la rejilla tomaba el ancho de su
             contenido: en tablet cada seccion quedaba de un ancho distinto. */}
-        <Grid container gap='1rem' flex={1} alignSelf='stretch'>
+        <Grid
+          container
+          sx={{
+            gap: '1rem',
+            flex: 1,
+            alignSelf: 'stretch'
+          }}>
           {items.map(item => (
             <Grid size={anchoTarjeta} key={getKey(item)} sx={{ display: 'flex' }}>
               <Tarjeta {...item} />
@@ -88,12 +105,13 @@ const Secciones = ({ titulo, grupos, Tarjeta, getKey, anchoTarjeta = { xs: 12, l
     </Typography>
     <Grid
       container
-      mt='2rem'
-      mb='2rem'
-      alignContent='center'
-      justifyContent='center'
-      gap='2rem'
-    >
+      sx={{
+        mt: '2rem',
+        mb: '2rem',
+        alignContent: 'center',
+        justifyContent: 'center',
+        gap: '2rem'
+      }}>
       {grupos.map(({ titulo, items }) => (
         <Seccion
           key={titulo}

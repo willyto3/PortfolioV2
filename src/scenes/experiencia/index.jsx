@@ -15,19 +15,22 @@ const Experiencia = () => {
       <Typography
         variant='h2'
         component='h1'
-        fontWeight='bold'
-        textAlign='center'
-        sx={{ color: primary, mb: { xs: '1rem', md: '1.5rem' } }}
-      >
+        sx={{
+          fontWeight: 'bold',
+          textAlign: 'center',
+          color: primary,
+          mb: { xs: '1rem', md: '1.5rem' }
+        }}>
         <TextoFijo texto={loc => loc.experienciaUI.titulo} align='center' />
       </Typography>
 
       <Grid
         container
         spacing={2}
-        alignContent='center'
-        justifyContent='center'
-      >
+        sx={{
+          alignContent: 'center',
+          justifyContent: 'center'
+        }}>
         {t.experiencia.map(card => (
           <Grid
             size={{ xs: 12, lg: 6 }}

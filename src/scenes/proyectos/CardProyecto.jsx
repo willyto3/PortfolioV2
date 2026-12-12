@@ -31,16 +31,23 @@ const CardProyecto = ({ nombre, lugar, imagen, descripcion, tecnologias, url }) 
       {/* Igual que Experiencia, Estudios y Herramientas: desde sm la cabecera
           es una fila (icono, nombre y lugar) y el resto va debajo a todo el
           ancho. En movil todo se apila. */}
-      <Box display='flex' flexDirection={{ xs: 'column', sm: 'row' }} alignItems={{ sm: 'center' }} gap={{ sm: '0.5rem' }}>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: { xs: 'column', sm: 'row' },
+          alignItems: { sm: 'center' },
+          gap: { sm: '0.5rem' }
+        }}>
         <Box
-          width={{ xs: '100%', sm: '7rem', md: '8rem' }}
-          height={{ xs: '7rem', sm: 'auto' }}
-          display='flex'
-          justifyContent='center'
-          alignItems='center'
-          flexShrink={0}
-          p={{ xs: '0.5rem', sm: '0.75rem' }}
-        >
+          sx={{
+            width: { xs: '100%', sm: '7rem', md: '8rem' },
+            height: { xs: '7rem', sm: 'auto' },
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            flexShrink: 0,
+            p: { xs: '0.5rem', sm: '0.75rem' }
+          }}>
           {/* Los iconos de proyecto son transparentes y de color medio, asi
               que se leen en los dos modos sin placa clara. */}
           <CardMedia
@@ -58,15 +65,34 @@ const CardProyecto = ({ nombre, lugar, imagen, descripcion, tecnologias, url }) 
           />
         </Box>
 
-        <Box flex={1} minWidth={0} px={{ xs: '1rem', sm: 0 }}>
-          <Typography variant='h2' component='h3' fontSize='clamp(1.2rem, 2.5vw, 2rem)' color='primary'>
+        <Box
+          sx={{
+            flex: 1,
+            minWidth: 0,
+            px: { xs: '1rem', sm: 0 }
+          }}>
+          <Typography variant='h2' component='h3' color='primary' sx={{
+            fontSize: 'clamp(1.2rem, 2.5vw, 2rem)'
+          }}>
             {nombre}
           </Typography>
 
           {lugar && (
-            <Box display='flex' alignItems='flex-start' gap='6px' color='text.secondary' mt='0.25rem'>
+            <Box
+              sx={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '6px',
+                color: 'text.secondary',
+                mt: '0.25rem'
+              }}>
               <BusinessOutlinedIcon fontSize='small' sx={{ mt: '2px', flexShrink: 0 }} />
-              <Typography component='p' fontSize='clamp(0.85rem, 1.3vw, 1rem)' lineHeight={1.5}>
+              <Typography
+                component='p'
+                sx={{
+                  fontSize: 'clamp(0.85rem, 1.3vw, 1rem)',
+                  lineHeight: 1.5
+                }}>
                 {lugar}
               </Typography>
             </Box>
@@ -75,7 +101,9 @@ const CardProyecto = ({ nombre, lugar, imagen, descripcion, tecnologias, url }) 
       </Box>
 
       <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.5rem', pt: '0.75rem', '&:last-child': { pb: '0.5rem' } }}>
-        <Typography variant='h4' component='p' fontSize='clamp(0.85rem, 1.5vw, 1.15rem)'>
+        <Typography variant='h4' component='p' sx={{
+          fontSize: 'clamp(0.85rem, 1.5vw, 1.15rem)'
+        }}>
           {descripcion}
         </Typography>
 
@@ -97,7 +125,14 @@ const CardProyecto = ({ nombre, lugar, imagen, descripcion, tecnologias, url }) 
         )}
 
         {tecnologias?.length > 0 && (
-          <Box display='flex' flexWrap='wrap' gap='0.4rem' mt='auto' pt='0.5rem'>
+          <Box
+            sx={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.4rem',
+              mt: 'auto',
+              pt: '0.5rem'
+            }}>
             {tecnologias.map(tec => (
               <Chip
                 key={tec}

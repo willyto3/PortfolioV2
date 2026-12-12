@@ -94,7 +94,14 @@ const Footer = () => {
       }}
     >
       {/* Contacto: en movil solo el icono, el texto entra a partir de sm */}
-      <Box display='flex' alignItems='center' alignSelf='stretch' gap={{ xs: 0, sm: 2 }} minWidth={0}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          alignSelf: 'stretch',
+          gap: { xs: 0, sm: 2 },
+          minWidth: 0
+        }}>
         {contactos.map(({ key, icon: Icon, href, label, aria }) => (
           <Box
             key={key}
@@ -119,16 +126,22 @@ const Footer = () => {
             <Typography
               component='span'
               noWrap
-              fontSize='0.85rem'
-              sx={{ display: { xs: 'none', sm: 'inline' } }}
-            >
+              sx={{
+                fontSize: '0.85rem',
+                display: { xs: 'none', sm: 'inline' }
+              }}>
               {label}
             </Typography>
           </Box>
         ))}
       </Box>
 
-      <Box display='flex' alignItems='center' flexShrink={0}>
+      <Box
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          flexShrink: 0
+        }}>
         {redes.map(({ key, icon: Icon, url, hover, aria }) => (
           <IconButton
             key={key}

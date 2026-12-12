@@ -15,16 +15,25 @@ const Presentacion = () => {
 
   return (
     <Box sx={{ textAlign: { xs: 'center', md: 'left' } }}>
-      <Typography variant='h2' component='p' color='text.secondary' sx={{ m: 0 }}>
+      <Typography
+        variant='h2'
+        component='p'
+        sx={{
+          color: 'text.secondary',
+          m: 0
+        }}>
         <TextoFijo texto={loc => loc.home.saludo} />
       </Typography>
 
       <Typography
         variant='h1'
         component='h1'
-        fontWeight='bold'
-        sx={{ color: 'text.primary', lineHeight: 1.1, m: 0 }}
-      >
+        sx={{
+          fontWeight: 'bold',
+          color: 'text.primary',
+          lineHeight: 1.1,
+          m: 0
+        }}>
         {t.home.nombre}
       </Typography>
 
@@ -74,12 +83,13 @@ const Presentacion = () => {
       {/* La portada terminaba sin nada que pulsar. El solido marca el camino
           que interesa a un reclutador; el de borde abre el canal de contacto. */}
       <Box
-        display='flex'
-        flexWrap='wrap'
-        gap='0.75rem'
-        mt='1.5rem'
-        justifyContent={{ xs: 'center', md: 'flex-start' }}
-      >
+        sx={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '0.75rem',
+          mt: '1.5rem',
+          justifyContent: { xs: 'center', md: 'flex-start' }
+        }}>
         <Button
           variant='contained'
           size='large'
@@ -109,12 +119,13 @@ const Presentacion = () => {
       </Box>
 
       <Box
-        display='flex'
-        flexWrap='wrap'
-        gap='0.5rem'
-        mt='1.5rem'
-        justifyContent={{ xs: 'center', md: 'flex-start' }}
-      >
+        sx={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          gap: '0.5rem',
+          mt: '1.5rem',
+          justifyContent: { xs: 'center', md: 'flex-start' }
+        }}>
         {/* Cada chip con el ancho de su texto mas largo: asi la fila parte
             en el mismo sitio en los dos idiomas. */}
         {t.home.habilidades.map((habilidad, i) => (

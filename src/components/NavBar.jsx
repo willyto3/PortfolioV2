@@ -80,11 +80,22 @@ const NavBar = () => {
   // dejaba claro si marcaba el idioma actual o el de destino. Dos botones con
   // aria-pressed dicen las dos cosas: cual esta activo y cual se puede elegir.
   const langButton = (
-    <Box role='group' aria-label={t.nav.aria.idioma} display='flex' alignItems='center'>
+    <Box
+      role='group'
+      aria-label={t.nav.aria.idioma}
+      sx={{
+        display: 'flex',
+        alignItems: 'center'
+      }}>
       {t.nav.idiomas.map((idioma, i) => {
         const activo = language === idioma.codigo
         return (
-          <Box key={idioma.codigo} display='flex' alignItems='center'>
+          <Box
+            key={idioma.codigo}
+            sx={{
+              display: 'flex',
+              alignItems: 'center'
+            }}>
             {i > 0 && (
               <Box component='span' aria-hidden='true' sx={{ color: 'text.secondary', px: '2px' }}>
                 |
@@ -142,21 +153,26 @@ const NavBar = () => {
 
   const drawer = (
     <Box sx={{ textAlign: 'center' }}>
-      <Box display='flex' justifyContent='space-between' alignItems='center' px={1}>
+      <Box
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          px: 1
+        }}>
         <Typography
           component={RouterLink}
           to='/'
-          fontWeight='bold'
-          fontSize='1.5rem'
+          onClick={() => setMobileOpen(false)}
           sx={{
+            fontWeight: 'bold',
+            fontSize: '1.5rem',
             my: 2,
             ml: 1,
             color: 'inherit',
             textDecoration: 'none',
-            '&:hover': { color: principal },
-          }}
-          onClick={() => setMobileOpen(false)}
-        >
+            '&:hover': { color: principal }
+          }}>
           {t.nav.nombre}
         </Typography>
         <IconButton aria-label={t.nav.aria.cerrarMenu} onClick={handleDrawerToggle}>
@@ -178,12 +194,11 @@ const NavBar = () => {
             >
               <ListItemText>
                 <Typography
-                  fontSize='1rem'
                   sx={{
+                    fontSize: '1rem',
                     textTransform: 'capitalize',
-                    '&:hover': { color: principal, cursor: 'pointer' },
-                  }}
-                >
+                    '&:hover': { color: principal, cursor: 'pointer' }
+                  }}>
                   {item.label}
                 </Typography>
               </ListItemText>
@@ -242,15 +257,14 @@ const NavBar = () => {
         <Typography
           variant='h1'
           component='div'
-          fontWeight='bold'
-          fontSize='clamp(1.5rem, 2.5vw, 3.3rem)'
           sx={{
+            fontWeight: 'bold',
+            fontSize: 'clamp(1.5rem, 2.5vw, 3.3rem)',
             flexGrow: 1,
             lineHeight: 1.2,
             textAlign: { xs: 'center', lg: 'left' },
-            m: 0,
-          }}
-        >
+            m: 0
+          }}>
           <Box
             component={RouterLink}
             to='/'
@@ -314,7 +328,11 @@ const NavBar = () => {
         </Box>
 
         {/* //? SELECTOR DE IDIOMA + BOTON TEMA */}
-        <Box display='flex' alignItems='center'>
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center'
+          }}>
           {langButton}
           {themeButton}
         </Box>

@@ -28,17 +28,19 @@ const pickByTheme = (mode, light, dark, fallback) => {
 
 const InfoRow = ({ icon: Icon, children, color }) => (
   <Box
-    display='flex'
-    alignItems='flex-start'
-    gap='6px'
-    sx={{ color: 'text.secondary' }}
-  >
+    sx={{
+      display: 'flex',
+      alignItems: 'flex-start',
+      gap: '6px',
+      color: 'text.secondary'
+    }}>
     <Icon fontSize='small' sx={{ color, mt: '2px', flexShrink: 0 }} />
     <Typography
       component='span'
-      fontSize='clamp(0.85rem, 1.3vw, 1rem)'
-      lineHeight={1.5}
-    >
+      sx={{
+        fontSize: 'clamp(0.85rem, 1.3vw, 1rem)',
+        lineHeight: 1.5
+      }}>
       {children}
     </Typography>
   </Box>
@@ -114,16 +116,22 @@ const CardExperiencia = ({
       {/* En PC la cabecera es una fila: logo, datos del cargo y logo del
           cliente; las actividades van debajo a todo el ancho para que la
           tarjeta no se alargue. En movil todo se apila como antes. */}
-      <Box display='flex' flexDirection={{ xs: 'column', lg: 'row' }} alignItems={{ lg: 'center' }}>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: { xs: 'column', lg: 'row' },
+          alignItems: { lg: 'center' }
+        }}>
         <Box
-          width={{ xs: '100%', lg: '10rem', xl: '12rem' }}
-          height={{ xs: '9rem', lg: 'auto' }}
-          display='flex'
-          justifyContent='center'
-          alignItems='center'
-          flexShrink={0}
-          p={{ xs: '0.75rem', lg: '1rem' }}
-        >
+          sx={{
+            width: { xs: '100%', lg: '10rem', xl: '12rem' },
+            height: { xs: '9rem', lg: 'auto' },
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            flexShrink: 0,
+            p: { xs: '0.75rem', lg: '1rem' }
+          }}>
           {/* Caja comun para todos los logos: los anchos (Applus) y los altos
               (BV) ocupan lo mismo a la vista. La placa abraza el logo en vez
               de pintar toda la columna. */}
@@ -147,30 +155,44 @@ const CardExperiencia = ({
           />
         </Box>
 
-        <Box flex={1} minWidth={0} px={{ xs: '1rem', lg: '0.5rem' }} pt={{ xs: 0, lg: '1rem' }}>
+        <Box
+          sx={{
+            flex: 1,
+            minWidth: 0,
+            px: { xs: '1rem', lg: '0.5rem' },
+            pt: { xs: 0, lg: '1rem' }
+          }}>
           <Typography
             variant='h3'
             component='h2'
-            textTransform='uppercase'
-            fontWeight='bold'
-            fontSize='clamp(1.05rem, 2vw, 1.6rem)'
-            lineHeight={1.25}
-            mb={{ xs: '8px', sm: '12px' }}
-            sx={{ color: primary }}
-          >
+            sx={{
+              textTransform: 'uppercase',
+              fontWeight: 'bold',
+              fontSize: 'clamp(1.05rem, 2vw, 1.6rem)',
+              lineHeight: 1.25,
+              mb: { xs: '8px', sm: '12px' },
+              color: primary
+            }}>
             {cargo}
           </Typography>
 
           {(empresa || cliente) && (
             <Box
-              mb={{ xs: '8px', sm: '12px' }}
-              display='flex'
-              alignItems='center'
-              justifyContent='flex-start'
-              gap={{ xs: 1, md: 5 }}
-              flexWrap='wrap'
-            >
-              <Box flex='1 1 240px' display='flex' flexDirection='column' gap='4px'>
+              sx={{
+                mb: { xs: '8px', sm: '12px' },
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'flex-start',
+                gap: { xs: 1, md: 5 },
+                flexWrap: 'wrap'
+              }}>
+              <Box
+                sx={{
+                  flex: '1 1 240px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '4px'
+                }}>
                 {empresa && (
                   <InfoRow icon={BusinessOutlinedIcon} color='text.secondary'>
                     {labels.contratante}: {empresa}
@@ -183,11 +205,19 @@ const CardExperiencia = ({
                 )}
               </Box>
               {/* En movil el logo del cliente sigue junto a estos datos */}
-              {imgCliente && <Box display={{ xs: 'flex', lg: 'none' }}>{imgCliente}</Box>}
+              {imgCliente && <Box sx={{
+                display: { xs: 'flex', lg: 'none' }
+              }}>{imgCliente}</Box>}
             </Box>
           )}
 
-          <Box display='flex' alignItems='center' gap='1rem' flexWrap='wrap'>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '1rem',
+              flexWrap: 'wrap'
+            }}>
             <InfoRow icon={DateRangeIcon} color='text.secondary'>{fecha}</InfoRow>
             <InfoRow icon={PlaceIcon} color='text.secondary'>{lugar}</InfoRow>
           </Box>
@@ -195,13 +225,14 @@ const CardExperiencia = ({
 
         {imgCliente && (
           <Box
-            display={{ xs: 'none', lg: 'flex' }}
-            width={{ lg: '8rem', xl: '10rem' }}
-            flexShrink={0}
-            justifyContent='center'
-            alignItems='center'
-            p='1rem'
-          >
+            sx={{
+              display: { xs: 'none', lg: 'flex' },
+              width: { lg: '8rem', xl: '10rem' },
+              flexShrink: 0,
+              justifyContent: 'center',
+              alignItems: 'center',
+              p: '1rem'
+            }}>
             {imgCliente}
           </Box>
         )}
