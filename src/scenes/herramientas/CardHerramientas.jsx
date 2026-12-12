@@ -137,7 +137,7 @@ const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento,
                 <FiberManualRecordIcon sx={{ fontSize: '0.5rem', mt: '0.55rem', mr: '0.5rem', color: primary, flexShrink: 0 }} />
                 <ListItemText
                   primary={uso}
-                  slotProps={{ primary: { fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)' } }}
+                  slotProps={{ primary: { sx: { fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)' } } }}
                 />
               </ListItem>
             ))}
