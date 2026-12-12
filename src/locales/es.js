@@ -119,10 +119,10 @@ export const es = {
       alt: 'Imagen Corporativa Applus - Líder de Medición',
       cargo: 'Líder de Medición',
       empresa: 'Applus+',
-      cliente: 'Frontera Energy',
-      clientImageLight: 'Frontera.W.png',
-      clientImageDark: 'Frontera.B.png',
-      clientAlt: 'Logo Frontera Energy',
+      cliente: 'Sabana Resources',
+      clientImageLight: 'Sabana.W.png',
+      clientImageDark: 'Sabana.B.png',
+      clientAlt: 'Logo Sabana Resources',
       fecha: 'Febrero 2025 - Actual',
       lugar: 'Bogotá D.C., Colombia',
       actividades: [
@@ -581,7 +581,7 @@ export const es = {
     items: [
       {
         nombre: 'Sistema de Gestión Metrológica de Laboratorio',
-        lugar: 'Frontera Energy',
+        lugar: 'Sabana Resources',
         imagen: 'piton.png',
         descripcion: 'En desarrollo: calibraciones y confirmación metrológica de equipos, alertas a empresas calibradoras, cálculo de % de agua y factor Karl Fischer, y trazabilidad de decisiones con registro de auditoría.',
         tecnologias: ['Python', 'FastAPI', 'JavaScript', 'pytest'],
@@ -589,7 +589,7 @@ export const es = {
       },
       {
         nombre: 'Análisis Metrológico de Medidores de Flujo',
-        lugar: 'Frontera Energy',
+        lugar: 'Sabana Resources',
         imagen: 'piton.png',
         descripcion: 'En desarrollo: lectura automática de certificados de calibración en PDF, cartas de control Shewhart del factor del medidor e intervalo de recalibración según OIML D 10, con informes PDF automáticos.',
         tecnologias: ['Python', 'Pandas', 'NumPy', 'Matplotlib'],
