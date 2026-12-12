@@ -186,7 +186,7 @@ const CardEstudio = ({
                   <FiberManualRecordIcon sx={{ fontSize: '0.5rem', mt: '0.55rem', mr: '0.5rem', color: primary, flexShrink: 0 }} />
                   <ListItemText
                     primary={logro}
-                    slotProps={{ primary: { fontSize: 'clamp(0.8rem, 1.3vw, 1.1rem)', color: 'text.secondary' } }}
+                    slotProps={{ primary: { sx: { fontSize: 'clamp(0.8rem, 1.3vw, 1.1rem)', color: 'text.secondary' } } }}
                   />
                 </ListItem>
               ))}
