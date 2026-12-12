@@ -20,7 +20,7 @@ No test script is configured.
 
 ## Architecture
 
-**Stack:** React 19, MUI v7, React Router v7 (hash), Zustand v5, Vite 8.
+**Stack:** React 19, MUI v9, React Router v7 (hash), Zustand v5, Vite 8.
 
 **Entry flow:** `main.jsx` → `RouterProvider` → `LayoutPublic` (wraps every page with NavBar + Footer + MUI ThemeProvider + a `Suspense` boundary) → page-level scene component via `<Outlet>`.
 
@@ -125,5 +125,8 @@ Vite config lives in `vite.config.mjs` (ESM).
 ### Styling conventions
 
 - Use MUI `sx` prop for all styles (responsive via breakpoint objects: `{ xs: ..., md: ... }`).
+  MUI v9 removed system props: `<Box display='flex' mt={2}>` or
+  `<Typography fontSize=...>` is silently ignored now (no error, the style just
+  disappears). Put them in `sx`. `Typography`'s own `color='primary'` still works.
 - Use `clamp()` for fluid font sizes.
 - No CSS modules or external CSS files (only `index.css` for font import and root sizing).

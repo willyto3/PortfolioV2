@@ -27,13 +27,14 @@ const Recorrido = () => {
     <Box
       component='nav'
       aria-label={textos.aria}
-      display='flex'
-      flexWrap='wrap'
-      justifyContent='center'
-      gap='0.75rem'
-      px='1rem'
-      pb='2rem'
-    >
+      sx={{
+        display: 'flex',
+        flexWrap: 'wrap',
+        justifyContent: 'center',
+        gap: '0.75rem',
+        px: '1rem',
+        pb: '2rem'
+      }}>
       <Button
         variant='outlined'
         size='large'

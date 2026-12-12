@@ -33,16 +33,23 @@ const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento,
       {/* Igual que en Experiencia: desde sm la cabecera es una fila (icono,
           nombre, nivel y barra) y la descripcion y los usos van debajo a todo
           el ancho. En movil todo se apila. */}
-      <Box display='flex' flexDirection={{ xs: 'column', sm: 'row' }} alignItems={{ sm: 'center' }} gap={{ sm: '0.5rem' }}>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: { xs: 'column', sm: 'row' },
+          alignItems: { sm: 'center' },
+          gap: { sm: '0.5rem' }
+        }}>
         <Box
-          width={{ xs: '100%', sm: '7rem', md: '8rem' }}
-          height={{ xs: '7rem', sm: 'auto' }}
-          display='flex'
-          justifyContent='center'
-          alignItems='center'
-          flexShrink={0}
-          p={{ xs: '0.5rem', sm: '0.75rem' }}
-        >
+          sx={{
+            width: { xs: '100%', sm: '7rem', md: '8rem' },
+            height: { xs: '7rem', sm: 'auto' },
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            flexShrink: 0,
+            p: { xs: '0.5rem', sm: '0.75rem' }
+          }}>
           {/* Los iconos son transparentes y de color, asi que no llevan placa;
               los de tinta negra (JavaScript, React) traen version blanca. */}
           <CardMedia
@@ -62,18 +69,40 @@ const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento,
           />
         </Box>
 
-        <Box flex={1} minWidth={0} px={{ xs: '1rem', sm: 0 }}>
-          <Typography variant='h2' component='h3' fontSize='clamp(1.2rem, 2.5vw, 2rem)' color='primary'>
+        <Box
+          sx={{
+            flex: 1,
+            minWidth: 0,
+            px: { xs: '1rem', sm: 0 }
+          }}>
+          <Typography variant='h2' component='h3' color='primary' sx={{
+            fontSize: 'clamp(1.2rem, 2.5vw, 2rem)'
+          }}>
             {titulo}
           </Typography>
 
           {/* Nivel + anios */}
-          <Box display='flex' alignItems='center' justifyContent='space-between' mt='0.4rem' mb='0.2rem'>
-            <Typography variant='h4' component='p' fontSize='clamp(0.85rem, 1.5vw, 1.25rem)'>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              mt: '0.4rem',
+              mb: '0.2rem'
+            }}>
+            <Typography variant='h4' component='p' sx={{
+              fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)'
+            }}>
               {conocimiento}
             </Typography>
             {anios && (
-              <Typography variant='h4' component='p' color='text.secondary' fontSize='clamp(0.75rem, 1.2vw, 1rem)'>
+              <Typography
+                variant='h4'
+                component='p'
+                sx={{
+                  color: 'text.secondary',
+                  fontSize: 'clamp(0.75rem, 1.2vw, 1rem)'
+                }}>
                 {anios} {anios === 1 ? t.herramientasUI.anio : t.herramientasUI.anios}
               </Typography>
             )}
@@ -97,7 +126,9 @@ const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento,
       </Box>
 
       <CardContent sx={{ flex: 1, pt: '0.75rem', '&:last-child': { pb: '0.5rem' } }}>
-        <Typography variant='h4' component='p' fontSize='clamp(0.85rem, 1.5vw, 1.25rem)'>{parrafo}</Typography>
+        <Typography variant='h4' component='p' sx={{
+          fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)'
+        }}>{parrafo}</Typography>
 
         {usos?.length > 0 && (
           <List dense disablePadding sx={{ mt: '0.5rem' }}>

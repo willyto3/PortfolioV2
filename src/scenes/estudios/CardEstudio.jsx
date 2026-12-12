@@ -39,16 +39,23 @@ const CardEstudio = ({
       {/* Igual que en Experiencia: desde sm la cabecera es una fila (logo y
           datos del estudio) y el resto va debajo a todo el ancho, para que la
           tarjeta no se alargue. En movil todo se apila. */}
-      <Box display='flex' flexDirection={{ xs: 'column', sm: 'row' }} alignItems={{ sm: 'center' }} gap={{ sm: '0.5rem' }}>
+      <Box
+        sx={{
+          display: 'flex',
+          flexDirection: { xs: 'column', sm: 'row' },
+          alignItems: { sm: 'center' },
+          gap: { sm: '0.5rem' }
+        }}>
         <Box
-          width={{ xs: '100%', sm: '9rem' }}
-          height={{ xs: '8rem', sm: 'auto' }}
-          display='flex'
-          justifyContent='center'
-          alignItems='center'
-          flexShrink={0}
-          p={{ xs: '0.5rem', sm: '0.75rem' }}
-        >
+          sx={{
+            width: { xs: '100%', sm: '9rem' },
+            height: { xs: '8rem', sm: 'auto' },
+            display: 'flex',
+            justifyContent: 'center',
+            alignItems: 'center',
+            flexShrink: 0,
+            p: { xs: '0.5rem', sm: '0.75rem' }
+          }}>
           {/* Cada logo trae version clara (.W) y oscura (.B, tinta blanca),
               asi que no hace falta placa. Caja comun para que los anchos
               (SENA) y los altos (U. del Atlantico) pesen parecido. */}
@@ -69,21 +76,56 @@ const CardEstudio = ({
           />
         </Box>
 
-        <Box flex={1} minWidth={0} px={{ xs: '1rem', sm: 0 }}>
-          <Typography variant='h2' component='h3' fontSize='clamp(1.2rem, 2.5vw, 2rem)' color='primary'>
+        <Box
+          sx={{
+            flex: 1,
+            minWidth: 0,
+            px: { xs: '1rem', sm: 0 }
+          }}>
+          <Typography variant='h2' component='h3' color='primary' sx={{
+            fontSize: 'clamp(1.2rem, 2.5vw, 2rem)'
+          }}>
             {estudio}
           </Typography>
-          <Typography variant='h3' component='p' fontSize='clamp(1rem, 2vw, 1.5rem)'>{grado}</Typography>
-          <Typography variant='h3' component='p' fontSize='clamp(1rem, 2vw, 1.5rem)'>{institucion}</Typography>
+          <Typography variant='h3' component='p' sx={{
+            fontSize: 'clamp(1rem, 2vw, 1.5rem)'
+          }}>{grado}</Typography>
+          <Typography variant='h3' component='p' sx={{
+            fontSize: 'clamp(1rem, 2vw, 1.5rem)'
+          }}>{institucion}</Typography>
 
-          <Box display='flex' alignItems='center' gap='1rem' flexWrap='wrap' mt='0.25rem'>
-            <Typography variant='h4' component='p' color='text.secondary' fontSize='clamp(0.85rem, 1.5vw, 1.25rem)'>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '1rem',
+              flexWrap: 'wrap',
+              mt: '0.25rem'
+            }}>
+            <Typography
+              variant='h4'
+              component='p'
+              sx={{
+                color: 'text.secondary',
+                fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)'
+              }}>
               {fecha}
             </Typography>
             {duracion && (
-              <Box display='flex' alignItems='center' gap='0.25rem'>
+              <Box
+                sx={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '0.25rem'
+                }}>
                 <AccessTimeIcon sx={{ fontSize: 'clamp(0.85rem, 1.5vw, 1.1rem)', color: 'text.secondary' }} />
-                <Typography variant='h4' component='p' color='text.secondary' fontSize='clamp(0.85rem, 1.5vw, 1.25rem)'>
+                <Typography
+                  variant='h4'
+                  component='p'
+                  sx={{
+                    color: 'text.secondary',
+                    fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)'
+                  }}>
                   {duracion}
                 </Typography>
               </Box>
@@ -94,21 +136,48 @@ const CardEstudio = ({
 
       <CardContent sx={{ flex: 1, pt: '0.5rem', '&:last-child': { pb: '0.5rem' } }}>
         {descripcion && (
-          <Typography variant='h4' component='p' fontSize='clamp(0.85rem, 1.5vw, 1.25rem)' mt='0.5rem'>
+          <Typography
+            variant='h4'
+            component='p'
+            sx={{
+              fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)',
+              mt: '0.5rem'
+            }}>
             {descripcion}
           </Typography>
         )}
 
         {tesis && (
-          <Typography variant='h4' component='p' fontSize='clamp(0.8rem, 1.3vw, 1.1rem)' mt='0.5rem' color='text.secondary' fontStyle='italic'>
-            <Box component='span' fontWeight='bold' fontStyle='normal'>{labels.tesis}: </Box>
+          <Typography
+            variant='h4'
+            component='p'
+            sx={{
+              fontSize: 'clamp(0.8rem, 1.3vw, 1.1rem)',
+              mt: '0.5rem',
+              color: 'text.secondary',
+              fontStyle: 'italic'
+            }}>
+            <Box
+              component='span'
+              sx={{
+                fontWeight: 'bold',
+                fontStyle: 'normal'
+              }}>{labels.tesis}: </Box>
             {tesis}
           </Typography>
         )}
 
         {logros?.length > 0 && (
           <>
-            <Typography variant='h4' component='p' color='text.secondary' mt='0.5rem' fontSize='clamp(0.8rem, 1.3vw, 1.1rem)' fontWeight='bold'>
+            <Typography
+              variant='h4'
+              component='p'
+              sx={{
+                color: 'text.secondary',
+                mt: '0.5rem',
+                fontSize: 'clamp(0.8rem, 1.3vw, 1.1rem)',
+                fontWeight: 'bold'
+              }}>
               {labels.logros}
             </Typography>
             <List dense disablePadding>
@@ -126,7 +195,13 @@ const CardEstudio = ({
         )}
 
         {habilidades?.length > 0 && (
-          <Box display='flex' flexWrap='wrap' gap='0.4rem' mt='0.75rem'>
+          <Box
+            sx={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.4rem',
+              mt: '0.75rem'
+            }}>
             {habilidades.map(h => (
               <Chip
                 key={h}

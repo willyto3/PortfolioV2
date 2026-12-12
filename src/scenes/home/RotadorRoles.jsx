@@ -107,10 +107,12 @@ export function RotadorRoles() {
             variant='h2'
             component='p'
             aria-hidden='true'
-            fontSize='clamp(1.25rem, 3.5vw, 2.5rem)'
-            fontWeight='bold'
-            sx={{ ...estiloRol, visibility: 'hidden' }}
-          >
+            sx={{
+              fontSize: 'clamp(1.25rem, 3.5vw, 2.5rem)',
+              fontWeight: 'bold',
+              ...estiloRol,
+              visibility: 'hidden'
+            }}>
             {rol}
           </Typography>
         ),
@@ -119,10 +121,11 @@ export function RotadorRoles() {
         <Typography
           variant='h2'
           component='p'
-          fontSize='clamp(1.25rem, 3.5vw, 2.5rem)'
-          fontWeight='bold'
-          sx={estiloRol}
-        >
+          sx={{
+            fontSize: 'clamp(1.25rem, 3.5vw, 2.5rem)',
+            fontWeight: 'bold',
+            ...estiloRol
+          }}>
           {items[indiceSeguro]}
         </Typography>
       </Fade>
