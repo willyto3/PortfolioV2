@@ -119,10 +119,10 @@ export const en = {
       alt: 'Applus corporate image - Measurement Leader',
       cargo: 'Measurement Leader',
       empresa: 'Applus+',
-      cliente: 'Frontera Energy',
-      clientImageLight: 'Frontera.W.png',
-      clientImageDark: 'Frontera.B.png',
-      clientAlt: 'Frontera Energy logo',
+      cliente: 'Sabana Resources',
+      clientImageLight: 'Sabana.W.png',
+      clientImageDark: 'Sabana.B.png',
+      clientAlt: 'Sabana Resources logo',
       fecha: 'February 2025 - Present',
       lugar: 'Bogota D.C., Colombia',
       actividades: [
@@ -581,7 +581,7 @@ export const en = {
     items: [
       {
         nombre: 'Laboratory Metrology Management System',
-        lugar: 'Frontera Energy',
+        lugar: 'Sabana Resources',
         imagen: 'piton.png',
         descripcion: 'In development: equipment calibration and metrological confirmation, alerts to calibration providers, water % and Karl Fischer factor calculation, and decision traceability with an audit log.',
         tecnologias: ['Python', 'FastAPI', 'JavaScript', 'pytest'],
@@ -589,7 +589,7 @@ export const en = {
       },
       {
         nombre: 'Flow Meter Metrological Analysis',
-        lugar: 'Frontera Energy',
+        lugar: 'Sabana Resources',
         imagen: 'piton.png',
         descripcion: 'In development: automatic reading of PDF calibration certificates, Shewhart control charts of the meter factor and recalibration interval per OIML D 10, with automatic PDF reports.',
         tecnologias: ['Python', 'Pandas', 'NumPy', 'Matplotlib'],

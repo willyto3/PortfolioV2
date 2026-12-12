@@ -81,7 +81,7 @@ transparente, que es trabajo de imagen, no de CSS.
 
 Medido: **0 enlaces** dentro de `<main>`. Siete empresas y cuatro clientes
 citados, ninguno enlazado a su sitio. No es un fallo, pero un reclutador que
-quiera verificar Applus+ o Frontera Energy tiene que salir a buscarlo.
+quiera verificar Applus+ o Sabana Resources tiene que salir a buscarlo.
 
 ---
 
