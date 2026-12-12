@@ -2,16 +2,21 @@ import { Box, Button, Chip, Divider, useTheme } from '@mui/material'
 import Typography from '@mui/material/Typography'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
+import { useRef } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 import { RotadorRoles } from './RotadorRoles'
 
 import { useT } from '../../locales/useT'
 import TextoFijo from '../../components/TextoFijo'
+import { useAnchosSuaves } from '../../hooks/useAnchosSuaves'
 
 const Presentacion = () => {
   const t = useT()
   const theme = useTheme()
   const primary = theme.palette.primary.main
+  // Los botones miden lo que su texto y se ajustan al cambiar de idioma
+  const botonesRef = useRef(null)
+  useAnchosSuaves(botonesRef, 'inicio')
 
   return (
     <Box sx={{ textAlign: { xs: 'center', md: 'left' } }}>
@@ -83,6 +88,7 @@ const Presentacion = () => {
       {/* La portada terminaba sin nada que pulsar. El solido marca el camino
           que interesa a un reclutador; el de borde abre el canal de contacto. */}
       <Box
+        ref={botonesRef}
         sx={{
           display: 'flex',
           flexWrap: 'wrap',
@@ -97,7 +103,7 @@ const Presentacion = () => {
           to='/experiencia'
           endIcon={<ArrowForwardIcon />}
         >
-          <TextoFijo texto={loc => loc.home.cta.experiencia} align='center' />
+          {t.home.cta.experiencia}
         </Button>
 
         <Button
@@ -114,7 +120,7 @@ const Presentacion = () => {
           // limite de un control. A opacidad plena sube a 5.18 y 6.81.
           sx={{ borderColor: primary }}
         >
-          <TextoFijo texto={loc => loc.home.cta.contactar} align='center' />
+          {t.home.cta.contactar}
         </Button>
       </Box>
 
