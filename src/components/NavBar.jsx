@@ -16,15 +16,15 @@ import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
 import { useTheme } from '@mui/material'
 
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 import { Link as RouterLink, useLocation } from 'react-router-dom'
 
 import { useCVStore } from '../store/store'
 import { useT } from '../locales/useT'
-import TextoFijo from './TextoFijo'
 
 const drawerWidth = 280
+const TRANSICION_MENU_MS = 250
 
 const NavBar = () => {
   const t = useT()
@@ -32,6 +32,39 @@ const NavBar = () => {
   const language = useCVStore(state => state.language)
   const setLanguage = useCVStore(state => state.setLanguage)
   const [mobileOpen, setMobileOpen] = useState(false)
+
+  // Al cambiar de idioma cada enlace del menu cambia de ancho ("Herramientas"
+  // y "Tools"). Reservar el ancho del idioma mas largo dejaba huecos grandes,
+  // asi que el menu se acomoda con una transicion: se miden los anchos justo
+  // antes del cambio, y tras pintarlo cada enlace se anima del ancho viejo al
+  // nuevo. Sin animacion para quien pide menos movimiento.
+  const menuRef = useRef(null)
+  const anchosPreviosRef = useRef(null)
+
+  const cambiarIdioma = codigo => {
+    if (codigo === language) return
+    const enlaces = [...(menuRef.current?.children ?? [])]
+    anchosPreviosRef.current = enlaces.map(el => el.getBoundingClientRect().width)
+    setLanguage(codigo)
+  }
+
+  useLayoutEffect(() => {
+    const previos = anchosPreviosRef.current
+    anchosPreviosRef.current = null
+    const enlaces = [...(menuRef.current?.children ?? [])]
+    // Menu oculto (por debajo de lg) o sin medida previa: nada que animar
+    if (!previos || previos.length !== enlaces.length || previos.some(a => a === 0)) return
+    if (!enlaces[0]?.animate) return
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
+    enlaces.forEach((el, i) => {
+      const nuevo = el.getBoundingClientRect().width
+      if (Math.abs(nuevo - previos[i]) < 1) return
+      el.animate([{ width: `${previos[i]}px` }, { width: `${nuevo}px` }], {
+        duration: TRANSICION_MENU_MS,
+        easing: 'ease-in-out',
+      })
+    })
+  }, [language])
 
   const handleDrawerToggle = () => {
     setMobileOpen(prevState => !prevState)
@@ -61,7 +94,7 @@ const NavBar = () => {
               lang={idioma.codigo}
               title={idioma.nombre}
               aria-pressed={activo}
-              onClick={() => setLanguage(idioma.codigo)}
+              onClick={() => cambiarIdioma(idioma.codigo)}
               sx={{
                 minWidth: 40,
                 minHeight: 40,
@@ -241,11 +274,10 @@ const NavBar = () => {
         <Box
           component='nav'
           aria-label={t.nav.aria.navegacion}
+          ref={menuRef}
           sx={{ display: { xs: 'none', lg: 'flex' }, alignSelf: 'stretch' }}
         >
-          {/* Cada enlace reserva el ancho de su nombre mas largo entre los
-              idiomas: sin eso el menu entero se corria al cambiar de idioma. */}
-          {t.nav.items.map((item, i) => {
+          {t.nav.items.map(item => {
             const activo = location.pathname === item.ruta
             return (
               <Box
@@ -256,7 +288,13 @@ const NavBar = () => {
                 sx={{
                   display: 'flex',
                   alignItems: 'center',
+                  justifyContent: 'center',
                   px: 2,
+                  // Un ancho minimo comun acerca los nombres cortos a los
+                  // largos, y el cambio de idioma mueve menos el menu.
+                  minWidth: '6em',
+                  flexShrink: 0,
+                  overflow: 'hidden',
                   color: activo ? principal : dark,
                   fontSize: 'clamp(0.875rem, 1vw, 1rem)',
                   textTransform: 'capitalize',
@@ -269,7 +307,7 @@ const NavBar = () => {
                   '&:hover': { color: principal },
                 }}
               >
-                <TextoFijo texto={loc => loc.nav.items[i].label} align='center' />
+                {item.label}
               </Box>
             )
           })}
