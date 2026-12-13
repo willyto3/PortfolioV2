@@ -96,6 +96,7 @@ export const es = {
       'SQL',
       'Power BI',
       'Excel-VBA',
+      'IA generativa',
       'Liderazgo',
       'Comunicación efectiva',
       'Pensamiento crítico',
@@ -570,6 +571,20 @@ export const es = {
           usos: [
             'Robots RPA Robot JAVI y Robot CIEG para el monitoreo de transporte de combustible y energía.',
             'Automatización de informes operativos en Ecopetrol.',
+          ],
+        },
+        {
+          titulo: 'IA generativa',
+          imagen: 'ia.svg',
+          parrafo: 'Uso asistentes de IA (Claude y Claude Code) para programar, revisar código, documentar y automatizar. Todo lo que hace la IA lo compruebo con pruebas antes de usarlo.',
+          conocimiento: 'Intermedio',
+          nivel: 70,
+          anios: 1,
+          categoria: 'Automatización y Datos',
+          usos: [
+            'Desarrollo del sistema de gestión metrológica de laboratorio con Claude Code: más de 1.300 cambios, cada uno respaldado por pruebas.',
+            'Revisiones de calidad y seguridad de código con reglas propias para la IA.',
+            'Redacción y formato de documentos técnicos de medición.',
           ],
         },
       ],

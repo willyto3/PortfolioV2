@@ -96,6 +96,7 @@ export const en = {
       'SQL',
       'Power BI',
       'Excel-VBA',
+      'Generative AI',
       'Leadership',
       'Effective Communication',
       'Critical Thinking',
@@ -570,6 +571,20 @@ export const en = {
           usos: [
             'RPA robots Robot JAVI and Robot CIEG for monitoring fuel and energy transport.',
             'Automation of operational reports at Ecopetrol.',
+          ],
+        },
+        {
+          titulo: 'Generative AI',
+          imagen: 'ia.svg',
+          parrafo: 'I use AI assistants (Claude and Claude Code) to write code, review it, document and automate. I check everything the AI produces with tests before I use it.',
+          conocimiento: 'Intermediate',
+          nivel: 70,
+          anios: 1,
+          categoria: 'Automation & Data',
+          usos: [
+            'Built a laboratory metrology management system with Claude Code: over 1,300 changes, each one backed by tests.',
+            'Code quality and security reviews using my own rules for the AI.',
+            'Drafting and formatting technical measurement documents.',
           ],
         },
       ],
