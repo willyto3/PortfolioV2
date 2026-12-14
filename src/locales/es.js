@@ -78,8 +78,8 @@ export const es = {
       'Desarrollador Python y Power BI',
     ],
     bio: [
-      'Ingeniero Químico con Maestría en Gerencia de Proyectos y más de 18 años en el sector de hidrocarburos, especializado en medición, fiscalización y transferencia de custodia bajo API MPMS, ASTM, ISO/IEC 17025 y la Resolución 40236 de la ANH.',
-      'He desarrollado las herramientas que mi propio trabajo necesitaba: programas de cálculo y balance para laboratorio e inspección, y tableros de control para seguimiento operativo y gerencial. Automatizo desde el problema, no desde la tecnología.',
+      'Ingeniero Químico con Maestría en Gerencia de Proyectos y más de 18 años en el sector de hidrocarburos. Hoy soy Líder de Medición en Sabana Resources (con Applus+), donde trabajo en medición, fiscalización y transferencia de custodia bajo API MPMS, ASTM, ISO/IEC 17025 y la Resolución 40236 de la ANH.',
+      'Construyo las herramientas que mi trabajo necesita: programas de cálculo y balance para laboratorio e inspección, tableros de control en Power BI y un sistema de gestión metrológica en Python, desarrollado con apoyo de IA. Automatizo desde el problema, no desde la tecnología.',
     ],
     cta: {
       experiencia: 'Ver experiencia',
@@ -88,19 +88,22 @@ export const es = {
       // nombre accesible para que no sorprenda a quien usa lector de pantalla.
       contactarAria: 'Contactar por WhatsApp (se abre en otra pestaña)',
     },
-    // Cuatro tecnicas y cuatro blandas. Las blandas que faltan -Trabajo en
-    // equipo, Orientado a resultados, Iniciativa, Honestidad- se cayeron
-    // porque el parrafo de arriba ya las decia con esas mismas palabras.
+    // Chips en dos filas: primero las herramientas, luego lo que busca quien
+    // recluta en medicion. Las habilidades blandas salieron: la experiencia
+    // las muestra mejor que un chip.
     habilidades: [
       'Python',
       'SQL',
       'Power BI',
       'Excel-VBA',
       'IA generativa',
-      'Liderazgo',
-      'Comunicación efectiva',
-      'Pensamiento crítico',
-      'Adaptabilidad',
+    ],
+    medicion: [
+      'API MPMS',
+      'ISO/IEC 17025',
+      'Transferencia de custodia',
+      'Fiscalización',
+      'Metrología',
     ],
   },
 

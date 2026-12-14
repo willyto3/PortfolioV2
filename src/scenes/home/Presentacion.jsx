@@ -124,29 +124,34 @@ const Presentacion = () => {
         </Button>
       </Box>
 
-      <Box
-        sx={{
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '0.5rem',
-          mt: '1.5rem',
-          justifyContent: { xs: 'center', md: 'flex-start' }
-        }}>
-        {/* Cada chip con el ancho de su texto mas largo: asi la fila parte
-            en el mismo sitio en los dos idiomas. */}
-        {t.home.habilidades.map((habilidad, i) => (
-          <Chip
-            key={habilidad}
-            label={<TextoFijo texto={loc => loc.home.habilidades[i]} align='center' />}
-            size='small'
+      {/* Dos filas: herramientas y medicion. Cada chip con el ancho de su
+          texto mas largo: asi la fila parte en el mismo sitio en los dos
+          idiomas. */}
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', mt: '1.5rem' }}>
+        {['habilidades', 'medicion'].map(grupo => (
+          <Box
+            key={grupo}
             sx={{
-              border: `1px solid ${primary}`,
-              color: primary,
-              fontWeight: 'bold',
-              fontSize: 'clamp(0.8rem, 1vw, 0.95rem)',
-            }}
-            variant='outlined'
-          />
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '0.5rem',
+              justifyContent: { xs: 'center', md: 'flex-start' }
+            }}>
+            {t.home[grupo].map((habilidad, i) => (
+              <Chip
+                key={habilidad}
+                label={<TextoFijo texto={loc => loc.home[grupo][i]} align='center' />}
+                size='small'
+                sx={{
+                  border: `1px solid ${primary}`,
+                  color: primary,
+                  fontWeight: 'bold',
+                  fontSize: 'clamp(0.8rem, 1vw, 0.95rem)',
+                }}
+                variant='outlined'
+              />
+            ))}
+          </Box>
         ))}
       </Box>
     </Box>

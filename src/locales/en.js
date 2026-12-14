@@ -78,8 +78,8 @@ export const en = {
       'Python and Power BI Developer',
     ],
     bio: [
-      "Chemical Engineer with a Master's in Project Management and over 18 years in the hydrocarbon sector, specializing in measurement, fiscal metering and custody transfer under API MPMS, ASTM, ISO/IEC 17025 and ANH Resolution 40236.",
-      'I built the tools my own work needed: calculation and balance programs for laboratory and inspection work, and control dashboards for operational and management follow-up. I automate from the problem, not from the technology.',
+      "Chemical Engineer with a Master's in Project Management and over 18 years in the hydrocarbon sector. I am currently Measurement Lead at Sabana Resources (through Applus+), working on measurement, fiscal metering and custody transfer under API MPMS, ASTM, ISO/IEC 17025 and ANH Resolution 40236.",
+      'I build the tools my work needs: calculation and balance programs for laboratory and inspection, Power BI control dashboards, and a laboratory metrology management system in Python, built with the help of AI. I automate from the problem, not from the technology.',
     ],
     cta: {
       experiencia: 'View experience',
@@ -88,19 +88,22 @@ export const en = {
       // accessible name so it does not surprise screen reader users.
       contactarAria: 'Get in touch on WhatsApp (opens in a new tab)',
     },
-    // Four technical and four soft. The soft ones that are gone - Teamwork,
-    // Results-Oriented, Initiative, Integrity - were dropped because the
-    // paragraph above already used those very words.
+    // Chips in two rows: the tools first, then what measurement recruiters
+    // look for. The soft skills were dropped: the experience shows them
+    // better than a chip.
     habilidades: [
       'Python',
       'SQL',
       'Power BI',
       'Excel-VBA',
       'Generative AI',
-      'Leadership',
-      'Effective Communication',
-      'Critical Thinking',
-      'Adaptability',
+    ],
+    medicion: [
+      'API MPMS',
+      'ISO/IEC 17025',
+      'Custody transfer',
+      'Fiscal metering',
+      'Metrology',
     ],
   },
 
