@@ -1,0 +1,12 @@
+#!/bin/sh
+# Quita los trailers de atribución del mensaje del commit (estándar R59).
+#
+# En este repo el autor de cada commit es Willy y los mensajes no llevan coautores
+# ni enlaces a sesiones. El hook no rechaza el commit: borra esas líneas y deja el
+# resto igual. Se activa una vez por clon con:
+#
+#   git config core.hooksPath .githooks
+msg_file="$1"
+tmp="$msg_file.tmp"
+grep -viE '^(co-authored-by|[a-z]+-session):|generated with ' "$msg_file" > "$tmp" || true
+mv "$tmp" "$msg_file"

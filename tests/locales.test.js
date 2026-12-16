@@ -58,7 +58,7 @@ test('no hay entradas seo que no correspondan a una ruta del menu', () => {
   }
 })
 
-// Los limites estan documentados en CLAUDE.md: por encima, el buscador trunca.
+// Los limites estan documentados en GUIA-DEL-REPO.md: por encima, el buscador trunca.
 test('los titulos seo no pasan de 60 caracteres y las descripciones de 160', () => {
   const excesos = []
   for (const [nombre, loc] of Object.entries(locales)) {
