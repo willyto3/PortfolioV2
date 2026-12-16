@@ -1,6 +1,19 @@
-# CLAUDE.md
+# Guía del repo — Hoja de vida (PortfolioV2)
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Lo propio de este repo: ramas, commits, comandos y arquitectura. El trabajo abierto está en
+[`PENDIENTES.md`](./PENDIENTES.md) y lo cerrado en [`COMPLETADOS.md`](./COMPLETADOS.md).
+
+## Ramas y commits
+
+- `main` es producción: Render publica el sitio con cada push. Los cambios van en una rama corta
+  (`feat/`, `fix/`, `docs/`) y se unen a `main` con `git merge --no-ff` cuando Willy lo aprueba.
+- Commits en español, `tipo(alcance): mensaje`. Autor: Willy Corzo. **Sin trailers de atribución**
+  (ni coautores ni enlaces a sesiones) ni menciones al asistente en código, docs o nombres de rama.
+  El historial anterior se deja como está.
+- En cada clon nuevo: `git config core.hooksPath .githooks` (el hook `commit-msg` quita esos
+  trailers).
+- La guía versionada es este archivo. Las guías locales de cada PC no se versionan: se excluyen
+  con `.git/info/exclude`.
 
 ## Commands
 
