@@ -24,8 +24,8 @@ decisiones de código en [`docs/decisiones.md`](./docs/decisiones.md).
 - Los textos que muestra el sitio están en `src/locales/es.js` y `src/locales/en.js`; los datos
   para buscadores, además, en el `schema.org` de `index.html`. Un dato que cambia se actualiza en
   todos los sitios donde aparece.
-- La fuente de los datos es el CV maestro de Willy, que se consulta en la carpeta compartida de
-  Drive y no se copia a este repo.
+- La fuente de los datos es el CV maestro de Willy, en la subcarpeta «CV maestro» de la carpeta
+  compartida de Drive. Esa es la copia que se actualiza, y no se copia a este repo.
 - No inventar ni cambiar cargos, fechas, empresas, estudios, logros, cifras ni niveles sin el visto
   bueno de Willy. Si falta un dato o dos fuentes no coinciden, se pregunta.
 - El repo es público: no subir documentos personales, certificados, datos de contacto de terceros,
