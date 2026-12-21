@@ -9,7 +9,7 @@ decisiones de código en [`docs/decisiones.md`](./docs/decisiones.md).
 - **Dónde va cada cosa:** en este repo, el código, sus reglas y las decisiones de código. En la
   carpeta compartida de Drive, el CV maestro, los documentos, las notas y las decisiones sobre el
   contenido de la hoja de vida. Cada persona tiene esa carpeta en el Context de su proyecto.
-  Se comparte solo la carpeta «Hoja de vida», nunca la carpeta personal que la contiene.
+  Se comparte completa la carpeta «01 Personal»; lo de este proyecto está adentro, en «Hoja de vida».
 - **Al empezar:** leer esta guía, `docs/decisiones.md` y las decisiones de la carpeta de Drive, y
   revisar los issues y pull requests abiertos. Si la carpeta no está disponible, decirlo antes de
   tocar datos de la hoja de vida.
@@ -24,8 +24,8 @@ decisiones de código en [`docs/decisiones.md`](./docs/decisiones.md).
 - Los textos que muestra el sitio están en `src/locales/es.js` y `src/locales/en.js`; los datos
   para buscadores, además, en el `schema.org` de `index.html`. Un dato que cambia se actualiza en
   todos los sitios donde aparece.
-- La fuente de los datos es el CV maestro de Willy, en la subcarpeta «CV maestro» de la carpeta
-  compartida de Drive. Esa es la copia que se actualiza, y no se copia a este repo.
+- La fuente de los datos es el CV maestro de Willy, en «Hoja de vida» > «CV maestro» de la
+  carpeta compartida de Drive. Esa es la copia que se actualiza, y no se copia a este repo.
 - No inventar ni cambiar cargos, fechas, empresas, estudios, logros, cifras ni niveles sin el visto
   bueno de Willy. Si falta un dato o dos fuentes no coinciden, se pregunta.
 - El repo es público: no subir documentos personales, certificados, datos de contacto de terceros,
