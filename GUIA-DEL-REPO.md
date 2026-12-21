@@ -34,7 +34,9 @@ decisiones de código en [`docs/decisiones.md`](./docs/decisiones.md).
 ## Ramas y commits
 
 - `main` es producción: Render publica el sitio con cada push. Los cambios van en una rama corta
-  (`feat/`, `fix/`, `docs/`) y se unen a `main` con `git merge --no-ff` cuando Willy lo aprueba.
+  (`feat/`, `fix/`, `docs/`) y se unen a `main` desde el pull request en GitHub, con un commit de
+  unión, cuando la otra persona lo aprueba. `main` está protegida: GitHub rechaza el push directo,
+  también el de Willy.
 - Commits en español, `tipo(alcance): mensaje`. Autor: Willy Corzo. **Sin trailers de atribución**
   (ni coautores ni enlaces a sesiones) ni menciones al asistente en código, docs o nombres de rama.
   El historial anterior se deja como está.

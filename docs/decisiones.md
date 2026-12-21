@@ -12,11 +12,12 @@ motivo se anota solo si consta; si no, se deja «no consta».
 
 ## Vigentes
 
-Salvo la del 21 de diciembre de 2026 y las de «Reglas de Willy», se sacaron del historial y la
+Salvo las del 21 de diciembre de 2026 y las de «Reglas de Willy», se sacaron del historial y la
 fecha es la del commit.
 
 | Fecha | Decisión | Motivo | Referencia |
 |---|---|---|---|
+| 2026-12-21 | `main` protegida: todo cambio entra por pull request con la aprobación de la otra persona, también los de Willy y los de Dependabot | Un push a `main` publica el sitio | Willy |
 | 2026-12-21 | La información compartida se maneja en una carpeta de Drive; el repo guarda el código, sus reglas y las decisiones de código | Los dos consultan lo mismo y el repo es público | #47 |
 | 2026-12-20 | Los commits usan el correo noreply de GitHub, no el personal | El repo es público | Reglas de Willy |
 | 2026-12-20 | El portafolio no enlaza repos privados ni muestra datos internos de la empresa | El repo y el sitio son públicos | Reglas de Willy |
@@ -30,7 +31,5 @@ fecha es la del commit.
 
 ## Por decidir
 
-- **Proteger `main` en GitHub:** exigir pull request con la revisión de la otra persona. Espera el
-  visto bueno de Willy; mientras tanto, la regla de no hacer push a `main` depende de cada uno.
 - **Autoría de los commits:** la guía dice «Autor: Willy Corzo». Falta definir con qué autor firma la
   otra persona.
