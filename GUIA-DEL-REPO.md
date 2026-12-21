@@ -9,6 +9,7 @@ decisiones de código en [`docs/decisiones.md`](./docs/decisiones.md).
 - **Dónde va cada cosa:** en este repo, el código, sus reglas y las decisiones de código. En la
   carpeta compartida de Drive, el CV maestro, los documentos, las notas y las decisiones sobre el
   contenido de la hoja de vida. Cada persona tiene esa carpeta en el Context de su proyecto.
+  Se comparte solo la carpeta «Hoja de vida», nunca la carpeta personal que la contiene.
 - **Al empezar:** leer esta guía, `docs/decisiones.md` y las decisiones de la carpeta de Drive, y
   revisar los issues y pull requests abiertos. Si la carpeta no está disponible, decirlo antes de
   tocar datos de la hoja de vida.

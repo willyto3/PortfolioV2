@@ -12,11 +12,14 @@ motivo se anota solo si consta; si no, se deja «no consta».
 
 ## Vigentes
 
-Salvo la del 21 de diciembre de 2026, se sacaron del historial y la fecha es la del commit.
+Salvo la del 21 de diciembre de 2026 y las de «Reglas de Willy», se sacaron del historial y la
+fecha es la del commit.
 
 | Fecha | Decisión | Motivo | Referencia |
 |---|---|---|---|
 | 2026-12-21 | La información compartida se maneja en una carpeta de Drive; el repo guarda el código, sus reglas y las decisiones de código | Los dos consultan lo mismo y el repo es público | #47 |
+| 2026-12-20 | Los commits usan el correo noreply de GitHub, no el personal | El repo es público | Reglas de Willy |
+| 2026-12-20 | El portafolio no enlaza repos privados ni muestra datos internos de la empresa | El repo y el sitio son públicos | Reglas de Willy |
 | 2026-12-16 | La guía versionada es `GUIA-DEL-REPO.md`; las guías locales de cada PC no se versionan. Commits sin trailers de atribución | No consta | `cec2f40` |
 | 2026-12-12 | MUI 9: las props de sistema van dentro de `sx` | MUI 9 las ignora fuera de `sx`, sin dar error | `4e3fc2a` (#36) |
 | 2026-12-11 | Dependabot revisa npm y GitHub Actions cada lunes; menores y parches van en un solo PR | No llenar el repo de pull requests | `5f8063d` (#23) |
@@ -27,5 +30,7 @@ Salvo la del 21 de diciembre de 2026, se sacaron del historial y la fecha es la 
 
 ## Por decidir
 
+- **Proteger `main` en GitHub:** exigir pull request con la revisión de la otra persona. Espera el
+  visto bueno de Willy; mientras tanto, la regla de no hacer push a `main` depende de cada uno.
 - **Autoría de los commits:** la guía dice «Autor: Willy Corzo». Falta definir con qué autor firma la
   otra persona.
