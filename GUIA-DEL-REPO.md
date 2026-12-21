@@ -1,7 +1,28 @@
 # Guía del repo — Hoja de vida (PortfolioV2)
 
 Lo propio de este repo: ramas, commits, comandos y arquitectura. El trabajo abierto está en
-[`PENDIENTES.md`](./PENDIENTES.md) y lo cerrado en [`COMPLETADOS.md`](./COMPLETADOS.md).
+[`PENDIENTES.md`](./PENDIENTES.md), lo cerrado en [`COMPLETADOS.md`](./COMPLETADOS.md) y las
+decisiones vigentes en [`docs/decisiones.md`](./docs/decisiones.md).
+
+## Trabajo entre dos
+
+- **Al empezar:** leer esta guía y `docs/decisiones.md`, y revisar los issues y pull requests abiertos.
+- **Tareas:** cada una en un issue asignado a quien la hace, antes de empezar, para no repetir trabajo.
+- **Cambios:** en una rama corta desde `main` y con pull request que revisa la otra persona. Nadie
+  hace push directo a `main`: ese push publica el sitio.
+- **Al terminar:** si se tomó una decisión que el otro debe conocer, anotarla en
+  `docs/decisiones.md` dentro del mismo pull request.
+
+## Datos de la hoja de vida
+
+- Los textos que muestra el sitio están en `src/locales/es.js` y `src/locales/en.js`; los datos
+  para buscadores, además, en el `schema.org` de `index.html`. Un dato que cambia se actualiza en
+  todos los sitios donde aparece.
+- La fuente de los datos es el CV maestro de Willy, que no está en este repo.
+- No inventar ni cambiar cargos, fechas, empresas, estudios, logros, cifras ni niveles sin el visto
+  bueno de Willy. Si falta un dato o dos fuentes no coinciden, se pregunta.
+- El repo es público: no subir documentos personales, datos de contacto de terceros, información de
+  clientes ni claves.
 
 ## Ramas y commits
 
@@ -21,10 +42,11 @@ Lo propio de este repo: ramas, commits, comandos y arquitectura. El trabajo abie
 npm run dev       # Start Vite dev server
 npm run build     # Production build
 npm run preview   # Preview production build
-npm run lint      # ESLint over src/
+npm run lint      # ESLint over src/ and tests/
+npm test          # node --test: data invariants (locale parity, assets, sitemap)
 ```
 
-No test script is configured.
+CI runs lint, tests and build on every pull request.
 
 > Vite's dev server has been seen serving a stale module after several edits
 > to the same file in quick succession. If the browser disagrees with what is
