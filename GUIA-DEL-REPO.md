@@ -1,12 +1,43 @@
 # Guía del repo — Hoja de vida (PortfolioV2)
 
 Lo propio de este repo: ramas, commits, comandos y arquitectura. El trabajo abierto está en
-[`PENDIENTES.md`](./PENDIENTES.md) y lo cerrado en [`COMPLETADOS.md`](./COMPLETADOS.md).
+[`PENDIENTES.md`](./PENDIENTES.md), lo cerrado en [`COMPLETADOS.md`](./COMPLETADOS.md) y las
+decisiones de código en [`docs/decisiones.md`](./docs/decisiones.md).
+
+## Trabajo entre dos
+
+- **Dónde va cada cosa:** en este repo, el código, sus reglas y las decisiones de código. En la
+  carpeta compartida de Drive, el CV maestro, los documentos, las notas y las decisiones sobre el
+  contenido de la hoja de vida. Cada persona tiene esa carpeta en el Context de su proyecto.
+  Se comparte completa la carpeta «01 Personal»; lo de este proyecto está adentro, en «Hoja de vida».
+- **Al empezar:** leer esta guía, `docs/decisiones.md` y las decisiones de la carpeta de Drive, y
+  revisar los issues y pull requests abiertos. Si la carpeta no está disponible, decirlo antes de
+  tocar datos de la hoja de vida.
+- **Tareas:** cada una en un issue asignado a quien la hace, antes de empezar, para no repetir trabajo.
+- **Cambios:** en una rama corta desde `main` y con pull request. Las aprobaciones las hace Willy:
+  los cambios de la otra persona se unen cuando Willy los aprueba, y los de Willy no necesitan otra
+  aprobación. Nadie hace push directo a `main`: ese push publica el sitio.
+- **Al terminar:** anotar las decisiones que el otro deba conocer: las de código, en
+  `docs/decisiones.md` dentro del mismo pull request; las de contenido, en la carpeta de Drive.
+
+## Datos de la hoja de vida
+
+- Los textos que muestra el sitio están en `src/locales/es.js` y `src/locales/en.js`; los datos
+  para buscadores, además, en el `schema.org` de `index.html`. Un dato que cambia se actualiza en
+  todos los sitios donde aparece.
+- La fuente de los datos es el CV maestro de Willy, en «Hoja de vida» > «CV maestro» de la
+  carpeta compartida de Drive. Esa es la copia que se actualiza, y no se copia a este repo.
+- No inventar ni cambiar cargos, fechas, empresas, estudios, logros, cifras ni niveles sin el visto
+  bueno de Willy. Si falta un dato o dos fuentes no coinciden, se pregunta.
+- El repo es público: no subir documentos personales, certificados, datos de contacto de terceros,
+  información de clientes, claves ni el enlace de la carpeta de Drive.
 
 ## Ramas y commits
 
 - `main` es producción: Render publica el sitio con cada push. Los cambios van en una rama corta
-  (`feat/`, `fix/`, `docs/`) y se unen a `main` con `git merge --no-ff` cuando Willy lo aprueba.
+  (`feat/`, `fix/`, `docs/`) y se unen a `main` desde el pull request en GitHub, con un commit de
+  unión, cuando Willy lo aprueba. La protección de `main` la activa Willy en Settings del repo;
+  hasta entonces GitHub no la exige y la regla depende de cada uno.
 - Commits en español, `tipo(alcance): mensaje`. Autor: Willy Corzo. **Sin trailers de atribución**
   (ni coautores ni enlaces a sesiones) ni menciones al asistente en código, docs o nombres de rama.
   El historial anterior se deja como está.
@@ -21,10 +52,11 @@ Lo propio de este repo: ramas, commits, comandos y arquitectura. El trabajo abie
 npm run dev       # Start Vite dev server
 npm run build     # Production build
 npm run preview   # Preview production build
-npm run lint      # ESLint over src/
+npm run lint      # ESLint over src/ and tests/
+npm test          # node --test: data invariants (locale parity, assets, sitemap)
 ```
 
-No test script is configured.
+CI runs lint, tests and build on every pull request.
 
 > Vite's dev server has been seen serving a stale module after several edits
 > to the same file in quick succession. If the browser disagrees with what is
