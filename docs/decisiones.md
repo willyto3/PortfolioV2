@@ -17,7 +17,7 @@ fecha es la del commit.
 
 | Fecha | Decisión | Motivo | Referencia |
 |---|---|---|---|
-| 2026-12-21 | `main` protegida: todo cambio entra por pull request con la aprobación de la otra persona, también los de Willy y los de Dependabot | Un push a `main` publica el sitio | Willy |
+| 2026-12-21 | Todo cambio entra a `main` por pull request y las aprobaciones las hace Willy, también las de Dependabot; los cambios de Willy no necesitan otra aprobación. Willy activa la protección de `main` en Settings del repo | Un push a `main` publica el sitio | Willy |
 | 2026-12-21 | La información compartida se maneja en una carpeta de Drive; el repo guarda el código, sus reglas y las decisiones de código | Los dos consultan lo mismo y el repo es público | #47 |
 | 2026-12-20 | Los commits usan el correo noreply de GitHub, no el personal | El repo es público | Reglas de Willy |
 | 2026-12-20 | El portafolio no enlaza repos privados ni muestra datos internos de la empresa | El repo y el sitio son públicos | Reglas de Willy |

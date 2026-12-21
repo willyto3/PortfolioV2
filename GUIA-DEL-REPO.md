@@ -14,8 +14,9 @@ decisiones de código en [`docs/decisiones.md`](./docs/decisiones.md).
   revisar los issues y pull requests abiertos. Si la carpeta no está disponible, decirlo antes de
   tocar datos de la hoja de vida.
 - **Tareas:** cada una en un issue asignado a quien la hace, antes de empezar, para no repetir trabajo.
-- **Cambios:** en una rama corta desde `main` y con pull request que revisa la otra persona. Nadie
-  hace push directo a `main`: ese push publica el sitio.
+- **Cambios:** en una rama corta desde `main` y con pull request. Las aprobaciones las hace Willy:
+  los cambios de la otra persona se unen cuando Willy los aprueba, y los de Willy no necesitan otra
+  aprobación. Nadie hace push directo a `main`: ese push publica el sitio.
 - **Al terminar:** anotar las decisiones que el otro deba conocer: las de código, en
   `docs/decisiones.md` dentro del mismo pull request; las de contenido, en la carpeta de Drive.
 
@@ -35,8 +36,8 @@ decisiones de código en [`docs/decisiones.md`](./docs/decisiones.md).
 
 - `main` es producción: Render publica el sitio con cada push. Los cambios van en una rama corta
   (`feat/`, `fix/`, `docs/`) y se unen a `main` desde el pull request en GitHub, con un commit de
-  unión, cuando la otra persona lo aprueba. `main` está protegida: GitHub rechaza el push directo,
-  también el de Willy.
+  unión, cuando Willy lo aprueba. La protección de `main` la activa Willy en Settings del repo;
+  hasta entonces GitHub no la exige y la regla depende de cada uno.
 - Commits en español, `tipo(alcance): mensaje`. Autor: Willy Corzo. **Sin trailers de atribución**
   (ni coautores ni enlaces a sesiones) ni menciones al asistente en código, docs o nombres de rama.
   El historial anterior se deja como está.
