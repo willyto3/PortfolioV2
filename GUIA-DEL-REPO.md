@@ -2,27 +2,33 @@
 
 Lo propio de este repo: ramas, commits, comandos y arquitectura. El trabajo abierto está en
 [`PENDIENTES.md`](./PENDIENTES.md), lo cerrado en [`COMPLETADOS.md`](./COMPLETADOS.md) y las
-decisiones vigentes en [`docs/decisiones.md`](./docs/decisiones.md).
+decisiones de código en [`docs/decisiones.md`](./docs/decisiones.md).
 
 ## Trabajo entre dos
 
-- **Al empezar:** leer esta guía y `docs/decisiones.md`, y revisar los issues y pull requests abiertos.
+- **Dónde va cada cosa:** en este repo, el código, sus reglas y las decisiones de código. En la
+  carpeta compartida de Drive, el CV maestro, los documentos, las notas y las decisiones sobre el
+  contenido de la hoja de vida. Cada persona tiene esa carpeta en el Context de su proyecto.
+- **Al empezar:** leer esta guía, `docs/decisiones.md` y las decisiones de la carpeta de Drive, y
+  revisar los issues y pull requests abiertos. Si la carpeta no está disponible, decirlo antes de
+  tocar datos de la hoja de vida.
 - **Tareas:** cada una en un issue asignado a quien la hace, antes de empezar, para no repetir trabajo.
 - **Cambios:** en una rama corta desde `main` y con pull request que revisa la otra persona. Nadie
   hace push directo a `main`: ese push publica el sitio.
-- **Al terminar:** si se tomó una decisión que el otro debe conocer, anotarla en
-  `docs/decisiones.md` dentro del mismo pull request.
+- **Al terminar:** anotar las decisiones que el otro deba conocer: las de código, en
+  `docs/decisiones.md` dentro del mismo pull request; las de contenido, en la carpeta de Drive.
 
 ## Datos de la hoja de vida
 
 - Los textos que muestra el sitio están en `src/locales/es.js` y `src/locales/en.js`; los datos
   para buscadores, además, en el `schema.org` de `index.html`. Un dato que cambia se actualiza en
   todos los sitios donde aparece.
-- La fuente de los datos es el CV maestro de Willy, que no está en este repo.
+- La fuente de los datos es el CV maestro de Willy, que se consulta en la carpeta compartida de
+  Drive y no se copia a este repo.
 - No inventar ni cambiar cargos, fechas, empresas, estudios, logros, cifras ni niveles sin el visto
   bueno de Willy. Si falta un dato o dos fuentes no coinciden, se pregunta.
-- El repo es público: no subir documentos personales, datos de contacto de terceros, información de
-  clientes ni claves.
+- El repo es público: no subir documentos personales, certificados, datos de contacto de terceros,
+  información de clientes, claves ni el enlace de la carpeta de Drive.
 
 ## Ramas y commits
 

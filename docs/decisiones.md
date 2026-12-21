@@ -1,7 +1,8 @@
-# Decisiones
+# Decisiones de código
 
-Lo que ya se decidió y sigue vigente, para que las dos personas que trabajan en el repo partan de lo
-mismo. Las tareas abiertas van en los issues y en [`PENDIENTES.md`](../PENDIENTES.md).
+Lo que ya se decidió sobre el código y sigue vigente, para que las dos personas que trabajan en el
+repo partan de lo mismo. Las decisiones sobre el contenido de la hoja de vida van en la carpeta
+compartida de Drive; las tareas abiertas, en los issues y en [`PENDIENTES.md`](../PENDIENTES.md).
 
 ## Cómo anotar una decisión
 
@@ -11,10 +12,11 @@ motivo se anota solo si consta; si no, se deja «no consta».
 
 ## Vigentes
 
-Esta primera lista se sacó del historial; la fecha es la del commit.
+Salvo la del 21 de diciembre de 2026, se sacaron del historial y la fecha es la del commit.
 
 | Fecha | Decisión | Motivo | Referencia |
 |---|---|---|---|
+| 2026-12-21 | La información compartida se maneja en una carpeta de Drive; el repo guarda el código, sus reglas y las decisiones de código | Los dos consultan lo mismo y el repo es público | #47 |
 | 2026-12-16 | La guía versionada es `GUIA-DEL-REPO.md`; las guías locales de cada PC no se versionan. Commits sin trailers de atribución | No consta | `cec2f40` |
 | 2026-12-12 | MUI 9: las props de sistema van dentro de `sx` | MUI 9 las ignora fuera de `sx`, sin dar error | `4e3fc2a` (#36) |
 | 2026-12-11 | Dependabot revisa npm y GitHub Actions cada lunes; menores y parches van en un solo PR | No llenar el repo de pull requests | `5f8063d` (#23) |
@@ -27,4 +29,3 @@ Esta primera lista se sacó del historial; la fecha es la del commit.
 
 - **Autoría de los commits:** la guía dice «Autor: Willy Corzo». Falta definir con qué autor firma la
   otra persona.
-- **CV maestro:** no está en el repo. Falta definir dónde lo consultan los dos.
