@@ -13,6 +13,7 @@ propio pull request.
 
 | Fecha | Qué quedó | PR |
 |---|---|---|
+| 22 dic | El menú del teléfono se anuncia con su nombre, «Menú», al abrirlo con un lector de pantalla | #58 |
 | 22 dic | Reglas para no repetir trabajo entre las dos cuentas de Willy: marca en el título del issue y punto tomado mientras siga abierto | #56 |
 | 22 dic | Las tarjetas de Estudios, Herramientas y Proyectos llegan hasta el final de la línea del título | #55 |
 | 22 dic | Botones de la portada antes de la presentación en el teléfono y foto más pequeña, sin recortes. Pie fijo solo en computador. Anillo de foco en botones y enlaces. Título visible en Estudios, Herramientas y Proyectos, con los de sección en horizontal. Zonas táctiles de 44 px, color de WhatsApp en el tema claro y ES y EN con la fuente del sitio | #54 |

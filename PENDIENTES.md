@@ -17,12 +17,6 @@ medidas sin fecha son del 21 de diciembre de 2026, en el sitio publicado.
 
 ---
 
-## Accesibilidad
-
-- [ ] **Nombre para el menú del teléfono.** Se abre como un diálogo sin nombre
-      para el lector de pantalla. Comprobado el 22 de diciembre. Va en
-      `NavBar.jsx`.
-
 ## Estudios, Herramientas y Proyectos
 
 - [ ] **Ancho sin usar** · **decisión pendiente**. `Secciones.jsx` fija 10 de 12

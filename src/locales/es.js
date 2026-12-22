@@ -17,6 +17,7 @@ export const es = {
     aria: {
       abrirMenu: 'Abrir menú',
       cerrarMenu: 'Cerrar menú',
+      menu: 'Menú',
       // Dicen la accion concreta, no una generica: asi un lector de pantalla
       // revela de paso en que tema e idioma esta la pagina ahora mismo.
       temaAOscuro: 'Cambiar a modo oscuro',
