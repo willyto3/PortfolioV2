@@ -617,7 +617,7 @@ export const en = {
         nombre: 'API Calculator',
         lugar: 'Personal project',
         imagen: 'calculadora-api.svg',
-        descripcion: 'Web app that corrects hydrometer readings to base conditions per ASTM D1298 and calculates the volume correction factor (VCF) per API MPMS 11.1, for crude oil, refined products and lubricating oils. In Spanish, English and Portuguese. Preceded by the Android app API Density ASTM D-1298, formerly published on Google Play.',
+        descripcion: 'Web app that corrects hydrometer readings to base conditions per ASTM D1298 and calculates the volume correction factor (VCF) per API MPMS 11.1, for crude oil, refined products and lubricating oils. In Spanish, English and Portuguese. New version of the Android app API Density ASTM D-1298, formerly published on Google Play.',
         tecnologias: ['Rust', 'Dioxus', 'WebAssembly'],
         url: 'https://willyto3.github.io/calculadora-api/',
         categoria: 'Metrology & Measurement',
