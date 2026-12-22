@@ -1,4 +1,4 @@
-import { Box, Button, Chip, Divider, useTheme } from '@mui/material'
+import { Box, Button, Chip, useTheme } from '@mui/material'
 import Typography from '@mui/material/Typography'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
@@ -8,6 +8,7 @@ import { Link as RouterLink } from 'react-router-dom'
 import { useT } from '../../locales/useT'
 import TextoFijo from '../../components/TextoFijo'
 import { useAnchosSuaves } from '../../hooks/useAnchosSuaves'
+import { RotadorRoles } from './RotadorRoles'
 
 const Presentacion = () => {
   const t = useT()
@@ -51,29 +52,7 @@ const Presentacion = () => {
         {t.home.nombre}
       </Typography>
 
-      <Divider
-        sx={{
-          my: '0.75rem',
-          borderColor: primary,
-          borderBottomWidth: 3,
-          width: { xs: '60%', md: '40%' },
-          mx: { xs: 'auto', md: 0 },
-        }}
-      />
-
-      {/* Fijo: es lo primero que busca quien contrata. Antes rotaba entre seis
-          roles cada 5 s, sin forma de pausarlo con teclado ni en tactil. */}
-      <Typography
-        variant='h2'
-        component='p'
-        sx={{
-          fontSize: 'clamp(1.25rem, 3.5vw, 2.5rem)',
-          fontWeight: 'bold',
-          color: primary,
-          m: 0
-        }}>
-        {t.home.cargo}
-      </Typography>
+      <RotadorRoles />
 
       <Box
         sx={{
@@ -87,7 +66,7 @@ const Presentacion = () => {
           // Sin regla lateral: el acento ya marca el divisor, el rol, el
           // boton solido y los chips. Un sexto acento aqui no anadia
           // jerarquia, solo competia. Sin padding la bio alinea su borde
-          // izquierdo con el cargo, los botones y los chips.
+          // izquierdo con el rol, los botones y los chips.
         }}
       >
         {t.home.bio.map((parrafo, i) => (
