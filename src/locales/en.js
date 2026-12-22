@@ -193,7 +193,7 @@ export const en = {
         'Performed fiscal measurement of crude and refined products at a high-volume station, with quality and quantity control of receipts and dispatches and reconciliation of volumetric balances, with loss control by calculating and analyzing volumes to identify possible measurement errors.',
         'Ran physicochemical analyses under ASTM and API MPMS to determine the properties that affect net volume (density, temperature, water and sediment).',
         'Implemented and maintained the ISO/IEC 17025:2017 management system with full metrological traceability, control of standards and calibrations.',
-        'Developed the LabCal system in Excel VBA to automate mass balances and physicochemical analyses, reducing manual error in volumetric settlement.',
+        'Developed the LabCal system in Excel VBA to automate physicochemical analyses, reducing manual error in volumetric settlement.',
       ],
     },
     {

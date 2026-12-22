@@ -193,7 +193,7 @@ export const es = {
         'Fiscalizar crudo y refinados en una estación de alto volumen, con control de calidad y cantidad sobre recibos y despachos y conciliación de balances volumétricos, con control de pérdidas mediante el cálculo y análisis de volúmenes para identificar posibles errores de medición.',
         'Realizar análisis fisicoquímicos bajo ASTM y API MPMS para determinar las propiedades que inciden en el volumen neto (densidad, temperatura, agua y sedimento).',
         'Implementar y mantener el sistema de gestión ISO/IEC 17025:2017 con trazabilidad metrológica completa, control de patrones y calibraciones.',
-        'Desarrollar el sistema LabCal en Excel VBA para automatizar balances de masa y análisis fisicoquímicos, reduciendo el error manual en la liquidación volumétrica.',
+        'Desarrollar el sistema LabCal en Excel VBA para automatizar análisis fisicoquímicos, reduciendo el error manual en la liquidación volumétrica.',
       ],
     },
     {
