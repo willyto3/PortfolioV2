@@ -91,18 +91,6 @@ quiera verificar Applus+ o Sabana Resources tiene que salir a buscarlo.
 
 ## Herramientas
 
-### Faltan Python y Power BI en la lista · verificado · **decisión pendiente**
-
-La página lista ocho herramientas: Excel, HTML, CSS, JavaScript, React, Git Hub,
-Word y SQL. **Python y Power BI no están**, pese a que los declaras en tres
-sitios: el rol «Desarrollador en Power BI» de la portada, las actividades de
-Ecopetrol («usando Python, SQL, Power BI y Power Automate») y el proyecto
-Tablero Escenarios Refinados.
-
-Desde que los chips de la portada los muestran, el hueco se nota más: alguien
-que los vea ahí y pulse «Herramientas» no los encuentra. O se añaden con su
-nivel y sus años, o se quitan de los chips.
-
 ### Los niveles no explican su escala · verificado · **decisión pendiente**
 
 Las barras muestran 90, 85, 75, 70, 70, 65, 65. Son autoevaluaciones sin
@@ -114,29 +102,19 @@ procesador de textos.
 
 ## Proyectos
 
-### El botón «Ver proyecto» está publicado pero dormido · **esperando tus URLs**
+### El botón «Ver proyecto» solo lo tiene la Calculadora API · verificado · observación
 
-`CardProyecto` ya acepta un campo `url` opcional y pinta el botón cuando existe
-(commit `16b9bd9`, verificado con una URL de prueba). **Ningún registro tiene
-`url` todavía**, así que hoy no se pinta en ninguna tarjeta: es la misma forma
-que la rama de certificados que se retiró en `978df5a`.
-
-Hace falta una URL pública por proyecto —repositorio, demo o incluso un
-artículo—: Sin Mediatas, Programador Digital Prodigio, Tablero Escenarios
-Refinados. Los que sean internos y no tengan nada público se quedan sin botón,
-que para eso el campo es opcional. **Si ninguno llega a tener URL, lo honesto
-es revertir `16b9bd9`.**
+`CardProyecto` pinta el botón cuando el registro trae `url`. Hoy solo la
+Calculadora API la tiene (#48). Los otros cinco son internos o no tienen nada
+público, y se quedan sin botón: el repo es público y no enlaza repos privados
+ni datos internos de la empresa.
 
 ### Las imágenes de los proyectos no son capturas · verificado · **decisión pendiente**
 
-Las tres son logos genéricos reutilizados de otras páginas: `sinmediatas.png`
-sale también en Experiencia y `excel.png` en Herramientas. Una página de
-proyectos sin capturas del trabajo pide confianza sin dar nada que mirar.
-
-### Solo tres proyectos, y el tercero queda suelto · verificado · observación
-
-Con `anchoTarjeta={{ xs: 12, md: 5.8 }}` van dos por fila, así que el tercero
-ocupa una fila él solo.
+Salvo la Calculadora API, que tiene su propio ícono, son logos genéricos que se
+repiten: `piton.png` en dos proyectos y `excel.png` en otros dos, también usado
+en Herramientas. Una página de proyectos sin capturas del trabajo pide confianza
+sin dar nada que mirar.
 
 ---
 
