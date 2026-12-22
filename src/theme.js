@@ -39,14 +39,11 @@ const AZUL_SOBRE_OSCURO = '#8AB8E6' // 7.05:1 sobre #1F2937
 const AZUL_HOVER_CLARO = '#163A5A' // 11.75:1 sobre #FFFFFF
 const AZUL_HOVER_OSCURO = '#BFD9F2' // 10.08:1 sobre #1F2937
 
-// Fondo tenue para chips y pistas de progreso en modo oscuro: 15% de
-// #8AB8E6 mezclado sobre background.paper. El texto del chip (primary[100])
-// queda a 7.48:1 sobre el.
+// Fondo tenue para chips en modo oscuro: 15% de #8AB8E6 mezclado sobre
+// background.paper. El texto del chip (primary[100]) queda a 7.48:1 sobre el.
 const AZUL_TENUE_OSCURO = '#2F3E51'
 
-// La tarjeta y la barra rellena solo distan 6.81:1, asi que ninguna pista de
-// color plano puede estar a 3:1 de ambas a la vez. Se prioriza que la barra
-// destaque (5.21:1) y la extension de la pista se marca con este borde.
+// Borde de esos chips: marca su limite a 3:1 o mas, que el fondo tenue no da.
 const BORDE_TENUE_OSCURO = '#6B7280' // 3.04:1 sobre #1F2937
 const BORDE_TENUE_CLARO = '#767676' // 4.54:1 sobre #FFFFFF
 
