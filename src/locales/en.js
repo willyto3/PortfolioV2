@@ -17,6 +17,7 @@ export const en = {
     aria: {
       abrirMenu: 'Open menu',
       cerrarMenu: 'Close menu',
+      menu: 'Menu',
       // They name the concrete action rather than a generic one, so a screen
       // reader also reveals which theme and language the page is in.
       temaAOscuro: 'Switch to dark mode',

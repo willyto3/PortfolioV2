@@ -232,6 +232,8 @@ const NavBar = () => {
           open={mobileOpen}
           onClose={handleDrawerToggle}
           ModalProps={{ keepMounted: true }}
+          // El role=dialog lo pone MUI en el papel, no en la raiz: el nombre va ahi
+          slotProps={{ paper: { 'aria-label': t.nav.aria.menu } }}
           sx={{
             display: { xs: 'block', lg: 'none' },
             '& .MuiDrawer-paper': {
