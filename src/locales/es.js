@@ -617,7 +617,7 @@ export const es = {
         nombre: 'Calculadora API',
         lugar: 'Proyecto personal',
         imagen: 'calculadora-api.svg',
-        descripcion: 'Aplicación web que lleva la lectura del hidrómetro a condiciones base según ASTM D1298 y calcula el factor de corrección de volumen (VCF) según API MPMS 11.1, para crudo, refinados y lubricantes. En español, inglés y portugués. Nueva versión de la app Android API Density ASTM D-1298, que estuvo publicada en Google Play.',
+        descripcion: 'Aplicación web que lleva la lectura del hidrómetro a condiciones base según ASTM D1298 y calcula el factor de corrección de volumen (VCF) según API MPMS 11.1, para crudo, refinados y lubricantes. En español, inglés y portugués.',
         tecnologias: ['Rust', 'Dioxus', 'WebAssembly'],
         url: 'https://willyto3.github.io/calculadora-api/',
         categoria: 'Metrología y Medición',
