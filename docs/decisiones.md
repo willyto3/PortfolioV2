@@ -2,7 +2,7 @@
 
 Lo que ya se decidió sobre el código y sigue vigente, para que las dos personas que trabajan en el
 repo partan de lo mismo. Las decisiones sobre el contenido de la hoja de vida van en la carpeta
-compartida de Drive; las tareas abiertas, en los issues y en [`PENDIENTES.md`](../PENDIENTES.md).
+compartida de Drive; el trabajo abierto, en [`PENDIENTES.md`](../PENDIENTES.md).
 
 ## Cómo anotar una decisión
 
