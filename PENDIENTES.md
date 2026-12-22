@@ -1,162 +1,89 @@
 # Pendientes
 
-Registro de lo que queda abierto tras la auditoría del proyecto y las
-revisiones de Inicio, colores, NavBar y Footer.
+Lo que está en curso, lo que falla según una medida y lo que falta comprobar.
+Las ideas y lo que no urge están en [MEJORAS-FUTURAS.md](MEJORAS-FUTURAS.md); lo
+cerrado, en [COMPLETADOS.md](COMPLETADOS.md).
 
-Cada punto indica si está **verificado** (medido en el navegador sobre el build
-de producción) o si es una **observación** sin comprobar, y si necesita una
-decisión tuya antes de tocarlo.
+**Decisión pendiente** significa que no se toca hasta que Willy decida. Las
+medidas sin fecha son del 21 de diciembre de 2026, en el sitio publicado.
 
 ---
 
-## Para recuperar las URLs indexables
+## En espera
 
-El sitio volvió al router de hash en `d9dc4b8` porque las rutas reales servían
-404 en producción. Recuperarlas exige estos cuatro pasos **en orden**:
+- [ ] **TypeScript 7** ([#46](https://github.com/willyto3/PortfolioV2/pull/46)).
+      No unir todavía: falla el lint, porque `typescript-eslint` solo admite
+      versiones anteriores a la 6.1. Se retoma cuando admita la 7.
+
+---
+
+## Accesibilidad
+
+- [ ] **Anillo de foco de 2 px en todos los botones.** Al navegar con teclado
+      solo aparece una mancha tenue, de 1,67:1 a 2,15:1, y hacen falta 3:1. Hoy
+      solo ES y EN tienen anillo. Va en `theme.js`, en `MuiButtonBase`.
+- [ ] **Nombre para el menú del teléfono.** Se abre como un diálogo sin nombre
+      para el lector de pantalla. Comprobado el 22 de diciembre. Va en
+      `NavBar.jsx`.
+- [ ] **Color de WhatsApp al pasar el puntero.** El verde queda en 1,59:1 en el
+      tema claro. Va en `Footer.jsx`.
+- [ ] **Zonas táctiles de 44 px** · **decisión pendiente**. Los botones de la
+      barra y los iconos del pie miden 40 × 40, y «Ver proyecto», 31 de alto.
+      Cumplen WCAG 2.5.8 AA (24 × 24), pero no los 44 × 44 que recomiendan Apple
+      y el nivel AAA. Subirlos cambia la altura de la barra.
+
+## Portada
+
+- [ ] **Botones en la primera pantalla.** A 500 × 900 empiezan en 909 px y lo
+      visible termina en 856. A 1366 × 650, en inglés, el pie los corta. Se
+      arregla con una foto más pequeña, en `home/index.jsx`, y según lo que se
+      decida del pie.
+- [ ] **Pie fijo** · **decisión pendiente**. Barra y pie ocupan 112 px
+      permanentes, casi un tercio de un teléfono en horizontal. Propuesta:
+      dejarlo fijo en computador y al final de la página en el teléfono.
+
+## Estudios, Herramientas y Proyectos
+
+- [ ] **Título visible.** El título de estas tres páginas solo lo oye un lector
+      de pantalla. En computador, además, los de sección van girados 90° y a
+      24 px, más pequeños que los de las tarjetas (32 px). Va en `Secciones.jsx`.
+- [ ] **Ancho sin usar** · **decisión pendiente**. `Secciones.jsx` fija 10 de 12
+      columnas, así que las secciones ocupan el 83 % del ancho: a 500 px quedan
+      40 libres por lado. Comprobado el 22 de diciembre.
+
+## Barra
+
+- [ ] **Fuente de ES y EN.** Se ven con la fuente del navegador, no con Fira
+      Sans. Va en `NavBar.jsx`.
+
+---
+
+## Para recuperar las URLs propias
+
+El sitio volvió al router de hash en `fd8262d` porque las rutas reales servían
+404 en producción. Mientras siga así, un buscador solo puede mostrar la portada.
+Recuperarlas exige estos pasos **en orden**:
 
 - [ ] **1. Crear la regla en Render.** Redirects/Rewrites → Source `/*`,
       Destination `/index.html`, Action **Rewrite**. Un `render.yaml` no sirve:
       su clave `routes:` solo aplica a servicios vinculados a un Blueprint, y
       este sitio se creó a mano.
 - [ ] **2. Comprobar que la regla funciona** pidiendo `/experiencia` en
-      producción: debe devolver 200, no 404.
+      producción: debe devolver 200, no 404. No vale hacerlo con `vite preview`,
+      que da 200 aunque la regla no exista.
 - [ ] **3. Volver a `createBrowserRouter`**, devolver las cuatro rutas al
       `sitemap.xml` con su test, y restaurar el canonical por ruta en
       `useMetadatosRuta`.
 - [ ] **4. Reponer en `index.html`** el puente que traduce `/#/ruta` a `/ruta`,
       para los enlaces antiguos que sigan circulando.
 
-> Cuidado al verificar: `vite preview` tiene fallback SPA y Render no. La misma
-> URL da 200 en local y 404 en producción, así que el paso 2 **tiene que**
-> hacerse contra el sitio real.
-
-- [ ] **Probar la barra por debajo de 1200px en un dispositivo real.** El
-      cambio del punto de corte a `lg` (commit `aa8a051`) se publicó sin poder
-      ejercitarlo: el entorno no permite redimensionar la ventana y el zoom no
-      mueve las media queries. Verificado el código, el valor de `lg` y el
-      comportamiento por encima del corte; **no** verificado por debajo.
-      Si falla, es revertir un único commit.
-
 ---
 
-## NavBar
+## Falta comprobar
 
-### Zonas táctiles de 40×40 · verificado · **decisión pendiente**
-
-Los botones de la barra miden 40×40 (también ES y EN). Cumplen
-WCAG 2.5.8 AA, que pide 24×24, pero quedan por debajo de los 44×44 que
-recomiendan Apple y el nivel AAA. Subirlos cambia la altura de la barra.
-
----
-
-## Footer
-
-### Zonas táctiles de 40×40 · verificado · **decisión pendiente**
-
-Los cinco iconos sociales. Mismo caso que la barra.
-
-### Cabecera y pie fijos comen 113px permanentes · verificado · **decisión pendiente**
-
-65px de cabecera *sticky* más 48px de pie fijo. En un móvil en horizontal
-(≈375px de alto) es casi un tercio de la pantalla. Es una decisión de diseño
-documentada en el código, no un fallo.
-
----
-
-## Portada
-
-### Esquinas de la foto · verificado · descartado por ti
-
-Se probó `border-radius: 12px` y la diferencia es imperceptible: el fondo
-blanco de la foto contrasta tanto con la tarjeta que el ojo va al rectángulo,
-no a las esquinas. Para que se notara habría que subir a 16–20px y empieza a
-parecer un avatar. El arreglo de fondo sería recortar la foto con fondo
-transparente, que es trabajo de imagen, no de CSS.
-
----
-
-## Experiencia
-
-### Ninguna tarjeta enlaza a nada · verificado · **decisión pendiente**
-
-Medido: **0 enlaces** dentro de `<main>`. Siete empresas y cuatro clientes
-citados, ninguno enlazado a su sitio. No es un fallo, pero un reclutador que
-quiera verificar Applus+ o Sabana Resources tiene que salir a buscarlo.
-
----
-
-## Estudios
-
----
-
-## Herramientas
-
-### Los niveles no explican su escala · verificado · **decisión pendiente**
-
-Las barras muestran 90, 85, 75, 70, 70, 65, 65. Son autoevaluaciones sin
-leyenda: nada dice respecto a qué. Word y Excel comparten el 90 y el rótulo
-«Avanzado», lo que iguala una herramienta que dominas tras quince años con un
-procesador de textos.
-
----
-
-## Proyectos
-
-### El botón «Ver proyecto» solo lo tiene la Calculadora API · verificado · observación
-
-`CardProyecto` pinta el botón cuando el registro trae `url`. Hoy solo la
-Calculadora API la tiene (#48). Los otros cinco son internos o no tienen nada
-público, y se quedan sin botón: el repo es público y no enlaza repos privados
-ni datos internos de la empresa.
-
-### Las imágenes de los proyectos no son capturas · verificado · **decisión pendiente**
-
-Salvo la Calculadora API, que tiene su propio ícono, son logos genéricos que se
-repiten: `piton.png` en dos proyectos y `excel.png` en otros dos, también usado
-en Herramientas. Una página de proyectos sin capturas del trabajo pide confianza
-sin dar nada que mirar.
-
----
-
-## Las tres páginas de `Secciones`
-
-### 16,7 % de ancho muerto en todas ellas · verificado · **decisión pendiente**
-
-`Secciones.jsx` fija `size={{ xs: 10 }}`, es decir 10 de 12 columnas: medido,
-las secciones ocupan el **83,3 %** del `<main>`. En escritorio son 159px
-perdidos a cada lado; **a 390px de viewport serían unos 32px por lado**, que en
-móvil es mucho. Afecta a Estudios, Herramientas y Proyectos.
-
----
-
-## Lo que se comprobó en estas cuatro páginas y salió limpio
-
-- **Jerarquía de encabezados correcta** en las cuatro: un `h1` por página y
-  después `h2`/`h3` sin saltos.
-- **Las 26 imágenes tienen `alt`** y todas cargan con `loading="lazy"`.
-- **Ningún desplazamiento de diseño.** Las 26 imágenes carecen de `width` y
-  `height`, pero —a diferencia de la foto de Inicio— aquí **no** provocan CLS:
-  cada contenedor tiene altura propia, sea por el flex de la tarjeta o por un
-  `height` explícito. Comprobado con clones que nunca cargan: la caja mide lo
-  mismo con imagen y sin ella. *No hace falta arreglarlo.*
-- **Listas semánticas** donde toca: 7 en Experiencia, 8 en Herramientas.
-- **Contraste**: cero fallos, ya cubierto en la revisión de color.
-
----
-
-## Transversales
-
-### El inglés no tiene URL propia · **decisión pendiente**
-
-El idioma es estado de cliente, así que `es` y `en` comparten URL y no se puede
-declarar `hreflang`. Para que Google indexe la versión en inglés harían falta
-rutas propias (`/en/...`), que es rediseñar la i18n, no un ajuste.
-
-### El chunk de locales trae los dos idiomas · **decisión pendiente**
-
-129 kB compartidos que se cargan siempre, con `es` y `en` completos aunque solo
-se use uno. Cargar solo el idioma activo ahorraría unos 64 kB, pero obliga a
-volver `useT` asíncrono: es un refactor, no un ajuste.
-
----
-
+- [ ] **En un teléfono real,** vertical y horizontal. Hasta ahora se ha visto a
+      500 px de ancho o más, que es el mínimo del navegador de pruebas.
+- [ ] **Con zoom al 200 %, con un lector de pantalla y con movimiento reducido.**
+- [ ] **Axe, Lighthouse y velocidad de carga.**
+- [ ] **`willycorzo.com` sin «www».** El 21 de diciembre no abrió desde el
+      navegador de pruebas; puede haber sido la conexión.

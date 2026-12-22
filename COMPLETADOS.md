@@ -1,24 +1,59 @@
 # Completados
 
-Trabajo cerrado desde `37c99cd`: **19 commits**, 27 archivos, +591 / −119 líneas.
+Trabajo cerrado, lo más reciente primero. Lo que sigue abierto está en
+[PENDIENTES.md](PENDIENTES.md) y las ideas, en
+[MEJORAS-FUTURAS.md](MEJORAS-FUTURAS.md).
 
-Cada entrada lleva el commit, qué se midió y con qué resultado. Las cifras son
-medidas en el navegador sobre el build de producción, no estimaciones.
-
-Lo que sigue abierto está en [PENDIENTES.md](PENDIENTES.md).
+Cada pull request agrega aquí una línea con lo que cerró. El detalle queda en el
+propio pull request.
 
 ---
 
-## Auditoría inicial
+## 21 y 22 de diciembre de 2026
 
-### `c7a1518` · Privacidad: fuera nombres y teléfonos de terceros
+| Fecha | Qué quedó | PR |
+|---|---|---|
+| 22 dic | Las tres listas de trabajo, al día, y la regla de qué va en cada una | #53 |
+| 22 dic | El menú se probó por debajo de 1200 px, a 1180 px en el sitio publicado: abre, muestra las cinco páginas y lleva a la elegida. Falta en un teléfono real | — |
+| 22 dic | Cargo fijo en la portada, texto de Experiencia a 16 px y Herramientas sin barras de nivel, con Python y Power BI primero. Cargo en Intertek y horas de Uninorte como en los certificados | #52 |
+| 22 dic | LabCal aparece solo con análisis fisicoquímicos, sin balances de masa | #51 |
+| 21 dic | Título del sitio como Líder de Medición, en la pestaña, en Google y al compartir. El programa Balance queda solo en OTI | #50 |
+| 21 dic | Datos corregidos: la Resolución 40236 es del Ministerio de Minas y Energía, empresa y cargo de Coveñas como en el certificado, y cargo y empresa actuales en los datos para buscadores. «Saltar al contenido» ya no abre la 404. Inglés revisado | #49 |
+| 21 dic | Calculadora API en Proyectos, con su enlace. Es la única con botón «Ver proyecto»: los otros cinco son internos o no tienen nada público | #48 |
+| 21 dic | Reglas para trabajar entre dos y registro de decisiones | #47 |
+| 21 dic | Actualización de `react-router-dom`, `vite` y `@eslint-react/eslint-plugin` | #45 |
+
+## Del 27 de septiembre al 16 de diciembre de 2026
+
+| Fecha | Qué quedó | Referencia |
+|---|---|---|
+| 16 dic | Guía del repo versionada y commits sin trailers | `cec2f40` |
+| 12 a 14 dic | Sabana Resources en lugar de Frontera Energy, tarjeta de IA generativa y párrafo de la portada con el cargo actual | #38, #41, #44 |
+| 11 a 13 dic | La página ya no salta al cambiar de rol o de idioma | #31, #33 a #35, #39, #40, #42 |
+| 11 y 12 dic | Paso a MUI 9 y ESLint 10, avisos de seguridad resueltos y Dependabot activo | #22 a #26, #32, #36, #37 |
+| 14 a 30 oct | Inicio, Experiencia, Estudios, Herramientas y Proyectos alineados con el CV maestro, con seis proyectos | #1, #2, #6 a #12, #17, #21 |
+| 14 a 23 oct | Azul del CV, selector ES y EN en texto, botones Anterior y Siguiente, cabeceras en fila y ajustes para tablet y teléfono | #4, #5, #13 a #16, #18 a #20 |
+| 14 oct | Descripción de Inicio para Google por debajo de 160 caracteres | #3 |
+| 27 sep | Python y Power BI en Herramientas | `c96b710` |
+| 27 sep | Vuelta a las rutas con hash, porque las reales daban 404 en producción | `fd8262d` |
+| 27 sep | Pruebas de datos en cada pull request, menú con enlaces reales y tema del sistema en la primera visita | `56ae0eb`, `cea4534`, `aebe8df` |
+
+---
+
+## Auditoría inicial, septiembre de 2026
+
+De aquí en adelante, el detalle de la auditoría desde `ea9623e`: **19 commits**,
+27 archivos, +591 / −119 líneas. Las cifras se midieron en el navegador sobre el
+build de producción de entonces.
+
+### `a5759e7` · Privacidad: fuera nombres y teléfonos de terceros
 
 Las tarjetas de experiencia publicaban **nombre completo y celular personal de
 seis exjefes**, en un sitio rastreable y con `max-snippet:-1`. Se eliminó el
 campo `jefe` entero —siete registros por idioma más la etiqueta— en vez de
 recortarlo: las referencias van en una entrevista, no en el marcado público.
 
-### `c626e47` · Rutas reales y metadatos por ruta
+### `99657a8` · Rutas reales y metadatos por ruta
 
 El router de hash dejaba cuatro de las cinco páginas sin URL indexable, así que
 `sitemap.xml` solo podía listar `/` y todo el bloque SEO de `index.html`
@@ -40,9 +75,10 @@ correcto por ruta, 404 en `noindex` sin canonical, y el canonical reapareciendo
 al salir de la 404 —un bug que introduje al escribir el hook y detecté
 probando—. `/#/proyectos` aterriza en `/proyectos` con el hash limpio.
 
-> Requiere una regla de rewrite en el host. Ver PENDIENTES.md.
+> Se revirtió en `fd8262d`: requiere una regla de rewrite en el host. Ver
+> PENDIENTES.md.
 
-### `394dce2` · Logos legibles en modo oscuro
+### `0c55f9d` · Logos legibles en modo oscuro
 
 Medido promediando la luminancia de los píxeles con alfa > 128 sobre la tarjeta
 oscura (`#1F2937`):
@@ -61,7 +97,7 @@ fondo claro. El token `placaLogo` es `#FFFFFF` en ambos temas; como coincide con
 tinta blanca y desaparecerían. `pickByTheme` ahora informa de si está cayendo al
 recurso del modo contrario, que es el único caso que la necesita.
 
-### `5221848` · Accesibilidad: encabezados, landmarks y movimiento
+### `75d72fa` · Accesibilidad: encabezados, landmarks y movimiento
 
 El nombre en la barra era el `h1` de las cinco páginas, así que ninguna tenía
 encabezado propio y Estudios, Herramientas y Proyectos saltaban de `h1` a `h3`.
@@ -75,12 +111,12 @@ párrafos. Orden final `h1 → h2 → h3` sin saltos, verificado en las seis rut
 enfocar —confirmado con ratón real: 11 s sin avanzar— y limpia el `setTimeout`
 que antes quedaba suelto al desmontar.
 
-### `c9134d8` · i18n: WhatsApp en inglés y claves muertas
+### `38d81ae` · i18n: WhatsApp en inglés y claves muertas
 
 Un visitante anglófono abría WhatsApp con un mensaje en español que no había
 escrito. Fuera también tres claves que ningún componente leía.
 
-### `3f64940` · Rendimiento: rutas diferidas y fuentes con preconnect
+### `96cfbd0` · Rendimiento: rutas diferidas y fuentes con preconnect
 
 La fuente entraba por `@import` en `index.css`, lo que obliga al navegador a
 descargar y parsear ese CSS antes de pedirla siquiera.
@@ -90,7 +126,7 @@ en la primera carga (170 → 167 kB gzip). Los chunks por ruta pesan 1–9 kB
 porque el contenido vive en el chunk compartido de locales (~129 kB) y el
 grueso es MUI.
 
-### `7bf7931` · Favicon, noscript y store versionado
+### `6fa5327` · Favicon, noscript y store versionado
 
 **Aquí introduje un bug y lo cacé probando.** Añadir `version: 1` al `persist`
 sin función `migrate` hace que Zustand **descarte el estado guardado**: todo
@@ -102,7 +138,7 @@ el formato v0 de producción.
 
 ## Portada
 
-### `3682209` · El rotador ya no salta
+### `a850c67` · El rotador ya no salta
 
 Por debajo de 390px los roles largos ocupan dos líneas y los cortos una, así que
 la caja alternaba entre 36 y **56px cada cinco segundos**, arrastrando la bio y
@@ -116,7 +152,7 @@ con `border-box`, de ahí `3.5rem` y no `3rem`.
 Se descartó una media query a 390px porque ese umbral depende del rol más largo
 y del tamaño de fuente: dejaría de funcionar en silencio al cambiar el texto.
 
-### `83b26d2` · La foto reserva su hueco
+### `08e73be` · La foto reserva su hueco
 
 Es la candidata a LCP —`eager`, `fetchPriority="high"`— pero no declaraba
 `width`, `height` ni `aspect-ratio`, así que su caja medía cero hasta que
@@ -129,7 +165,7 @@ va apilada sobre el texto, así que ese salto empujaba toda la presentación.
 `height: auto` es imprescindible junto a los atributos: sin él, el alto pintado
 sería el literal 1260px.
 
-### `640201e` · Minúsculas y unificación del grado
+### `5ee31db` · Minúsculas y unificación del grado
 
 *«Hola, Mi Nombre es»* llevaba mayúsculas que en español van en minúscula, y
 *«Hi, My Name is»* igual. Es la primera línea que se lee.
@@ -139,20 +175,20 @@ donde la bio, Estudios, los metadatos y el `schema.org` dicen «Maestría» (7
 sitios), y «Master in Project Management» donde el inglés usa «Master's» (3
 sitios). Se alineó el rotador, que era el que se desviaba.
 
-### `cf6998c` · Fundido de 800 → 350 ms
+### `c3459ef` · Fundido de 800 → 350 ms
 
 El ciclo gasta dos fundidos con el cambio de texto en opacidad cero. A 800 ms el
 elemento más visible de la portada estaba en transición 1,6 s de cada 5.
 Muestreando la opacidad real cada 50 ms: el rol pasa de ser plenamente legible
 un ~68 % del tiempo a un **91 %**.
 
-### `cace581` · Saludo como párrafo y ancho redundante
+### `1321139` · Saludo como párrafo y ancho redundante
 
 El saludo era un `div` con tipografía de encabezado. La caja de la bio llevaba
 además `width: 95%` sobre `maxWidth: 72ch`: en escritorio no hacía nada y en
 móvil solo la dejaba 5 % corta respecto a la fila de chips.
 
-### `97930ff` · Las dos llamadas a la acción que faltaban
+### `314e335` · Las dos llamadas a la acción que faltaban
 
 Un visitante leía toda la presentación y no tenía nada que pulsar. Un botón
 sólido lleva a Experiencia y uno con borde abre WhatsApp.
@@ -161,7 +197,7 @@ sólido lleva a Experiencia y uno con borde abre WhatsApp.
 con 50 % de alfa — **2.19:1 en claro y 2.72:1 en oscuro**, por debajo del 3:1
 que WCAG 1.4.11 exige al límite de un control. A opacidad plena: 5.18 y 6.81.
 
-### `05ad421` · Foto más grande en el móvil
+### `a706810` · Foto más grande en el móvil
 
 A `maxWidth: 200` el retrato ocupaba el 51 % de una pantalla de 390px. A 270:
 75 % a 360px, 69 % a 390px, 65 % a 414px. Por debajo de ~340px manda el
@@ -171,7 +207,7 @@ contenedor, así que ahí no cambia nada. Escritorio intacto.
 
 ## Color, NavBar y Footer
 
-### `9490f2a` · Las superficies tienen canto propio
+### `d7f78aa` · Las superficies tienen canto propio
 
 Medido en ambos temas: página y tarjeta distan **1.05:1 en claro** y **1.21:1 en
 oscuro**. Nada las separaba salvo la sombra de elevación, así que con sombras
@@ -182,7 +218,7 @@ la tarjeta clara, 2.56:1 sobre la oscura. Deliberadamente **por debajo de 3:1**:
 una tarjeta es estructura, no un control, y un gris más fuerte la convertiría en
 un marco pesado.
 
-### `e6fc9ab` · El cajón por encima de la barra
+### `5338df8` · El cajón por encima de la barra
 
 La barra usaba `zIndex: drawer + 1`, que es el patrón de un cajón **permanente**
 bajo una barra completa. Este es temporal y con backdrop, así que ese valor
@@ -193,7 +229,7 @@ Verificado con `elementFromPoint`: en las coordenadas del botón de cerrar
 respondía **la cabecera**; ahora responde el cajón. Sin regresión: con 600px de
 scroll y siete tarjetas debajo, la barra sigue fijada y recibiendo clics.
 
-### `8d43fc8` · Los botones anuncian su estado
+### `6b5a145` · Los botones anuncian su estado
 
 Llevaban etiqueta fija —«Cambiar tema», «Cambiar idioma»—, así que quien usa
 lector de pantalla no sabía en qué tema ni en qué idioma estaba. Ahora nombran
@@ -201,12 +237,12 @@ la acción concreta, lo que revela el estado de paso: «Cambiar a modo claro» s
 aparece con el tema oscuro activo. Se sustituyeron las claves genéricas en vez
 de añadir nuevas, para no dejar nada muerto detrás.
 
-### `9aca4c2` · `tel:` sin espacios
+### `e81c350` · `tel:` sin espacios
 
 El `href` era `tel:+57 301 789 3883`. RFC 3966 no admite espacios. El texto
 visible y el nombre accesible los conservan.
 
-### `aa8a051` · El cajón llega hasta `lg`
+### `0d71af9` · El cajón llega hasta `lg`
 
 Las pestañas sustituían al cajón en `sm`, pero las cinco suman **533px** y
 `MuiTabs` recorta en silencio lo que no cabe, sin flechas ni aviso:
@@ -220,7 +256,8 @@ Las pestañas sustituían al cajón en `sm`, pero las cinco suman **533px** y
 En una tablet en vertical, dos de las cinco rutas eran inalcanzables con ratón o
 dedo. Ahora las pestañas solo entran a partir de `lg`, donde caben las cinco.
 
-> Sin verificar por debajo de 1200px. Ver PENDIENTES.md.
+> Comprobado a 1180 px el 22 de diciembre. Falta en un teléfono real: ver
+> PENDIENTES.md.
 
 ---
 
@@ -230,11 +267,22 @@ dedo. Ahora las pestañas solo entran a partir de `lg`, donde caben las cinco.
   Mínimo 4.54:1 en claro y 5.86:1 en oscuro.
 - **Contraste no textual (WCAG 1.4.11):** 38 elementos, cero fallos.
 - **Foco de teclado:** visible mediante el *ripple* pulsante de MUI, 4.61:1.
+  La medida del 21 de diciembre da menos de 3:1: ver PENDIENTES.md.
 - **Cajón móvil:** cierra con Escape, bloquea el scroll del `body`, pone
   `aria-hidden` al fondo y devuelve el foco.
 - **Enlaces externos:** los cinco con `rel="noopener noreferrer"`.
 - **Reserva del pie:** `padding-bottom` del `main` = 48px = altura real. Exacto.
 - **Paridad de locales:** 324 rutas de clave en cada archivo, cero huérfanas.
+- **Encabezados** de Experiencia, Estudios, Herramientas y Proyectos: un `h1`
+  por página y después `h2` y `h3`, sin saltos.
+- **Imágenes** de esas cuatro páginas: todas con `alt` y `loading="lazy"`. No
+  llevan `width` ni `height`, y aun así la página no salta, porque cada
+  contenedor tiene alto propio. No hace falta arreglarlo.
+
+### Descartado por Willy
+
+- **Redondear las esquinas de la foto de la portada.** A 12 px no se nota y a
+  16–20 px empieza a parecer un avatar.
 
 ### Tres falsos positivos descartados
 

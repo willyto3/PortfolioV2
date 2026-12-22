@@ -1,8 +1,9 @@
 # Guía del repo — Hoja de vida (PortfolioV2)
 
 Lo propio de este repo: ramas, commits, comandos y arquitectura. El trabajo abierto está en
-[`PENDIENTES.md`](./PENDIENTES.md), lo cerrado en [`COMPLETADOS.md`](./COMPLETADOS.md) y las
-decisiones de código en [`docs/decisiones.md`](./docs/decisiones.md).
+[`PENDIENTES.md`](./PENDIENTES.md), las ideas en [`MEJORAS-FUTURAS.md`](./MEJORAS-FUTURAS.md), lo
+cerrado en [`COMPLETADOS.md`](./COMPLETADOS.md) y las decisiones de código en
+[`docs/decisiones.md`](./docs/decisiones.md).
 
 ## Trabajo entre dos
 
@@ -13,12 +14,18 @@ decisiones de código en [`docs/decisiones.md`](./docs/decisiones.md).
 - **Al empezar:** leer esta guía, `docs/decisiones.md` y las decisiones de la carpeta de Drive, y
   revisar los issues y pull requests abiertos. Si la carpeta no está disponible, decirlo antes de
   tocar datos de la hoja de vida.
-- **Tareas:** cada una en un issue asignado a quien la hace, antes de empezar, para no repetir trabajo.
+- **Listas:** cada punto está en una sola. En `PENDIENTES.md`, lo que está en curso, lo que
+  falla y lo que falta comprobar; en `MEJORAS-FUTURAS.md`, las ideas que no urgen; en
+  `COMPLETADOS.md`, lo cerrado. Lo pendiente sobre el contenido del CV va en la carpeta de Drive.
+- **Tareas:** antes de empezar un punto, abrir un issue asignado a quien lo hace, para no repetir
+  trabajo. El issue lleva solo el título y el enlace a la lista, sin copiar el detalle, y lo cierra el
+  pull request.
 - **Cambios:** en una rama corta desde `main` y con pull request. Las aprobaciones las hace Willy:
   los cambios de la otra persona se unen cuando Willy los aprueba, y los de Willy no necesitan otra
   aprobación. Nadie hace push directo a `main`: ese push publica el sitio.
-- **Al terminar:** anotar las decisiones que el otro deba conocer: las de código, en
-  `docs/decisiones.md` dentro del mismo pull request; las de contenido, en la carpeta de Drive.
+- **Al terminar:** en el mismo pull request, pasar el punto de su lista a `COMPLETADOS.md` y anotar las
+  decisiones que el otro deba conocer: las de código, en `docs/decisiones.md`; las de contenido, en la
+  carpeta de Drive.
 
 ## Datos de la hoja de vida
 
@@ -151,7 +158,7 @@ Hash router — routes live under `/#/…`, so no server configuration is needed
 > need a rewrite rule on the host — in Render: Redirects/Rewrites → Source `/*`,
 > Destination `/index.html`, Action `Rewrite` — and it was never created, so
 > every path except `/` served a bare Render 404 on reload or direct entry.
-> Reverted in `d9dc4b8`. `vite preview` hides this: it has an SPA fallback that
+> Reverted in `fd8262d`. `vite preview` hides this: it has an SPA fallback that
 > Render does not, so the same URL is 200 locally and 404 in production.
 >
 > To go back to real paths, in this order: create the Render rule, switch to
