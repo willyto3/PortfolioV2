@@ -130,7 +130,7 @@ export const es = {
       fecha: 'Febrero 2025 - Actual',
       lugar: 'Bogotá D.C., Colombia',
       actividades: [
-        'Fiscalizar volúmenes y calidad de hidrocarburos (crudos livianos, profundos y pesados) despachados a terceros, asegurando la trazabilidad metrológica en los puntos de transferencia de custodia.',
+        'Fiscalizar volúmenes y calidad de hidrocarburos (crudos livianos y pesados) despachados a terceros, asegurando la trazabilidad metrológica en los puntos de transferencia de custodia.',
         'Asegurar la calibración y verificación de medidores, tanques y equipos de laboratorio.',
         'Participar en auditorías metrológicas a los sistemas de medición, verificando el cumplimiento de API MPMS y de la Resolución 40236 de 2022 del Ministerio de Minas y Energía, y atender las reclamaciones asociadas.',
         'Coordinar inspecciones y planes de mejora en los sistemas de medición.',

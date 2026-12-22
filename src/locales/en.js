@@ -130,7 +130,7 @@ export const en = {
       fecha: 'February 2025 - Present',
       lugar: 'Bogotá D.C., Colombia',
       actividades: [
-        'Perform fiscal measurement of hydrocarbon volumes and quality (light, deep and heavy crudes) dispatched to third parties, ensuring metrological traceability at custody transfer points.',
+        'Perform fiscal measurement of hydrocarbon volumes and quality (light and heavy crudes) dispatched to third parties, ensuring metrological traceability at custody transfer points.',
         'Ensure calibration and verification of meters, tanks and laboratory equipment.',
         'Take part in metrological audits of measurement systems, verifying compliance with API MPMS and Resolution 40236 of 2022 of the Colombian Ministry of Mines and Energy, and handle the related claims.',
         'Coordinate inspections and improvement plans for measurement systems.',
