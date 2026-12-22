@@ -12,14 +12,19 @@ cerrado en [`COMPLETADOS.md`](./COMPLETADOS.md) y las decisiones de código en
   contenido de la hoja de vida. Cada persona tiene esa carpeta en el Context de su proyecto.
   Se comparte completa la carpeta «01 Personal»; lo de este proyecto está adentro, en «Hoja de vida».
 - **Al empezar:** leer esta guía, `docs/decisiones.md` y las decisiones de la carpeta de Drive, y
-  revisar los issues y pull requests abiertos. Si la carpeta no está disponible, decirlo antes de
-  tocar datos de la hoja de vida.
+  revisar `main` al día y los issues y pull requests abiertos: no basta con lo que recuerde el chat.
+  Si la carpeta no está disponible, decirlo antes de tocar datos de la hoja de vida.
 - **Listas:** cada punto está en una sola. En `PENDIENTES.md`, lo que está en curso, lo que
   falla y lo que falta comprobar; en `MEJORAS-FUTURAS.md`, las ideas que no urgen; en
   `COMPLETADOS.md`, lo cerrado. Lo pendiente sobre el contenido del CV va en la carpeta de Drive.
 - **Tareas:** antes de empezar un punto, abrir un issue asignado a quien lo hace, para no repetir
   trabajo. El issue lleva solo el título y el enlace a la lista, sin copiar el detalle, y lo cierra el
   pull request.
+- **Punto tomado:** un issue o pull request abierto quiere decir que alguien ya tiene ese punto. Nadie
+  más lo toca, tampoco desde la otra cuenta.
+- **Las dos cuentas de Willy:** usan el mismo usuario de GitHub, así que la asignación no dice cuál
+  trabaja el punto. El título del issue empieza por `[personal]` o `[team]`, según la cuenta. Quien
+  tiene su propio usuario de GitHub solo se lo asigna, sin marca.
 - **Cambios:** en una rama corta desde `main` y con pull request. Las aprobaciones las hace Willy:
   los cambios de la otra persona se unen cuando Willy los aprueba, y los de Willy no necesitan otra
   aprobación. Nadie hace push directo a `main`: ese push publica el sitio.
