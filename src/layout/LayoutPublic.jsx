@@ -1,7 +1,7 @@
 // Importacion de Outlet de React Router
 import { Outlet, ScrollRestoration } from 'react-router-dom'
 // Importamos useMemo de React
-import { Suspense, useMemo } from 'react'
+import { Suspense, useMemo, useRef } from 'react'
 // Importamos CssBaseLine, Theme Provider y createTheme de mui Material
 import { Box, CircularProgress, CssBaseline, ThemeProvider, createTheme } from '@mui/material'
 // Importamos themeSettings del arhivo theme
@@ -18,6 +18,14 @@ import { useT } from '../locales/useT'
 
 const LayoutPublic = () => {
   const t = useT()
+  // Con router de hash, dejar que el enlace navegue a #contenido abria la 404:
+  // el router lo lee como una ruta. Se mueve el foco sin tocar la direccion.
+  const contenidoRef = useRef(null)
+  const saltarAlContenido = event => {
+    event.preventDefault()
+    contenidoRef.current?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }
   // Se hace uso de la Store
   const mode = useCVStore(state => state.mode)
   const theme = useMemo(() => createTheme(themeSettings(mode)), [mode])
@@ -34,6 +42,7 @@ const LayoutPublic = () => {
         <Box
           component='a'
           href='#contenido'
+          onClick={saltarAlContenido}
           sx={{
             position: 'absolute',
             left: '-9999px',
@@ -54,7 +63,9 @@ const LayoutPublic = () => {
         <Box
           component='main'
           id='contenido'
-          sx={{ flex: 1, display: 'flex', flexDirection: 'column', pb: ALTURA_FOOTER }}
+          ref={contenidoRef}
+          tabIndex={-1}
+          sx={{ flex: 1, display: 'flex', flexDirection: 'column', pb: ALTURA_FOOTER, outline: 'none' }}
         >
           <Suspense
             fallback={

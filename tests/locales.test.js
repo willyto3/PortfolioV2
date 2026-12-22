@@ -120,6 +120,16 @@ test('el sitemap declara solo la raiz mientras el router sea de hash', () => {
   assert.deepEqual(enElSitemap, ['https://www.willycorzo.com/'])
 })
 
+// index.html repite el cargo y la empresa actuales para los buscadores, y ya se
+// quedo una vez con el empleo anterior.
+test('schema.org declara el cargo y la empresa actuales', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
+  const persona = JSON.parse(json)['@graph'].find(n => n['@type'] === 'Person')
+  assert.equal(persona.jobTitle, es.experiencia[0].cargo)
+  assert.equal(persona.worksFor.name, es.experiencia[0].empresa)
+})
+
 // El enlace de WhatsApp lleva un mensaje precargado: si no se traduce, un
 // visitante anglofono abre el chat con un texto en español que no escribio.
 test('el mensaje precargado de WhatsApp esta traducido', () => {
