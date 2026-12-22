@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="140 62 320 348" role="img" aria-label="Calculadora API">
+  <defs>
+    <linearGradient id="a" x1="149" x2="388" y1="0" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF42A"/>
+      <stop offset="1" stop-color="#FB8C12"/>
+    </linearGradient>
+  </defs>
+  <path transform="translate(63)" fill="#2F49FF" d="M264 74 Q272 66 280 74 Q330 138 372 218 C388 249 388 262 388 283 A119.5 119.5 0 0 1 149 283 C149 262 152 247 167 218 Q210 142 264 74 Z"/>
+  <path transform="translate(34)" fill="#0A0A0A" d="M264 74 Q272 66 280 74 Q330 138 372 218 C388 249 388 262 388 283 A119.5 119.5 0 0 1 149 283 C149 262 152 247 167 218 Q210 142 264 74 Z"/>
+  <path fill="url(#a)" d="M264 74 Q272 66 280 74 Q330 138 372 218 C388 249 388 262 388 283 A119.5 119.5 0 0 1 149 283 C149 262 152 247 167 218 Q210 142 264 74 Z"/>
+</svg>

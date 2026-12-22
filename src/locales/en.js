@@ -60,7 +60,7 @@ export const en = {
     '/proyectos': {
       titulo: 'Projects | Willy Corzo',
       descripcion:
-        'Software for hydrocarbon metrology and measurement: laboratory management, flow meter analysis, an API density app and automation with Python and VBA.',
+        'Software for hydrocarbon metrology and measurement: laboratory management, flow meter analysis, an API calculator and automation with Python and VBA.',
     },
   },
 
@@ -615,10 +615,12 @@ export const en = {
         categoria: 'Metrology & Measurement',
       },
       {
-        nombre: 'App API Density ASTM D-1298',
+        nombre: 'API Calculator',
         lugar: 'Personal project',
-        imagen: 'app-densidad.svg',
-        descripcion: 'Android app, formerly published on Google Play, for calculating the API density of hydrocarbons according to ASTM D-1298.',
+        imagen: 'calculadora-api.svg',
+        descripcion: 'Web app that corrects hydrometer readings to base conditions per ASTM D1298 and calculates the volume correction factor (VCF) per API MPMS 11.1, for crude oil, refined products and lubricating oils. In Spanish, English and Portuguese.',
+        tecnologias: ['Rust', 'Dioxus', 'WebAssembly'],
+        url: 'https://willyto3.github.io/calculadora-api/',
         categoria: 'Metrology & Measurement',
       },
       {
