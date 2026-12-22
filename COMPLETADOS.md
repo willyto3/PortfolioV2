@@ -13,6 +13,7 @@ propio pull request.
 
 | Fecha | Qué quedó | PR |
 |---|---|---|
+| 22 dic | Las tarjetas de Estudios, Herramientas y Proyectos llegan hasta el final de la línea del título | #55 |
 | 22 dic | Botones de la portada antes de la presentación en el teléfono y foto más pequeña, sin recortes. Pie fijo solo en computador. Anillo de foco en botones y enlaces. Título visible en Estudios, Herramientas y Proyectos, con los de sección en horizontal. Zonas táctiles de 44 px, color de WhatsApp en el tema claro y ES y EN con la fuente del sitio | #54 |
 | 22 dic | Las tres listas de trabajo, al día, y la regla de qué va en cada una | #53 |
 | 22 dic | El menú se probó por debajo de 1200 px, a 1180 px en el sitio publicado: abre, muestra las cinco páginas y lleva a la elegida. Falta en un teléfono real | — |

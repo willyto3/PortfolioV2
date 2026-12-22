@@ -31,7 +31,9 @@ const Seccion = ({ titulo, items, Tarjeta, getKey, anchoTarjeta }) => {
         {titulo}
       </Typography>
 
-      <Grid container sx={{ gap: '1rem' }}>
+      {/* spacing y no gap: con gap las dos columnas no llenaban el ancho y las
+          tarjetas terminaban antes que la linea del titulo */}
+      <Grid container spacing={2}>
         {items.map(item => (
           <Grid size={anchoTarjeta} key={getKey(item)} sx={{ display: 'flex' }}>
             <Tarjeta {...item} />
@@ -44,7 +46,7 @@ const Seccion = ({ titulo, items, Tarjeta, getKey, anchoTarjeta }) => {
 
 // Layout compartido por Estudios, Herramientas y Proyectos: una lista de
 // secciones, cada una con su titulo encima y su rejilla de tarjetas.
-const Secciones = ({ titulo, grupos, Tarjeta, getKey, anchoTarjeta = { xs: 12, lg: 5.8 } }) => (
+const Secciones = ({ titulo, grupos, Tarjeta, getKey, anchoTarjeta = { xs: 12, lg: 6 } }) => (
   <Paper elevation={0} sx={{ backgroundColor: 'transparent' }}>
     {/* Igual que el de Experiencia */}
     <Typography
