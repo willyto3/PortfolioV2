@@ -2,7 +2,6 @@ import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import CardMedia from '@mui/material/CardMedia'
-import LinearProgress from '@mui/material/LinearProgress'
 import List from '@mui/material/List'
 import ListItem from '@mui/material/ListItem'
 import ListItemText from '@mui/material/ListItemText'
@@ -11,7 +10,7 @@ import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord'
 import { useTheme } from '@mui/material'
 import { useT } from '../../locales/useT'
 
-const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento, nivel, anios, usos }) => {
+const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento, anios, usos }) => {
   const t = useT()
   const theme = useTheme()
   const primary = theme.palette.primary.main
@@ -31,7 +30,7 @@ const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento,
       }}
     >
       {/* Igual que en Experiencia: desde sm la cabecera es una fila (icono,
-          nombre, nivel y barra) y la descripcion y los usos van debajo a todo
+          nombre, nivel y anios) y la descripcion y los usos van debajo a todo
           el ancho. En movil todo se apila. */}
       <Box
         sx={{
@@ -81,47 +80,19 @@ const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento,
             {titulo}
           </Typography>
 
-          {/* Nivel + anios */}
-          <Box
-            sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              mt: '0.4rem',
-              mb: '0.2rem'
-            }}>
-            <Typography variant='h4' component='p' sx={{
-              fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)'
-            }}>
-              {conocimiento}
-            </Typography>
+          {/* Nivel y anios, sin barra: un porcentaje sin escala no dice
+              respecto a que, y la barra no tenia nombre accesible */}
+          <Typography variant='h4' component='p' sx={{
+            fontSize: 'clamp(0.875rem, 1.5vw, 1.25rem)',
+            mt: '0.4rem'
+          }}>
+            {conocimiento}
             {anios && (
-              <Typography
-                variant='h4'
-                component='p'
-                sx={{
-                  color: 'text.secondary',
-                  fontSize: 'clamp(0.75rem, 1.2vw, 1rem)'
-                }}>
-                {anios} {anios === 1 ? t.herramientasUI.anio : t.herramientasUI.anios}
-              </Typography>
+              <Box component='span' sx={{ color: 'text.secondary' }}>
+                {` · ${anios} ${anios === 1 ? t.herramientasUI.anio : t.herramientasUI.anios}`}
+              </Box>
             )}
-          </Box>
-
-          {/* Barra de progreso */}
-          {nivel && (
-            <LinearProgress
-              variant='determinate'
-              value={nivel}
-              sx={{
-                height: 6,
-                borderRadius: 3,
-                backgroundColor: theme.palette.primary.soft,
-                border: `1px solid ${theme.palette.primary.softBorder}`,
-                '& .MuiLinearProgress-bar': { backgroundColor: primary, borderRadius: 3 },
-              }}
-            />
-          )}
+          </Typography>
         </Box>
       </Box>
 

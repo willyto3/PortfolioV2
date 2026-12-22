@@ -104,12 +104,13 @@ test('las claves de React de cada listado son unicas', () => {
   }
 })
 
-test('el nivel de cada herramienta esta entre 0 y 100', () => {
-  for (const [nombre, loc] of Object.entries(locales)) {
-    for (const item of loc.estudios.herramientas.items) {
-      assert.ok(item.nivel >= 0 && item.nivel <= 100, `${nombre} ${item.titulo}: nivel ${item.nivel}`)
-    }
-  }
+// La pagina agrupa por orden de aparicion: mover una herramienta en un solo
+// idioma cambiaria las secciones al pulsar el conmutador.
+test('las herramientas van en el mismo orden y con los mismos anios en ambos idiomas', () => {
+  const resumen = loc => loc.estudios.herramientas.items.map(i => `${i.imagen} ${i.anios}`)
+  assert.deepEqual(resumen(es), resumen(en))
+  assert.equal(es.estudios.herramientas.items[0].titulo, 'Python')
+  assert.equal(es.estudios.herramientas.items[1].titulo, 'Power BI')
 })
 
 // Con router de hash la unica URL indexable es la raiz. Si algun dia se vuelve

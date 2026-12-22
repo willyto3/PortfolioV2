@@ -4,7 +4,6 @@ import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import { useRef } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
-import { RotadorRoles } from './RotadorRoles'
 
 import { useT } from '../../locales/useT'
 import TextoFijo from '../../components/TextoFijo'
@@ -52,7 +51,20 @@ const Presentacion = () => {
         }}
       />
 
-      <RotadorRoles />
+      {/* Fijo: es lo primero que busca quien contrata. Antes rotaba entre seis
+          roles cada 5 s, sin forma de pausarlo con teclado ni en tactil. */}
+      <Typography
+        variant='h2'
+        component='p'
+        sx={{
+          fontSize: 'clamp(1.25rem, 3.5vw, 2.5rem)',
+          fontWeight: 'bold',
+          color: primary,
+          m: 0,
+          py: '0.25rem'
+        }}>
+        {t.home.cargo}
+      </Typography>
 
       <Box
         sx={{
@@ -60,13 +72,12 @@ const Presentacion = () => {
           // 95% anterior solo restaba un margen derecho asimetrico.
           maxWidth: '72ch',
           mx: { xs: 'auto', md: 0 },
-          // En movil el rotador ya reserva dos lineas para los roles largos;
-          // con 1,5rem encima, un rol de una linea dejaba un hueco de ~50px.
+          // En movil la bio va mas cerca del cargo, que es a quien acompaña.
           mt: { xs: '0.5rem', md: '1.5rem' },
           // Sin regla lateral: el acento ya marca el divisor, el rol, el
           // boton solido y los chips. Un sexto acento aqui no anadia
           // jerarquia, solo competia. Sin padding la bio alinea su borde
-          // izquierdo con el rotador, los botones y los chips.
+          // izquierdo con el cargo, los botones y los chips.
         }}
       >
         {t.home.bio.map((parrafo, i) => (

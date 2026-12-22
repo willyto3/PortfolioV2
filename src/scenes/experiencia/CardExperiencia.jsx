@@ -38,8 +38,11 @@ const InfoRow = ({ icon: Icon, children, color }) => (
     <Typography
       component='span'
       sx={{
-        fontSize: 'clamp(0.85rem, 1.3vw, 1rem)',
-        lineHeight: 1.5
+        // 16px tambien en movil: es el texto que se viene a leer. 64ch de
+        // Fira Sans son unos 75 caracteres por linea.
+        fontSize: '1rem',
+        lineHeight: 1.5,
+        maxWidth: '64ch'
       }}>
       {children}
     </Typography>
