@@ -47,6 +47,11 @@ const AZUL_TENUE_OSCURO = '#2F3E51'
 const BORDE_TENUE_OSCURO = '#6B7280' // 3.04:1 sobre #1F2937
 const BORDE_TENUE_CLARO = '#767676' // 4.54:1 sobre #FFFFFF
 
+const anilloFoco = mode => ({
+  outline: `2px solid ${mode === 'dark' ? AZUL_SOBRE_OSCURO : AZUL_SOBRE_CLARO}`,
+  outlineOffset: '2px',
+})
+
 // mui theme settings
 export const themeSettings = mode => {
   return {
@@ -150,6 +155,40 @@ export const themeSettings = mode => {
       body1: {
         fontSize: 'clamp(0.95rem, 1vw, 1.125rem)',
         lineHeight: 1.6,
+      },
+    },
+    components: {
+      // Anillo de foco de 2 px en el color de acento, que llega a 3:1 (WCAG
+      // 1.4.11) sobre la pagina, las tarjetas, la barra y el pie. Sin el, MUI
+      // solo pinta una mancha tenue. Enlaces y botones comparten el mismo.
+      MuiCssBaseline: {
+        styleOverrides: {
+          'a:focus-visible': anilloFoco(mode),
+        },
+      },
+      MuiButtonBase: {
+        styleOverrides: {
+          root: { '&.Mui-focusVisible': anilloFoco(mode) },
+        },
+      },
+      // 44 px de zona tactil. El anillo va por dentro en los que tocan el borde
+      // de la barra, del pie o del cajon, donde por fuera quedaria cortado.
+      MuiIconButton: {
+        styleOverrides: {
+          root: {
+            minWidth: 44,
+            minHeight: 44,
+            '&.Mui-focusVisible': { outlineOffset: '-2px' },
+          },
+        },
+      },
+      MuiListItemButton: {
+        styleOverrides: {
+          root: { '&.Mui-focusVisible': { outlineOffset: '-2px' } },
+        },
+      },
+      MuiButton: {
+        styleOverrides: { root: { minHeight: 44 } },
       },
     },
   }
