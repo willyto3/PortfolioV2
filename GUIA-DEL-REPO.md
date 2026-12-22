@@ -83,7 +83,7 @@ Home and `LayoutPublic` ship in the initial bundle; the other four scenes are `R
 - `src/scenes/` — One folder per page (`home`, `experiencia`, `estudios`, `herramientas`, `proyectos`, `error404`). Each has an `index.jsx` plus its card sub-components.
 - `src/components/` — Shared components:
   - `NavBar.jsx`, `Footer.jsx`
-  - `Secciones.jsx` — the layout behind Estudios, Herramientas and Proyectos (see below). Also owns the visually-hidden `<h1>` those three pages need.
+  - `Secciones.jsx` — the layout behind Estudios, Herramientas and Proyectos (see below). Also owns the `<h1>` of those three pages.
 - `src/hooks/useMetadatosRuta.js` — per-route document head (title, description, canonical, `og:*`, `robots`) plus `<html lang>`.
 - `src/layout/LayoutPublic.jsx` — Theme provider setup, global layout.
 - `src/router/index.jsx` — `createHashRouter` with `LayoutPublic` as parent and scenes as children; the four non-home scenes are `React.lazy`.
@@ -135,7 +135,7 @@ To add another language: create `locales/xx.js` with the same structure, import 
 
 ### The `Secciones` component
 
-Estudios, Herramientas and Proyectos are all the same layout: a list of sections, each with a rotated title, an accent rule and a grid of cards. That layout lives once in `components/Secciones.jsx`; the pages supply only data.
+Estudios, Herramientas and Proyectos are all the same layout: a list of sections, each with a title over an accent rule and a grid of cards. That layout lives once in `components/Secciones.jsx`; the pages supply only data.
 
 ```jsx
 <Secciones

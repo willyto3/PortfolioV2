@@ -19,42 +19,15 @@ medidas sin fecha son del 21 de diciembre de 2026, en el sitio publicado.
 
 ## Accesibilidad
 
-- [ ] **Anillo de foco de 2 px en todos los botones.** Al navegar con teclado
-      solo aparece una mancha tenue, de 1,67:1 a 2,15:1, y hacen falta 3:1. Hoy
-      solo ES y EN tienen anillo. Va en `theme.js`, en `MuiButtonBase`.
 - [ ] **Nombre para el menú del teléfono.** Se abre como un diálogo sin nombre
       para el lector de pantalla. Comprobado el 22 de diciembre. Va en
       `NavBar.jsx`.
-- [ ] **Color de WhatsApp al pasar el puntero.** El verde queda en 1,59:1 en el
-      tema claro. Va en `Footer.jsx`.
-- [ ] **Zonas táctiles de 44 px** · **decisión pendiente**. Los botones de la
-      barra y los iconos del pie miden 40 × 40, y «Ver proyecto», 31 de alto.
-      Cumplen WCAG 2.5.8 AA (24 × 24), pero no los 44 × 44 que recomiendan Apple
-      y el nivel AAA. Subirlos cambia la altura de la barra.
-
-## Portada
-
-- [ ] **Botones en la primera pantalla.** A 500 × 900 empiezan en 909 px y lo
-      visible termina en 856. A 1366 × 650, en inglés, el pie los corta. Se
-      arregla con una foto más pequeña, en `home/index.jsx`, y según lo que se
-      decida del pie.
-- [ ] **Pie fijo** · **decisión pendiente**. Barra y pie ocupan 112 px
-      permanentes, casi un tercio de un teléfono en horizontal. Propuesta:
-      dejarlo fijo en computador y al final de la página en el teléfono.
 
 ## Estudios, Herramientas y Proyectos
 
-- [ ] **Título visible.** El título de estas tres páginas solo lo oye un lector
-      de pantalla. En computador, además, los de sección van girados 90° y a
-      24 px, más pequeños que los de las tarjetas (32 px). Va en `Secciones.jsx`.
 - [ ] **Ancho sin usar** · **decisión pendiente**. `Secciones.jsx` fija 10 de 12
       columnas, así que las secciones ocupan el 83 % del ancho: a 500 px quedan
       40 libres por lado. Comprobado el 22 de diciembre.
-
-## Barra
-
-- [ ] **Fuente de ES y EN.** Se ven con la fuente del navegador, no con Fira
-      Sans. Va en `NavBar.jsx`.
 
 ---
 
