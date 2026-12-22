@@ -193,7 +193,7 @@ export const es = {
         'Fiscalizar crudo y refinados en una estación de alto volumen, con control de calidad y cantidad sobre recibos y despachos y conciliación de balances volumétricos, con control de pérdidas mediante el cálculo y análisis de volúmenes para identificar posibles errores de medición.',
         'Realizar análisis fisicoquímicos bajo ASTM y API MPMS para determinar las propiedades que inciden en el volumen neto (densidad, temperatura, agua y sedimento).',
         'Implementar y mantener el sistema de gestión ISO/IEC 17025:2017 con trazabilidad metrológica completa, control de patrones y calibraciones.',
-        'Desarrollar los sistemas Balance y LabCal en Excel VBA para automatizar balances de masa y análisis fisicoquímicos, reduciendo el error manual en la liquidación volumétrica.',
+        'Desarrollar el sistema LabCal en Excel VBA para automatizar balances de masa y análisis fisicoquímicos, reduciendo el error manual en la liquidación volumétrica.',
       ],
     },
     {
@@ -243,7 +243,6 @@ export const es = {
         'Inspeccionar volúmenes en buque-tanques bajo API MPMS e ISO, manejando discrepancias entre volumen embarcado y recibido.',
         'Elaborar certificados de carga y documentos soporte de las exportaciones, gestionando la relación con clientes, comercializadores y terceros.',
         'Elaborar reportes operativos diarios y mensuales de recibos, almacenamiento y despachos del terminal.',
-        'Desarrollar el programa Balance en Excel VBA para el cálculo de balances.',
       ],
     },
   ],
@@ -625,7 +624,7 @@ export const es = {
       },
       {
         nombre: 'Suite LabCal, Balance, Analito y Nómina',
-        lugar: 'Balance en Inspectorate, OTI y SGS · LabCal en SGS · Analito en OTI · Nómina en Intertek',
+        lugar: 'Balance y Analito en OTI · LabCal en SGS · Nómina en Intertek',
         imagen: 'excel.png',
         descripcion: 'Sistemas de cálculo industrial en Excel VBA para balances de masa, certificación de calidad, análisis fisicoquímicos aplicados a la medición y control de nómina con cálculo de recargos.',
         tecnologias: ['Excel', 'VBA'],

@@ -193,7 +193,7 @@ export const en = {
         'Performed fiscal measurement of crude and refined products at a high-volume station, with quality and quantity control of receipts and dispatches and reconciliation of volumetric balances, with loss control by calculating and analyzing volumes to identify possible measurement errors.',
         'Ran physicochemical analyses under ASTM and API MPMS to determine the properties that affect net volume (density, temperature, water and sediment).',
         'Implemented and maintained the ISO/IEC 17025:2017 management system with full metrological traceability, control of standards and calibrations.',
-        'Developed the Balance and LabCal systems in Excel VBA to automate mass balances and physicochemical analyses, reducing manual error in volumetric settlement.',
+        'Developed the LabCal system in Excel VBA to automate mass balances and physicochemical analyses, reducing manual error in volumetric settlement.',
       ],
     },
     {
@@ -243,7 +243,6 @@ export const en = {
         'Inspected volumes on tankers under API MPMS and ISO, handling discrepancies between loaded and received volume.',
         'Prepared cargo certificates and export support documents, managing relations with clients, traders and third parties.',
         'Prepared daily and monthly operating reports on terminal receipts, storage and dispatches.',
-        'Developed the Balance program in Excel VBA to calculate balances.',
       ],
     },
   ],
@@ -625,7 +624,7 @@ export const en = {
       },
       {
         nombre: 'LabCal, Balance, Analito and Nómina suite',
-        lugar: 'Balance at Inspectorate, OTI and SGS · LabCal at SGS · Analito at OTI · Nómina at Intertek',
+        lugar: 'Balance and Analito at OTI · LabCal at SGS · Nómina at Intertek',
         imagen: 'excel.png',
         descripcion: 'Industrial calculation systems in Excel VBA for mass balances, quality certification, physicochemical analyses applied to measurement, and payroll control with surcharge calculation.',
         tecnologias: ['Excel', 'VBA'],
