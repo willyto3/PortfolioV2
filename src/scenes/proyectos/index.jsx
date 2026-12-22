@@ -12,7 +12,7 @@ const Proyectos = () => {
       grupos={agruparPorCategoria(t.proyectos.items)}
       Tarjeta={CardProyecto}
       getKey={proyecto => proyecto.nombre}
-      anchoTarjeta={{ xs: 12, md: 5.8 }}
+      anchoTarjeta={{ xs: 12, md: 6 }}
     />
   )
 }

@@ -142,7 +142,7 @@ Estudios, Herramientas and Proyectos are all the same layout: a list of sections
   grupos={agruparPorCategoria(t.proyectos.items)}  // [{ titulo, items }]
   Tarjeta={CardProyecto}                           // receives {...item}
   getKey={proyecto => proyecto.nombre}
-  anchoTarjeta={{ xs: 12, md: 5.8 }}               // optional; defaults to lg: 5.8
+  anchoTarjeta={{ xs: 12, md: 6 }}                 // optional; defaults to lg: 6
 />
 ```
 
