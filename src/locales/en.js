@@ -38,7 +38,7 @@ export const en = {
   // Google would treat them as duplicates. Keys are the routes in nav.items.
   seo: {
     '/': {
-      titulo: 'Willy Corzo | Chemical Engineer & Web Developer | Colombia',
+      titulo: 'Willy Corzo | Measurement Lead | Chemical Engineer',
       descripcion:
         'Willy Corzo, Chemical Engineer with a Master\'s in Project Management: 18+ years in hydrocarbons, focused on measurement and custody transfer.',
     },

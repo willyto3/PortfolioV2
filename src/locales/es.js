@@ -38,7 +38,7 @@ export const es = {
   // las trataria como duplicados. Las claves son las rutas de nav.items.
   seo: {
     '/': {
-      titulo: 'Willy Corzo | Ingeniero Químico & Desarrollador Web | Colombia',
+      titulo: 'Willy Corzo | Líder de Medición | Ingeniero Químico',
       descripcion:
         'Willy Corzo, Ingeniero Químico y Máster en Gerencia de Proyectos: más de 18 años en hidrocarburos, con foco en medición y transferencia de custodia.',
     },
