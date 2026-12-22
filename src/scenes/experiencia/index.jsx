@@ -33,7 +33,9 @@ const Experiencia = () => {
         }}>
         {t.experiencia.map(card => (
           <Grid
-            size={{ xs: 12, lg: 6 }}
+            // Dos columnas desde md: con la linea limitada a 75 caracteres, una
+            // sola columna en tablet dejaba media tarjeta vacia.
+            size={{ xs: 12, md: 6 }}
             key={card.alt}
             sx={{ display: 'flex' }}
           >

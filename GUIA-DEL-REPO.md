@@ -111,7 +111,7 @@ Measured on the dark card before the plate: React and JavaScript sat at 1.43:1, 
 ```js
 import { useT } from '../../locales/useT'
 const t = useT()
-// t.home.roles, t.nav.items, etc.
+// t.home.cargo, t.nav.items, etc.
 ```
 
 Top-level keys: `nav`, `seo`, `home`, `experienciaUI`, `experiencia`, `estudiosUI`, `herramientasUI`, `proyectosUI`, `estudios`, `proyectos`, `error404`, `contacto`, `footer`.

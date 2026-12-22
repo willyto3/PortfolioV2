@@ -17,6 +17,9 @@ fecha es la del commit.
 
 | Fecha | Decisión | Motivo | Referencia |
 |---|---|---|---|
+| 2026-12-22 | Herramientas abre con Automatización y Datos, y el nivel se muestra con palabra y años, sin barra | El porcentaje no decía respecto a qué | `feat/portada-experiencia-herramientas` |
+| 2026-12-22 | El texto de las tarjetas de Experiencia va a 16 px, con líneas de unos 75 caracteres como máximo y dos columnas desde `md` | En teléfono medía 13,6 px y en tablet había líneas de más de 150 caracteres | `feat/portada-experiencia-herramientas` |
+| 2026-12-22 | El cargo de la portada es fijo | Rotaba entre seis roles cada 5 s y no se podía pausar con teclado ni en pantalla táctil | `feat/portada-experiencia-herramientas` |
 | 2026-12-21 | Todo cambio entra a `main` por pull request y las aprobaciones las hace Willy, también las de Dependabot; los cambios de Willy no necesitan otra aprobación. Willy activa la protección de `main` en Settings del repo | Un push a `main` publica el sitio | Willy |
 | 2026-12-21 | La información compartida se maneja en una carpeta de Drive; el repo guarda el código, sus reglas y las decisiones de código | Los dos consultan lo mismo y el repo es público | #47 |
 | 2026-12-20 | Los commits usan el correo noreply de GitHub, no el personal | El repo es público | Reglas de Willy |
