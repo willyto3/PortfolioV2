@@ -18,11 +18,20 @@ const Presentacion = () => {
   useAnchosSuaves(botonesRef, 'inicio')
 
   return (
-    <Box sx={{ textAlign: { xs: 'center', md: 'left' } }}>
+    <Box
+      sx={{
+        display: 'flex',
+        flexDirection: 'column',
+        flex: { md: 1 },
+        minWidth: 0,
+        width: { xs: '100%', md: 'auto' },
+        textAlign: { xs: 'center', md: 'left' }
+      }}>
       <Typography
         variant='h2'
         component='p'
         sx={{
+          fontSize: 'clamp(1.25rem, 2vw, 1.75rem)',
           color: 'text.secondary',
           m: 0
         }}>
@@ -33,6 +42,7 @@ const Presentacion = () => {
         variant='h1'
         component='h1'
         sx={{
+          fontSize: 'clamp(2.25rem, 4vw, 4rem)',
           fontWeight: 'bold',
           color: 'text.primary',
           lineHeight: 1.1,
@@ -43,7 +53,7 @@ const Presentacion = () => {
 
       <Divider
         sx={{
-          my: '1rem',
+          my: '0.75rem',
           borderColor: primary,
           borderBottomWidth: 3,
           width: { xs: '60%', md: '40%' },
@@ -60,8 +70,7 @@ const Presentacion = () => {
           fontSize: 'clamp(1.25rem, 3.5vw, 2.5rem)',
           fontWeight: 'bold',
           color: primary,
-          m: 0,
-          py: '0.25rem'
+          m: 0
         }}>
         {t.home.cargo}
       </Typography>
@@ -70,10 +79,11 @@ const Presentacion = () => {
         sx={{
           // El ancho lo fijan ya maxWidth y el padding de los contenedores; el
           // 95% anterior solo restaba un margen derecho asimetrico.
+          width: '100%',
           maxWidth: '72ch',
           mx: { xs: 'auto', md: 0 },
-          // En movil la bio va mas cerca del cargo, que es a quien acompaña.
-          mt: { xs: '0.5rem', md: '1.5rem' },
+          order: { xs: 2, md: 0 },
+          mt: '1rem',
           // Sin regla lateral: el acento ya marca el divisor, el rol, el
           // boton solido y los chips. Un sexto acento aqui no anadia
           // jerarquia, solo competia. Sin padding la bio alinea su borde
@@ -97,14 +107,18 @@ const Presentacion = () => {
       </Box>
 
       {/* La portada terminaba sin nada que pulsar. El solido marca el camino
-          que interesa a un reclutador; el de borde abre el canal de contacto. */}
+          que interesa a un reclutador; el de borde abre el canal de contacto.
+          Por debajo de md van antes de la bio: detras de ella quedaban fuera de
+          la primera pantalla de un telefono. La bio no tiene nada enfocable, asi
+          que el orden del tabulador no cambia. */}
       <Box
         ref={botonesRef}
         sx={{
           display: 'flex',
           flexWrap: 'wrap',
           gap: '0.75rem',
-          mt: '1.5rem',
+          order: { xs: 1, md: 0 },
+          mt: '1.25rem',
           justifyContent: { xs: 'center', md: 'flex-start' }
         }}>
         <Button
@@ -138,7 +152,7 @@ const Presentacion = () => {
       {/* Dos filas: herramientas y medicion. Cada chip con el ancho de su
           texto mas largo: asi la fila parte en el mismo sitio en los dos
           idiomas. */}
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', mt: '1.5rem' }}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', order: { xs: 3, md: 0 }, mt: '1.25rem' }}>
         {['habilidades', 'medicion'].map(grupo => (
           <Box
             key={grupo}

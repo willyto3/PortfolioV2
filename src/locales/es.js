@@ -242,8 +242,7 @@ export const es = {
 
   // Página de Estudios
   estudiosUI: {
-    // Encabezado de pagina. Solo lo lee el lector de pantalla: la pagina ya se
-    // presenta con los titulos rotados de cada seccion.
+    // Encabezado de pagina
     titulo: 'Formación y Estudios',
     labels: {
       tesis: 'Tesis',

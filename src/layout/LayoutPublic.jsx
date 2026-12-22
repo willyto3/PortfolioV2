@@ -7,7 +7,7 @@ import { Box, CircularProgress, CssBaseline, ThemeProvider, createTheme } from '
 // Importamos themeSettings del arhivo theme
 import NavBar from '../components/NavBar'
 import { themeSettings } from '../theme'
-import Footer, { ALTURA_FOOTER } from '../components/Footer'
+import Footer, { RESERVA_FOOTER } from '../components/Footer'
 import Recorrido from '../components/Recorrido'
 // ? IMPORTACION DE MODULOS
 import { useCVStore } from '../store/store'
@@ -59,13 +59,13 @@ const LayoutPublic = () => {
         </Box>
 
         <NavBar />
-        {/* pb reserva la altura del footer fijo, que ya no ocupa sitio en el flujo */}
+        {/* pb reserva la altura del footer donde es fijo y no ocupa sitio en el flujo */}
         <Box
           component='main'
           id='contenido'
           ref={contenidoRef}
           tabIndex={-1}
-          sx={{ flex: 1, display: 'flex', flexDirection: 'column', pb: ALTURA_FOOTER, outline: 'none' }}
+          sx={{ flex: 1, display: 'flex', flexDirection: 'column', pb: RESERVA_FOOTER, outline: 'none' }}
         >
           <Suspense
             fallback={

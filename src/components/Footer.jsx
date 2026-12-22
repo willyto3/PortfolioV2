@@ -13,14 +13,20 @@ import {
 
 import { useT } from '../locales/useT'
 
+// Color al pasar el puntero, por modo: cada uno llega a 3:1 sobre el pie. El
+// verde de WhatsApp (#25D366) se quedaba en 1.7:1 sobre el pie claro.
 const SOCIAL_COLORS = {
-  linkedin: '#0e76a8',
-  whatsapp: '#25D366',
+  light: { linkedin: '#0E76A8', whatsapp: '#128C7E' },
+  dark: { linkedin: '#6CB8E0', whatsapp: '#25D366' },
 }
 
-// El footer es fijo, asi que sale del flujo del documento. LayoutPublic reserva
-// esta misma altura como padding inferior del <main> para que nunca tape nada.
-export const ALTURA_FOOTER = { xs: '44px', sm: '48px' }
+export const ALTURA_FOOTER = '48px'
+
+// Fijo solo desde lg, el mismo tramo en que la barra muestra el menu completo.
+// Por debajo cierra la pagina: barra y pie fijos ocupaban casi un tercio de un
+// telefono en horizontal, que pasa de 900 px de ancho. Donde es fijo sale del
+// flujo, y LayoutPublic reserva esta altura para que no tape nada.
+export const RESERVA_FOOTER = { xs: 0, lg: ALTURA_FOOTER }
 
 const Footer = () => {
   const t = useT()
@@ -28,6 +34,7 @@ const Footer = () => {
   const neutralLight = theme.palette.neutral.light
   const dark = theme.palette.neutral.dark
   const principal = theme.palette.primary.main
+  const social = SOCIAL_COLORS[theme.palette.mode]
 
   const contactos = [
     {
@@ -53,7 +60,7 @@ const Footer = () => {
       key: 'linkedin',
       icon: LinkedInIcon,
       url: t.contacto.linkedin,
-      hover: SOCIAL_COLORS.linkedin,
+      hover: social.linkedin,
       aria: t.footer.aria.linkedin,
     },
     {
@@ -67,7 +74,7 @@ const Footer = () => {
       key: 'whatsapp',
       icon: WhatsAppIcon,
       url: t.contacto.whatsapp,
-      hover: SOCIAL_COLORS.whatsapp,
+      hover: social.whatsapp,
       aria: t.footer.aria.whatsapp,
     },
   ]
@@ -78,12 +85,13 @@ const Footer = () => {
       square
       elevation={0}
       sx={{
-        position: 'fixed',
+        position: { xs: 'static', lg: 'fixed' },
         bottom: 0,
         left: 0,
         right: 0,
         zIndex: theme.zIndex.appBar,
         height: ALTURA_FOOTER,
+        flexShrink: 0,
         backgroundColor: neutralLight,
         borderTop: `1px solid ${theme.palette.divider}`,
         display: 'flex',
@@ -112,14 +120,16 @@ const Footer = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              // Ocupa todo el alto del footer para dar area de pulsacion en movil
+              // Ocupa todo el alto del footer para dar area de pulsacion
               alignSelf: 'stretch',
+              minWidth: 44,
               gap: '0.35rem',
-              minWidth: 0,
               px: { xs: 1.25, sm: 0 },
               color: dark,
               textDecoration: 'none',
               '&:hover': { color: principal },
+              // Hacia dentro: el enlace llega al borde del pie
+              '&:focus-visible': { outlineOffset: '-2px' },
             }}
           >
             <Icon sx={{ fontSize: { xs: 20, sm: 18 }, color: principal, flexShrink: 0 }} />
@@ -150,7 +160,7 @@ const Footer = () => {
             target='_blank'
             rel='noopener noreferrer'
             aria-label={aria}
-            sx={{ color: dark, p: { xs: '9px', sm: '8px' }, '&:hover': { color: hover } }}
+            sx={{ color: dark, '&:hover': { color: hover } }}
           >
             <Icon sx={{ fontSize: { xs: 22, sm: 24 } }} />
           </IconButton>

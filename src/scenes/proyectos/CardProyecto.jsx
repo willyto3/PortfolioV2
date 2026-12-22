@@ -72,7 +72,7 @@ const CardProyecto = ({ nombre, lugar, imagen, descripcion, tecnologias, url }) 
             px: { xs: '1rem', sm: 0 }
           }}>
           <Typography variant='h2' component='h3' color='primary' sx={{
-            fontSize: 'clamp(1.2rem, 2.5vw, 2rem)'
+            fontSize: 'clamp(1.2rem, 2vw, 1.5rem)'
           }}>
             {nombre}
           </Typography>

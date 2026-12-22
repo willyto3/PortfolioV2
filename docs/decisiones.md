@@ -17,6 +17,10 @@ fecha es la del commit.
 
 | Fecha | Decisión | Motivo | Referencia |
 |---|---|---|---|
+| 2026-12-22 | El pie es fijo solo desde `lg` (1200 px); por debajo va al final de la página | Barra y pie fijos ocupaban 112 px, casi un tercio de un teléfono en horizontal | #54 |
+| 2026-12-22 | En la portada, por debajo de `md` los botones van antes de la presentación, y la foto tiene un ancho fijo por tramo | Los botones quedaban fuera de la primera pantalla y la foto se recortaba según el idioma | #54 |
+| 2026-12-22 | Los botones miden al menos 44 × 44 px y el foco se marca con un anillo de 2 px, los dos desde `theme.js` | Se tocan mejor, y el foco llega a 3:1 en los dos temas | #54 |
+| 2026-12-22 | Estudios, Herramientas y Proyectos llevan título visible; los de sección van en horizontal y los de las tarjetas no pasan de 24 px | Los de sección iban girados y eran más pequeños que los de las tarjetas | #54 |
 | 2026-12-22 | Herramientas abre con Automatización y Datos, y el nivel se muestra con palabra y años, sin barra | El porcentaje no decía respecto a qué | `feat/portada-experiencia-herramientas` |
 | 2026-12-22 | El texto de las tarjetas de Experiencia va a 16 px, con líneas de unos 75 caracteres como máximo y dos columnas desde `md` | En teléfono medía 13,6 px y en tablet había líneas de más de 150 caracteres | `feat/portada-experiencia-herramientas` |
 | 2026-12-22 | El cargo de la portada es fijo | Rotaba entre seis roles cada 5 s y no se podía pausar con teclado ni en pantalla táctil | `feat/portada-experiencia-herramientas` |

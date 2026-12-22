@@ -107,14 +107,15 @@ const NavBar = () => {
               aria-pressed={activo}
               onClick={() => cambiarIdioma(idioma.codigo)}
               sx={{
-                minWidth: 40,
-                minHeight: 40,
+                minWidth: 44,
+                minHeight: 44,
                 borderRadius: 1,
+                // ButtonBase no hereda la fuente: un <button> usa la del navegador
+                fontFamily: 'inherit',
                 fontSize: '0.95rem',
                 fontWeight: activo ? 700 : 400,
                 color: activo ? principal : 'text.secondary',
                 '&:hover': { color: principal },
-                '&.Mui-focusVisible': { outline: `2px solid ${principal}` },
               }}
             >
               {idioma.corto}
@@ -319,6 +320,8 @@ const NavBar = () => {
                   borderBottom: '2px solid',
                   borderBottomColor: activo ? principal : 'transparent',
                   '&:hover': { color: principal },
+                  // Hacia dentro: el enlace ocupa todo el alto de la barra
+                  '&:focus-visible': { outlineOffset: '-2px' },
                 }}
               >
                 {item.label}
@@ -331,7 +334,10 @@ const NavBar = () => {
         <Box
           sx={{
             display: 'flex',
-            alignItems: 'center'
+            alignItems: 'center',
+            // Compensa el aire del boton de tema, para que con zonas de 44 px
+            // la barra siga cabiendo en una linea a 320 px
+            mr: { xs: -1, lg: 0 }
           }}>
           {langButton}
           {themeButton}

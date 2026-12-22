@@ -1,4 +1,3 @@
-import Box from '@mui/material/Box'
 import { Grid, Paper, Typography, useTheme } from '@mui/material'
 
 // Agrupa por categoria manteniendo el orden de aparicion
@@ -13,100 +12,57 @@ export const agruparPorCategoria = items => {
 
 const Seccion = ({ titulo, items, Tarjeta, getKey, anchoTarjeta }) => {
   const theme = useTheme()
-  const primary = theme.palette.primary.main
 
   return (
     <Grid size={{ xs: 10 }}>
-      <Box
+      {/* Entre el titulo de la pagina (36 px) y el de las tarjetas (24 px) */}
+      <Typography
+        variant='h3'
+        component='h2'
+        color='primary'
         sx={{
-          display: 'flex',
-          flexDirection: { xs: 'column', lg: 'row' },
-          alignItems: { xs: 'flex-start', lg: 'stretch' },
-          gap: '1rem'
-        }}>
+          fontSize: 'clamp(1.25rem, 2.2vw, 1.75rem)',
+          fontWeight: 'bold',
+          borderBottom: `3px solid ${theme.palette.primary.main}`,
+          pb: '0.5rem',
+          mb: '1rem'
+        }}
+      >
+        {titulo}
+      </Typography>
 
-        {/* Título + línea */}
-        <Box
-          sx={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '0.75rem',
-            flexShrink: 0,
-            flexDirection: { xs: 'column', lg: 'row' },
-            width: { xs: '100%', lg: 'auto' }
-          }}>
-          <Typography
-            variant='h3'
-            component='h2'
-            color='primary'
-            sx={{
-              writingMode: { xs: 'horizontal-tb', lg: 'vertical-rl' },
-              transform: { xs: 'none', lg: 'rotate(180deg)' },
-              letterSpacing: '0.1em',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            {titulo}
-          </Typography>
-          <Box sx={{
-            borderLeft: { xs: 'none', lg: `3px solid ${primary}` },
-            borderBottom: { xs: `3px solid ${primary}`, lg: 'none' },
-            alignSelf: 'stretch',
-            width: { xs: '100%', lg: 'auto' },
-          }} />
-        </Box>
-
-        {/* Cards. Por debajo de lg la seccion es una columna con alignItems
-            flex-start, y sin alignSelf la rejilla tomaba el ancho de su
-            contenido: en tablet cada seccion quedaba de un ancho distinto. */}
-        <Grid
-          container
-          sx={{
-            gap: '1rem',
-            flex: 1,
-            alignSelf: 'stretch'
-          }}>
-          {items.map(item => (
-            <Grid size={anchoTarjeta} key={getKey(item)} sx={{ display: 'flex' }}>
-              <Tarjeta {...item} />
-            </Grid>
-          ))}
-        </Grid>
-
-      </Box>
+      <Grid container sx={{ gap: '1rem' }}>
+        {items.map(item => (
+          <Grid size={anchoTarjeta} key={getKey(item)} sx={{ display: 'flex' }}>
+            <Tarjeta {...item} />
+          </Grid>
+        ))}
+      </Grid>
     </Grid>
   )
 }
 
-// Estas tres paginas no llevan encabezado visible: se presentan con los titulos
-// rotados de cada seccion. Sin un h1 el documento pasaria del h1 al h3, asi que
-// se aporta uno solo para tecnologia asistiva.
-// Ojo con las unidades: en el sistema sx de MUI `width: 1` significa 100%, no
-// un pixel, asi que aqui van cadenas explicitas.
-const soloLectorPantalla = {
-  position: 'absolute',
-  width: '1px',
-  height: '1px',
-  padding: 0,
-  margin: '-1px',
-  overflow: 'hidden',
-  clip: 'rect(0 0 0 0)',
-  clipPath: 'inset(50%)',
-  whiteSpace: 'nowrap',
-  border: 0,
-}
-
 // Layout compartido por Estudios, Herramientas y Proyectos: una lista de
-// secciones, cada una con su titulo lateral y su rejilla de tarjetas.
+// secciones, cada una con su titulo encima y su rejilla de tarjetas.
 const Secciones = ({ titulo, grupos, Tarjeta, getKey, anchoTarjeta = { xs: 12, lg: 5.8 } }) => (
   <Paper elevation={0} sx={{ backgroundColor: 'transparent' }}>
-    <Typography variant='h2' component='h1' sx={soloLectorPantalla}>
+    {/* Igual que el de Experiencia */}
+    <Typography
+      variant='h2'
+      component='h1'
+      sx={{
+        fontWeight: 'bold',
+        textAlign: 'center',
+        color: 'primary.main',
+        px: 1,
+        pt: { xs: '1.5rem', md: '2rem' },
+      }}>
       {titulo}
     </Typography>
     <Grid
       container
       sx={{
-        mt: '2rem',
+        mt: { xs: '1rem', md: '1.5rem' },
         mb: '2rem',
         alignContent: 'center',
         justifyContent: 'center',
