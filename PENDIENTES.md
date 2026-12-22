@@ -9,13 +9,6 @@ medidas sin fecha son del 21 de diciembre de 2026, en el sitio publicado.
 
 ---
 
-## En curso
-
-- [ ] **Portada, Experiencia y Herramientas** ([#52](https://github.com/willyto3/PortfolioV2/pull/52)).
-      Cargo fijo en la portada, texto de Experiencia a 16 px y Herramientas sin
-      barras de nivel, con Python y Power BI primero. Incluye el cargo en
-      Intertek y las horas de Uninorte. Espera la aprobación de Willy.
-
 ## En espera
 
 - [ ] **TypeScript 7** ([#46](https://github.com/willyto3/PortfolioV2/pull/46)).

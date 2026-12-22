@@ -15,6 +15,7 @@ propio pull request.
 |---|---|---|
 | 22 dic | Las tres listas de trabajo, al día, y la regla de qué va en cada una | #53 |
 | 22 dic | El menú se probó por debajo de 1200 px, a 1180 px en el sitio publicado: abre, muestra las cinco páginas y lleva a la elegida. Falta en un teléfono real | — |
+| 22 dic | Cargo fijo en la portada, texto de Experiencia a 16 px y Herramientas sin barras de nivel, con Python y Power BI primero. Cargo en Intertek y horas de Uninorte como en los certificados | #52 |
 | 22 dic | LabCal aparece solo con análisis fisicoquímicos, sin balances de masa | #51 |
 | 21 dic | Título del sitio como Líder de Medición, en la pestaña, en Google y al compartir. El programa Balance queda solo en OTI | #50 |
 | 21 dic | Datos corregidos: la Resolución 40236 es del Ministerio de Minas y Energía, empresa y cargo de Coveñas como en el certificado, y cargo y empresa actuales en los datos para buscadores. «Saltar al contenido» ya no abre la 404. Inglés revisado | #49 |
