@@ -242,8 +242,7 @@ export const en = {
 
   // Education Page
   estudiosUI: {
-    // Page heading. Screen readers only: the page already presents itself
-    // through the rotated section titles.
+    // Page heading
     titulo: 'Education & Training',
     labels: {
       tesis: 'Thesis',
