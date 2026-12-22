@@ -40,12 +40,12 @@ export const es = {
     '/': {
       titulo: 'Willy Corzo | Ingeniero Químico & Desarrollador Web | Colombia',
       descripcion:
-        'Willy Corzo, Ingeniero Químico y Máster en Gerencia de Proyectos: más de 18 años en medición, fiscalización y transferencia de custodia de hidrocarburos.',
+        'Willy Corzo, Ingeniero Químico y Máster en Gerencia de Proyectos: más de 18 años en hidrocarburos, con foco en medición y transferencia de custodia.',
     },
     '/experiencia': {
       titulo: 'Experiencia Profesional | Willy Corzo',
       descripcion:
-        'Más de 18 años en el sector de Hidrocarburos: liderazgo de medición y transferencia en custodia en Applus+, Ecopetrol, SGS, Intertek, OTI y Bureau Veritas.',
+        'Más de 18 años en el sector de hidrocarburos: medición y transferencia de custodia en Applus+, Ecopetrol, SGS, Intertek, OTI e Inspectorate.',
     },
     '/estudios': {
       titulo: 'Formación Académica | Willy Corzo',
@@ -78,7 +78,7 @@ export const es = {
       'Desarrollador Python y Power BI',
     ],
     bio: [
-      'Ingeniero Químico con Maestría en Gerencia de Proyectos y más de 18 años en el sector de hidrocarburos. Hoy soy Líder de Medición en Sabana Resources (con Applus+), donde trabajo en medición, fiscalización y transferencia de custodia bajo API MPMS, ASTM, ISO/IEC 17025 y la Resolución 40236 de la ANH.',
+      'Ingeniero Químico con Maestría en Gerencia de Proyectos y más de 18 años en el sector de hidrocarburos. Hoy soy Líder de Medición en Sabana Resources (con Applus+), donde trabajo en medición, fiscalización y transferencia de custodia bajo API MPMS, ASTM, ISO/IEC 17025 y la Resolución 40236 de 2022 del Ministerio de Minas y Energía.',
       'Construyo las herramientas que mi trabajo necesita: programas de cálculo y balance para laboratorio e inspección, tableros de control en Power BI y un sistema de gestión metrológica en Python, desarrollado con apoyo de IA. Automatizo desde el problema, no desde la tecnología.',
     ],
     cta: {
@@ -132,7 +132,7 @@ export const es = {
       actividades: [
         'Fiscalizar volúmenes y calidad de hidrocarburos (crudos livianos, profundos y pesados) despachados a terceros, asegurando la trazabilidad metrológica en los puntos de transferencia de custodia.',
         'Asegurar la calibración y verificación de medidores, tanques y equipos de laboratorio.',
-        'Participar en auditorías metrológicas a los sistemas de medición, verificando el cumplimiento de API MPMS y de la Resolución 40236 de 2022 de la ANH, y atender las reclamaciones asociadas.',
+        'Participar en auditorías metrológicas a los sistemas de medición, verificando el cumplimiento de API MPMS y de la Resolución 40236 de 2022 del Ministerio de Minas y Energía, y atender las reclamaciones asociadas.',
         'Coordinar inspecciones y planes de mejora en los sistemas de medición.',
         'Capacitar al personal.',
         'Analizar las propiedades fisicoquímicas de los fluidos de producción y validar la incertidumbre asociada al proceso de medición.',
@@ -226,15 +226,15 @@ export const es = {
       actividades: [
         'Certificar, analizar y controlar la calidad y cantidad de crudos en facilidades de producción de alto volumen, en uno de los campos de mayor producción del país.',
         'Implementar desde cero la norma ISO/IEC 17025:2017 en el laboratorio de medición de campo: procedimientos, registros y trazabilidad metrológica.',
-        'Desarrollar el software Analito para cálculos de análisis fisicoquímicos y balances de producción.',
+        'Desarrollar el software Analito y el programa Balance para cálculos de análisis fisicoquímicos y balances de producción.',
       ],
     },
     {
       imageLight: 'BV.W.png',
       imageDark: 'BV.B.png',
-      alt: 'Imagen Corporativa BV',
-      cargo: 'Inspector de Cantidad y Calidad',
-      empresa: 'Bureau Veritas',
+      alt: 'Imagen Corporativa Bureau Veritas',
+      cargo: 'Inspector Analista',
+      empresa: 'Inspectorate Colombia Ltda. (grupo Bureau Veritas)',
       cliente: 'Ocensa',
       fecha: 'Junio 2008 - Julio 2016',
       lugar: 'Terminal Coveñas - Coveñas, Sucre',
@@ -243,6 +243,7 @@ export const es = {
         'Inspeccionar volúmenes en buque-tanques bajo API MPMS e ISO, manejando discrepancias entre volumen embarcado y recibido.',
         'Elaborar certificados de carga y documentos soporte de las exportaciones, gestionando la relación con clientes, comercializadores y terceros.',
         'Elaborar reportes operativos diarios y mensuales de recibos, almacenamiento y despachos del terminal.',
+        'Desarrollar el programa Balance en Excel VBA para el cálculo de balances.',
       ],
     },
   ],
@@ -296,7 +297,7 @@ export const es = {
         fondoOscuro: 'ua.B.png',
         grado: 'Pregrado',
         tipo: 'formal',
-        descripcion: 'Carrera orientada al diseño y optimización de procesos industriales, con sólida formación en fisicoquímica, termodinámica, operaciones unitarias y análisis de materiales aplicados al sector de Hidrocarburos.',
+        descripcion: 'Carrera orientada al diseño y optimización de procesos industriales, con sólida formación en fisicoquímica, termodinámica, operaciones unitarias y análisis de materiales aplicados al sector de hidrocarburos.',
         tesis: 'HEDA - Heat Exchanger Design Assistant: hoja de cálculo en Excel-VBA para el diseño de intercambiadores de calor',
         logros: [
           'Trabajo de grado calificado como Meritorio, con Mención Meritoria.',
@@ -311,7 +312,7 @@ export const es = {
         fondoOscuro: 'sena.B.png',
         grado: 'Especialización Tecnológica',
         tipo: 'formal',
-        descripcion: 'Especialización en implementación y gestión de sistemas de calidad para laboratorios de ensayo y calibración bajo los requisitos de la norma NTC ISO/IEC 17025.',
+        descripcion: 'Especialización en implementación y gestión de sistemas de calidad para laboratorios de ensayo y calibración bajo los requisitos de la norma NTC-ISO/IEC 17025.',
         tesis: null,
       },
       {
@@ -434,7 +435,7 @@ export const es = {
           anios: 18,
           categoria: 'Ofimática',
           usos: [
-            'Balances de producción y medición de Hidrocarburos.',
+            'Balances de producción y medición de hidrocarburos.',
             'Automatización de reportes con macros y VBA.',
             'Análisis de datos con tablas dinámicas y Power Query.',
           ],
@@ -622,7 +623,7 @@ export const es = {
       },
       {
         nombre: 'Suite LabCal, Balance, Analito y Nómina',
-        lugar: 'LabCal en SGS · Balance y Analito en OTI · Nómina en Intertek',
+        lugar: 'Balance en Inspectorate, OTI y SGS · LabCal en SGS · Analito en OTI · Nómina en Intertek',
         imagen: 'excel.png',
         descripcion: 'Sistemas de cálculo industrial en Excel VBA para balances de masa, certificación de calidad, análisis fisicoquímicos aplicados a la medición y control de nómina con cálculo de recargos.',
         tecnologias: ['Excel', 'VBA'],
@@ -659,7 +660,7 @@ export const es = {
   contacto: {
     email: 'ing.willy.corzo@gmail.com',
     telefono: '+57 301 789 3883',
-    whatsapp: 'https://api.whatsapp.com/send?phone=573017893883&text=Me%20interesa%20Saber%20m%C3%A1s%20sobre%20tu%20Hoja%20de%20Vida',
+    whatsapp: 'https://api.whatsapp.com/send?phone=573017893883&text=Hola%2C%20Willy.%20Vi%20tu%20p%C3%A1gina%20y%20me%20interesa%20saber%20m%C3%A1s%20sobre%20tu%20hoja%20de%20vida.',
     linkedin: 'https://www.linkedin.com/in/ing-quimico-willy-corzo/',
     github: 'https://github.com/willyto3',
   },
