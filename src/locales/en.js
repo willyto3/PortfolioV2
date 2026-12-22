@@ -193,7 +193,7 @@ export const en = {
       imageLight: 'Intertek.W.png',
       imageDark: 'Intertek.B.png',
       alt: 'Intertek corporate image',
-      cargo: 'Administrative Contracts Coordinator',
+      cargo: 'Contracts Administration Coordinator',
       empresa: 'Intertek Colombia',
       fecha: 'June 2019 - June 2021',
       lugar: 'Bogotá D.C., Colombia',
@@ -353,7 +353,7 @@ export const en = {
         tipo: 'corto',
         descripcion: 'Training program in frontend web development with emphasis on modern web technologies and version control.',
         habilidades: ['HTML', 'CSS', 'JavaScript', 'Git', 'React'],
-        duracion: '360 hours',
+        duracion: '600 hours',
       },
       {
         institucion: 'Udemy',
