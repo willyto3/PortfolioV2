@@ -5,40 +5,41 @@ Lo propio de este repo: ramas, commits, comandos y arquitectura. El trabajo abie
 cerrado en [`COMPLETADOS.md`](./COMPLETADOS.md) y las decisiones de código en
 [`docs/decisiones.md`](./docs/decisiones.md).
 
-## Trabajo entre dos
+## Trabajo entre las dos cuentas
+
+Willy trabaja este repo desde dos cuentas, `[personal]` y `[team]`, cada una con su proyecto. Las
+conversaciones de una no se ven en la otra: lo que deban saber las dos queda en este repo o en la
+carpeta de Drive.
 
 - **Dónde va cada cosa:** en este repo, el código, sus reglas y las decisiones de código. En la
-  carpeta compartida de Drive, el CV maestro, los documentos, las notas y las decisiones sobre el
-  contenido de la hoja de vida. Cada persona tiene esa carpeta en el Context de su proyecto.
-  Se comparte completa la carpeta «01 Personal»; lo de este proyecto está adentro, en «Hoja de vida».
+  carpeta «Hoja de vida» de Drive, dentro de «01 Personal», el CV maestro, los documentos, las notas y
+  las decisiones sobre el contenido de la hoja de vida. Las dos cuentas usan esa misma carpeta, en el
+  Context de su proyecto.
 - **Al empezar:** leer esta guía, `docs/decisiones.md` y las decisiones de la carpeta de Drive, y
   revisar `main` al día y los issues y pull requests abiertos: no basta con lo que recuerde el chat.
   Si la carpeta no está disponible, decirlo antes de tocar datos de la hoja de vida.
 - **Listas:** cada punto está en una sola. En `PENDIENTES.md`, lo que está en curso, lo que
   falla y lo que falta comprobar; en `MEJORAS-FUTURAS.md`, las ideas que no urgen; en
   `COMPLETADOS.md`, lo cerrado. Lo pendiente sobre el contenido del CV va en la carpeta de Drive.
-- **Tareas:** antes de empezar un punto, abrir un issue asignado a quien lo hace, para no repetir
-  trabajo. El issue lleva solo el título y el enlace a la lista, sin copiar el detalle, y lo cierra el
-  pull request.
-- **Punto tomado:** un issue o pull request abierto quiere decir que alguien ya tiene ese punto. Nadie
-  más lo toca, tampoco desde la otra cuenta.
-- **Las dos cuentas de Willy:** usan el mismo usuario de GitHub, así que la asignación no dice cuál
-  trabaja el punto. El título del issue empieza por `[personal]` o `[team]`, según la cuenta. Quien
-  tiene su propio usuario de GitHub solo se lo asigna, sin marca.
-- **Cambios:** en una rama corta desde `main` y con pull request. Las aprobaciones las hace Willy:
-  los cambios de la otra persona se unen cuando Willy los aprueba, y los de Willy no necesitan otra
-  aprobación. Nadie hace push directo a `main`: ese push publica el sitio.
+- **Tareas:** antes de empezar un punto, abrir un issue, para no repetir trabajo. El título empieza por
+  `[personal]` o `[team]`, según la cuenta: las dos usan el mismo usuario de GitHub, así que la
+  asignación no dice cuál lo trabaja. El issue lleva solo el título y el enlace a la lista, sin copiar
+  el detalle, y lo cierra el pull request.
+- **Punto tomado:** un issue o pull request abierto quiere decir que una de las cuentas ya tiene ese
+  punto. La otra no lo toca.
+- **Cambios:** en una rama corta desde `main` y con pull request, que se une solo con el visto bueno de
+  Willy. Desde ninguna cuenta se hace push directo a `main`: ese push publica el sitio.
 - **Al terminar:** en el mismo pull request, pasar el punto de su lista a `COMPLETADOS.md` y anotar las
-  decisiones que el otro deba conocer: las de código, en `docs/decisiones.md`; las de contenido, en la
-  carpeta de Drive.
+  decisiones que la otra cuenta deba conocer: las de código, en `docs/decisiones.md`; las de
+  contenido, en la carpeta de Drive.
 
 ## Datos de la hoja de vida
 
 - Los textos que muestra el sitio están en `src/locales/es.js` y `src/locales/en.js`; los datos
   para buscadores, además, en el `schema.org` de `index.html`. Un dato que cambia se actualiza en
   todos los sitios donde aparece.
-- La fuente de los datos es el CV maestro de Willy, en «Hoja de vida» > «CV maestro» de la
-  carpeta compartida de Drive. Esa es la copia que se actualiza, y no se copia a este repo.
+- La fuente de los datos es el CV maestro de Willy, en «Hoja de vida» > «CV maestro», en Drive. Esa es la
+  copia que se actualiza, y no se copia a este repo.
 - No inventar ni cambiar cargos, fechas, empresas, estudios, logros, cifras ni niveles sin el visto
   bueno de Willy. Si falta un dato o dos fuentes no coinciden, se pregunta.
 - El repo es público: no subir documentos personales, certificados, datos de contacto de terceros,
@@ -48,8 +49,8 @@ cerrado en [`COMPLETADOS.md`](./COMPLETADOS.md) y las decisiones de código en
 
 - `main` es producción: Render publica el sitio con cada push. Los cambios van en una rama corta
   (`feat/`, `fix/`, `docs/`) y se unen a `main` desde el pull request en GitHub, con un commit de
-  unión, cuando Willy lo aprueba. La protección de `main` la activa Willy en Settings del repo;
-  hasta entonces GitHub no la exige y la regla depende de cada uno.
+  unión, cuando Willy lo aprueba. GitHub no lo exige: `main` no lleva protección, por decisión de
+  Willy, así que cada cuenta cuida la regla.
 - Commits en español, `tipo(alcance): mensaje`. Autor: Willy Corzo. **Sin trailers de atribución**
   (ni coautores ni enlaces a sesiones) ni menciones al asistente en código, docs o nombres de rama.
   El historial anterior se deja como está.

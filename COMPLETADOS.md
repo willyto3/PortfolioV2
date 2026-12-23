@@ -9,10 +9,11 @@ propio pull request.
 
 ---
 
-## 21 y 22 de diciembre de 2026
+## 21 al 23 de diciembre de 2026
 
 | Fecha | Qué quedó | PR |
 |---|---|---|
+| 23 dic | La guía y las decisiones hablan solo del trabajo entre las dos cuentas de Willy, y `main` queda sin protección en GitHub | #66 |
 | 22 dic | La línea bajo el nombre, en la portada, mide lo mismo que el nombre a cualquier ancho | #64 |
 | 22 dic | El cargo de la portada ya no lleva botón de pausa: se detiene mientras el ratón está encima | #62 |
 | 22 dic | El cargo de la portada vuelve a cambiar entre seis, ahora con botón de pausa para teclado y pantalla táctil | #60 |
