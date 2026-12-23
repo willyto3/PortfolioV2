@@ -78,10 +78,6 @@ export const en = {
       'Automation and Data Intelligence',
       'Python and Power BI Developer',
     ],
-    aria: {
-      pausarRoles: 'Pause the changing titles',
-      reanudarRoles: 'Resume the changing titles',
-    },
     bio: [
       "Chemical Engineer with a Master's in Project Management and over 18 years in the hydrocarbon sector. I am currently Measurement Lead at Sabana Resources (through Applus+), working on measurement, fiscal metering and custody transfer under API MPMS, ASTM, ISO/IEC 17025 and Resolution 40236 of 2022 of the Colombian Ministry of Mines and Energy.",
       'I build the tools my work needs: calculation and balance programs for laboratory and inspection, Power BI control dashboards, and a laboratory metrology management system in Python, built with the help of AI. I automate from the problem, not from the technology.',

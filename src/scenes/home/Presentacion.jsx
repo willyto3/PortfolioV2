@@ -1,4 +1,4 @@
-import { Box, Button, Chip, useTheme } from '@mui/material'
+import { Box, Button, Chip, Divider, useTheme } from '@mui/material'
 import Typography from '@mui/material/Typography'
 import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 import WhatsAppIcon from '@mui/icons-material/WhatsApp'
@@ -51,6 +51,16 @@ const Presentacion = () => {
         }}>
         {t.home.nombre}
       </Typography>
+
+      <Divider
+        sx={{
+          my: '0.75rem',
+          borderColor: primary,
+          borderBottomWidth: 3,
+          width: { xs: '60%', md: '40%' },
+          mx: { xs: 'auto', md: 0 },
+        }}
+      />
 
       <RotadorRoles />
 
