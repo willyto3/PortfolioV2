@@ -13,6 +13,7 @@ propio pull request.
 
 | Fecha | Qué quedó | PR |
 |---|---|---|
+| 22 dic | La línea bajo el nombre, en la portada, mide lo mismo que el nombre a cualquier ancho | #64 |
 | 22 dic | El cargo de la portada ya no lleva botón de pausa: se detiene mientras el ratón está encima | #62 |
 | 22 dic | El cargo de la portada vuelve a cambiar entre seis, ahora con botón de pausa para teclado y pantalla táctil | #60 |
 | 22 dic | El menú del teléfono se anuncia con su nombre, «Menú», al abrirlo con un lector de pantalla | #58 |

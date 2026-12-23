@@ -39,28 +39,24 @@ const Presentacion = () => {
         <TextoFijo texto={loc => loc.home.saludo} />
       </Typography>
 
-      <Typography
-        variant='h1'
-        component='h1'
-        sx={{
-          fontSize: 'clamp(2.25rem, 4vw, 4rem)',
-          fontWeight: 'bold',
-          color: 'text.primary',
-          lineHeight: 1.1,
-          m: 0
-        }}>
-        {t.home.nombre}
-      </Typography>
+      {/* La caja mide lo que el nombre y la linea la llena: asi terminan igual a
+          cualquier ancho, sin un porcentaje que ajustar. */}
+      <Box sx={{ alignSelf: { xs: 'center', md: 'flex-start' } }}>
+        <Typography
+          variant='h1'
+          component='h1'
+          sx={{
+            fontSize: 'clamp(2.25rem, 4vw, 4rem)',
+            fontWeight: 'bold',
+            color: 'text.primary',
+            lineHeight: 1.1,
+            m: 0
+          }}>
+          {t.home.nombre}
+        </Typography>
 
-      <Divider
-        sx={{
-          my: '0.75rem',
-          borderColor: primary,
-          borderBottomWidth: 3,
-          width: { xs: '60%', md: '40%' },
-          mx: { xs: 'auto', md: 0 },
-        }}
-      />
+        <Divider sx={{ my: '0.75rem', borderColor: primary, borderBottomWidth: 3 }} />
+      </Box>
 
       <RotadorRoles />
 
