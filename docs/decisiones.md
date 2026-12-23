@@ -1,8 +1,8 @@
 # Decisiones de código
 
-Lo que ya se decidió sobre el código y sigue vigente, para que las dos personas que trabajan en el
-repo partan de lo mismo. Las decisiones sobre el contenido de la hoja de vida van en la carpeta
-compartida de Drive; el trabajo abierto, en [`PENDIENTES.md`](../PENDIENTES.md).
+Lo que ya se decidió sobre el código y sigue vigente, para que las dos cuentas de Willy que trabajan
+en el repo partan de lo mismo. Las decisiones sobre el contenido de la hoja de vida van en la carpeta
+de Drive; el trabajo abierto, en [`PENDIENTES.md`](../PENDIENTES.md).
 
 ## Cómo anotar una decisión
 
@@ -17,6 +17,8 @@ fecha es la del commit.
 
 | Fecha | Decisión | Motivo | Referencia |
 |---|---|---|---|
+| 2026-12-23 | El repo se trabaja solo entre las dos cuentas de Willy, `[personal]` y `[team]`. Los commits de las dos van con el autor Willy Corzo | Así queda cerrado con qué autor se firma | #66 |
+| 2026-12-23 | Todo cambio entra a `main` por pull request y se une con el visto bueno de Willy, también los de Dependabot. `main` no lleva protección en GitHub | Un push a `main` publica el sitio. Willy descartó la protección el 22 de diciembre | #66 |
 | 2026-12-22 | El cargo de la portada cambia cada 5 s entre seis y se pausa mientras el ratón está encima, sin botón. Con movimiento reducido se queda en el primero | Willy no quiere el botón a la vista. Con teclado y en pantalla táctil no hay forma de pausarlo | #62 |
 | 2026-12-22 | El cargo de la portada cambia cada 5 s entre seis, con un botón para pausarlo al final de la línea. Con movimiento reducido se queda en el primero, sin botón. Reemplazada por la del cargo sin botón (#62), 2026-12-22 | Willy lo prefiere así. El botón se alcanza con teclado y con el dedo, que era lo que faltaba | #60 |
 | 2026-12-22 | El pie es fijo solo desde `lg` (1200 px); por debajo va al final de la página | Barra y pie fijos ocupaban 112 px, casi un tercio de un teléfono en horizontal | #54 |
@@ -26,7 +28,7 @@ fecha es la del commit.
 | 2026-12-22 | Herramientas abre con Automatización y Datos, y el nivel se muestra con palabra y años, sin barra | El porcentaje no decía respecto a qué | `feat/portada-experiencia-herramientas` |
 | 2026-12-22 | El texto de las tarjetas de Experiencia va a 16 px, con líneas de unos 75 caracteres como máximo y dos columnas desde `md` | En teléfono medía 13,6 px y en tablet había líneas de más de 150 caracteres | `feat/portada-experiencia-herramientas` |
 | 2026-12-22 | El cargo de la portada es fijo. Reemplazada por la del cargo que cambia (#60), 2026-12-22 | Rotaba entre seis roles cada 5 s y no se podía pausar con teclado ni en pantalla táctil | `feat/portada-experiencia-herramientas` |
-| 2026-12-21 | Todo cambio entra a `main` por pull request y las aprobaciones las hace Willy, también las de Dependabot; los cambios de Willy no necesitan otra aprobación. Willy activa la protección de `main` en Settings del repo | Un push a `main` publica el sitio | Willy |
+| 2026-12-21 | Todo cambio entra a `main` por pull request y las aprobaciones las hace Willy, también las de Dependabot; los cambios de Willy no necesitan otra aprobación. Willy activa la protección de `main` en Settings del repo. Reemplazada por la de los cambios sin protección de `main` (#66), 2026-12-23 | Un push a `main` publica el sitio | Willy |
 | 2026-12-21 | La información compartida se maneja en una carpeta de Drive; el repo guarda el código, sus reglas y las decisiones de código | Los dos consultan lo mismo y el repo es público | #47 |
 | 2026-12-20 | Los commits usan el correo noreply de GitHub, no el personal | El repo es público | Reglas de Willy |
 | 2026-12-20 | El portafolio no enlaza repos privados ni muestra datos internos de la empresa | El repo y el sitio son públicos | Reglas de Willy |
@@ -40,5 +42,4 @@ fecha es la del commit.
 
 ## Por decidir
 
-- **Autoría de los commits:** la guía dice «Autor: Willy Corzo». Falta definir con qué autor firma la
-  otra persona.
+Nada por ahora.
