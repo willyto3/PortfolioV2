@@ -1,8 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Box, Divider, Fade, IconButton, useMediaQuery, useTheme } from '@mui/material'
+import { Box, Fade, useMediaQuery, useTheme } from '@mui/material'
 import Typography from '@mui/material/Typography'
-import PauseIcon from '@mui/icons-material/Pause'
-import PlayArrowIcon from '@mui/icons-material/PlayArrow'
 
 import { useT } from '../../locales/useT'
 import { locales } from '../../locales'
@@ -16,25 +14,23 @@ const FADE_MS = 350
 // largo de cualquiera, asi que cambiar de idioma tampoco mueve la portada.
 const TODOS_LOS_ROLES = [...new Set(Object.values(locales).flatMap(loc => loc.home.roles))]
 
-// La linea bajo el nombre y el rol que cambia cada 5 s. El boton de pausa va
-// al final de la linea: se alcanza con teclado y con el dedo, y no le quita
-// ancho al rol ni agrega alto a la portada.
+// El rol que cambia cada 5 s. Sin boton de pausa, por decision de Willy (ver
+// docs/decisiones.md): solo lo detienen el raton encima y el movimiento reducido.
 export function RotadorRoles() {
   const t = useT()
   const theme = useTheme()
   const primary = theme.palette.primary.main
-  // Quien pide menos movimiento ve el primer rol fijo, sin boton
+  // Quien pide menos movimiento ve el primer rol fijo
   const menosMovimiento = useMediaQuery('(prefers-reduced-motion: reduce)', { noSsr: true })
 
   const items = t.home.roles
   const [index, setIndex] = useState(0)
   const [visible, setVisible] = useState(true)
-  const [pausado, setPausado] = useState(false)
   const [encima, setEncima] = useState(false)
-  const detenido = pausado || encima || menosMovimiento
+  const detenido = encima || menosMovimiento
 
   // Un paso por efecto: esperar y ocultar, o cambiar el texto y mostrar. Si se
-  // pausa a mitad de un fundido, al reanudar sigue desde ese mismo paso.
+  // detiene a mitad de un fundido, al reanudar sigue desde ese mismo paso.
   useEffect(() => {
     if (detenido) return
     const id = setTimeout(
@@ -59,67 +55,35 @@ export function RotadorRoles() {
     gridArea: '1 / 1',
   }
 
-  const textoBoton = pausado ? t.home.aria.reanudarRoles : t.home.aria.pausarRoles
-
   return (
-    <>
-      <Box
-        sx={{
-          position: 'relative',
-          my: '0.75rem',
-          width: { xs: '60%', md: '40%' },
-          mx: { xs: 'auto', md: 0 },
-        }}
-      >
-        <Divider sx={{ borderColor: primary, borderBottomWidth: 3 }} />
-        {!menosMovimiento && (
-          <IconButton
-            aria-label={textoBoton}
-            title={textoBoton}
-            onClick={() => setPausado(p => !p)}
-            // Absoluto: los 44 px de zona tactil no separan el nombre del rol
-            sx={{
-              position: 'absolute',
-              left: '100%',
-              top: '50%',
-              transform: 'translateY(-50%)',
-              color: 'text.secondary',
-            }}
+    <Box
+      // Todos los roles se apilan en la misma celda: los que no se ven quedan
+      // con visibility hidden y la caja mide siempre lo que el mas largo, sea
+      // una linea o dos. Asi la presentacion y los botones no se mueven.
+      sx={{ display: 'grid', alignItems: 'center' }}
+      // Solo raton: un toque tambien dispara el evento y dejaria el rol
+      // detenido sin razon a la vista.
+      onPointerEnter={e => e.pointerType === 'mouse' && setEncima(true)}
+      onPointerLeave={() => setEncima(false)}
+    >
+      {TODOS_LOS_ROLES.map(rol =>
+        rol === rolActual ? null : (
+          <Typography
+            key={rol}
+            variant='h2'
+            component='p'
+            aria-hidden='true'
+            sx={{ ...estiloRol, visibility: 'hidden' }}
           >
-            {pausado ? <PlayArrowIcon fontSize='small' /> : <PauseIcon fontSize='small' />}
-          </IconButton>
-        )}
-      </Box>
-
-      <Box
-        // Todos los roles se apilan en la misma celda: los que no se ven quedan
-        // con visibility hidden y la caja mide siempre lo que el mas largo, sea
-        // una linea o dos. Asi la presentacion y los botones no se mueven.
-        sx={{ display: 'grid', alignItems: 'center' }}
-        // Solo raton: un toque tambien dispara el evento y dejaria el rol
-        // detenido sin que el boton lo mostrara.
-        onPointerEnter={e => e.pointerType === 'mouse' && setEncima(true)}
-        onPointerLeave={() => setEncima(false)}
-      >
-        {TODOS_LOS_ROLES.map(rol =>
-          rol === rolActual ? null : (
-            <Typography
-              key={rol}
-              variant='h2'
-              component='p'
-              aria-hidden='true'
-              sx={{ ...estiloRol, visibility: 'hidden' }}
-            >
-              {rol}
-            </Typography>
-          ),
-        )}
-        <Fade in={visible || detenido} timeout={menosMovimiento ? 0 : FADE_MS}>
-          <Typography variant='h2' component='p' sx={estiloRol}>
-            {rolActual}
+            {rol}
           </Typography>
-        </Fade>
-      </Box>
-    </>
+        ),
+      )}
+      <Fade in={visible || detenido} timeout={menosMovimiento ? 0 : FADE_MS}>
+        <Typography variant='h2' component='p' sx={estiloRol}>
+          {rolActual}
+        </Typography>
+      </Fade>
+    </Box>
   )
 }

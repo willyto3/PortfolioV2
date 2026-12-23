@@ -78,10 +78,6 @@ export const es = {
       'Automatización e Inteligencia de Datos',
       'Desarrollador Python y Power BI',
     ],
-    aria: {
-      pausarRoles: 'Pausar el cambio de cargos',
-      reanudarRoles: 'Reanudar el cambio de cargos',
-    },
     bio: [
       'Ingeniero Químico con Maestría en Gerencia de Proyectos y más de 18 años en el sector de hidrocarburos. Hoy soy Líder de Medición en Sabana Resources (con Applus+), donde trabajo en medición, fiscalización y transferencia de custodia bajo API MPMS, ASTM, ISO/IEC 17025 y la Resolución 40236 de 2022 del Ministerio de Minas y Energía.',
       'Construyo las herramientas que mi trabajo necesita: programas de cálculo y balance para laboratorio e inspección, tableros de control en Power BI y un sistema de gestión metrológica en Python, desarrollado con apoyo de IA. Automatizo desde el problema, no desde la tecnología.',

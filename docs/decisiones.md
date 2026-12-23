@@ -17,7 +17,8 @@ fecha es la del commit.
 
 | Fecha | Decisión | Motivo | Referencia |
 |---|---|---|---|
-| 2026-12-22 | El cargo de la portada cambia cada 5 s entre seis, con un botón para pausarlo al final de la línea. Con movimiento reducido se queda en el primero, sin botón | Willy lo prefiere así. El botón se alcanza con teclado y con el dedo, que era lo que faltaba | #60 |
+| 2026-12-22 | El cargo de la portada cambia cada 5 s entre seis y se pausa mientras el ratón está encima, sin botón. Con movimiento reducido se queda en el primero | Willy no quiere el botón a la vista. Con teclado y en pantalla táctil no hay forma de pausarlo | #62 |
+| 2026-12-22 | El cargo de la portada cambia cada 5 s entre seis, con un botón para pausarlo al final de la línea. Con movimiento reducido se queda en el primero, sin botón. Reemplazada por la del cargo sin botón (#62), 2026-12-22 | Willy lo prefiere así. El botón se alcanza con teclado y con el dedo, que era lo que faltaba | #60 |
 | 2026-12-22 | El pie es fijo solo desde `lg` (1200 px); por debajo va al final de la página | Barra y pie fijos ocupaban 112 px, casi un tercio de un teléfono en horizontal | #54 |
 | 2026-12-22 | En la portada, por debajo de `md` los botones van antes de la presentación, y la foto tiene un ancho fijo por tramo | Los botones quedaban fuera de la primera pantalla y la foto se recortaba según el idioma | #54 |
 | 2026-12-22 | Los botones miden al menos 44 × 44 px y el foco se marca con un anillo de 2 px, los dos desde `theme.js` | Se tocan mejor, y el foco llega a 3:1 en los dos temas | #54 |

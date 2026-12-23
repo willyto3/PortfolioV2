@@ -13,6 +13,7 @@ propio pull request.
 
 | Fecha | Qué quedó | PR |
 |---|---|---|
+| 22 dic | El cargo de la portada ya no lleva botón de pausa: se detiene mientras el ratón está encima | #62 |
 | 22 dic | El cargo de la portada vuelve a cambiar entre seis, ahora con botón de pausa para teclado y pantalla táctil | #60 |
 | 22 dic | El menú del teléfono se anuncia con su nombre, «Menú», al abrirlo con un lector de pantalla | #58 |
 | 22 dic | Reglas para no repetir trabajo entre las dos cuentas de Willy: marca en el título del issue y punto tomado mientras siga abierto | #56 |
