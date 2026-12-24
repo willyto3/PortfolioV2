@@ -1,0 +1,39 @@
+# Medicion temporal: vive solo en esta rama y no se une a main.
+name: Medir
+on:
+  push:
+    branches: [medir/accesibilidad-velocidad]
+permissions:
+  contents: read
+jobs:
+  medir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nombre: publicado, ref: '' }
+          - { nombre: antes, ref: main }
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: m, persist-credentials: false }
+      - uses: actions/checkout@v7
+        if: matrix.ref != ''
+        with: { path: sitio, ref: '${{ matrix.ref }}', persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - if: matrix.ref != ''
+        run: npm ci && npm run build && (cd dist && find . -type f -printf '%s %p\n' | sort -rn | head -60)
+        working-directory: sitio
+      - run: npm init -y >/dev/null && npm i --no-audit --no-fund lighthouse puppeteer-core axe-core
+        working-directory: m/medicion
+      - run: node medir.mjs
+        working-directory: m/medicion
+        env:
+          NOMBRE: ${{ matrix.nombre }}
+          DIST: ${{ matrix.ref != '' && '../../sitio/dist' || '' }}
+          URL_BASE: https://www.willycorzo.com
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'medidas-${{ matrix.nombre }}', path: m/medicion/salida, retention-days: 14 }
