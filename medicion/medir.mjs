@@ -8,10 +8,12 @@ import lighthouse, { desktopConfig } from 'lighthouse'
 
 const require = createRequire(import.meta.url)
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
-const { NOMBRE, DIST, URL_BASE } = process.env
+const { NOMBRE, DIST, URL_BASE, PARTE } = process.env
+const hacer = x => PARTE.split('+').includes(x)
 const SALIDA = 'salida'
 fs.mkdirSync(`${SALIDA}/capturas`, { recursive: true })
-const RUTAS = ['/', '/experiencia', '/estudios', '/herramientas', '/proyectos']
+const TODAS = ['/', '/experiencia', '/estudios', '/herramientas', '/proyectos']
+const RUTAS = process.env.RUTA ? [process.env.RUTA] : TODAS
 const nom = r => (r === '/' ? 'inicio' : r.slice(1))
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.woff2': 'font/woff2', '.xml': 'application/xml', '.txt': 'text/plain' }
 
@@ -50,8 +52,9 @@ const di = (...a) => console.log('##', ...a)
 const mediana = l => [...l].sort((a, b) => a - b)[Math.floor(l.length / 2)]
 out.lighthouse = []
 for (const modo of ['telefono', 'computador']) {
+  if (!hacer('lh')) break
   for (const r of RUTAS) {
-    const n = r === '/' || modo === 'telefono' ? 3 : 1
+    const n = 3
     const corridas = []
     for (let i = 0; i < n; i++) {
       const x = await lighthouse(url(r), { port: 9222, logLevel: 'error', output: 'json' }, modo === 'computador' ? desktopConfig : undefined)
@@ -108,7 +111,7 @@ const desborde = () => {
   return { ancho: w, pagina: document.documentElement.scrollWidth, malos: malos.slice(0, 12) }
 }
 out.axe = []
-for (const r of [...RUTAS, '/no-existe']) for (const idioma of ['es', 'en']) for (const tema of ['light', 'dark']) for (const vista of ['t390', 'pc']) {
+if (hacer('axe')) for (const r of [...RUTAS, ...(RUTAS[0] === '/' ? ['/no-existe'] : [])]) for (const idioma of ['es', 'en']) for (const tema of ['light', 'dark']) for (const vista of ['t390', 'pc']) {
   const p = await abrir(r, { idioma, tema, vista })
   await p.evaluate(AXE)
   const x = await p.evaluate(() => axe.run(document, { rules: { 'target-size': { enabled: true } } }))
@@ -120,7 +123,7 @@ for (const r of [...RUTAS, '/no-existe']) for (const idioma of ['es', 'en']) for
 }
 // 3. Reflujo: 320, 390, telefono horizontal y zoom 200 % sobre 1366
 out.reflujo = []
-for (const r of RUTAS) for (const idioma of ['es', 'en']) for (const vista of Object.keys(VISTAS)) {
+if (hacer('axe')) for (const r of RUTAS) for (const idioma of ['es', 'en']) for (const vista of Object.keys(VISTAS)) {
   const p = await abrir(r, { idioma, vista })
   const d = await p.evaluate(desborde)
   await p.addStyleTag({ content: '*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}' })
@@ -136,7 +139,7 @@ for (const r of RUTAS) for (const idioma of ['es', 'en']) for (const vista of Ob
   }
 }
 // 4. Movimiento reducido
-{
+if (hacer('uso')) {
   for (const quieto of [true, false]) {
     const p = await abrir('/', { quieto })
     const rol = () => p.evaluate(() => [...document.querySelectorAll('main p')].filter(e => getComputedStyle(e).visibility !== 'hidden').slice(1, 2).map(e => e.textContent)[0])
@@ -157,14 +160,14 @@ for (const r of RUTAS) for (const idioma of ['es', 'en']) for (const vista of Ob
 }
 // 5. Teclado: orden de foco, y donde queda al cambiar de pagina
 const foco = p => p.evaluate(() => { const e = document.activeElement; const b = e.getBoundingClientRect(); const s = getComputedStyle(e); return { q: `${e.tagName}#${e.id} ${(e.getAttribute('aria-label') ?? e.textContent).slice(0, 50)}`, y: Math.round(b.top), alto: Math.round(b.height), anillo: `${s.outlineStyle} ${s.outlineWidth}`, tapado: (() => { const m = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2); return m ? !(e.contains(m) || m.contains(e)) : 'fuera' })() } })
-for (const r of RUTAS) {
+if (hacer('uso')) for (const r of RUTAS) {
   const p = await abrir(r)
   const l = []
   for (let i = 0; i < 25; i++) { await p.keyboard.press('Tab'); const f = await foco(p); if (f.q.startsWith('BODY')) break; l.push(f) }
   di('TECLADO', r, JSON.stringify(l))
   await p.cerrar()
 }
-{
+if (hacer('uso')) {
   const p = await abrir('/experiencia')
   await p.focus('main nav a:last-child'); await p.keyboard.press('Enter'); await espera(1500)
   di('FOCO tras Siguiente', await p.evaluate(() => location.hash + ' y=' + scrollY + ' ' + document.title), JSON.stringify(await foco(p)))
@@ -179,7 +182,7 @@ for (const r of RUTAS) {
   await q.cerrar()
 }
 // 6. Lo que recibe un lector de pantalla
-for (const r of RUTAS) {
+if (hacer('uso')) for (const r of RUTAS) {
   const p = await abrir(r)
   const a = await p.accessibility.snapshot({ interestingOnly: true })
   fs.writeFileSync(`${SALIDA}/arbol-${nom(r)}.json`, JSON.stringify(a, null, 1))

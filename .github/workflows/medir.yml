@@ -8,32 +8,41 @@ permissions:
 jobs:
   medir:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { nombre: publicado, ref: '' }
-          - { nombre: antes, ref: main }
+        nombre: [publicado, antes, despues]
+        parte: ['lh:/', 'lh:/experiencia', 'lh:/estudios', 'lh:/herramientas', 'lh:/proyectos', 'axe:/', 'axe:/experiencia', 'axe:/estudios', 'axe:/herramientas', 'axe:/proyectos', 'uso:']
+        exclude:
+          - { nombre: publicado, parte: 'axe:/' }
+          - { nombre: publicado, parte: 'axe:/experiencia' }
+          - { nombre: publicado, parte: 'axe:/estudios' }
+          - { nombre: publicado, parte: 'axe:/herramientas' }
+          - { nombre: publicado, parte: 'axe:/proyectos' }
+          - { nombre: publicado, parte: 'uso:' }
+    env:
+      REF: ${{ matrix.nombre == 'antes' && 'main' || matrix.nombre == 'despues' && 'fix/accesibilidad-y-velocidad' || '' }}
     steps:
       - uses: actions/checkout@v7
         with: { path: m, persist-credentials: false }
       - uses: actions/checkout@v7
-        if: matrix.ref != ''
-        with: { path: sitio, ref: '${{ matrix.ref }}', persist-credentials: false }
+        if: env.REF != ''
+        with: { path: sitio, ref: '${{ env.REF }}', persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - if: matrix.ref != ''
+      - if: env.REF != ''
         run: npm ci && npm run build && (cd dist && find . -type f -printf '%s %p\n' | sort -rn | head -60)
         working-directory: sitio
       - run: npm init -y >/dev/null && npm i --no-audit --no-fund lighthouse puppeteer-core axe-core
         working-directory: m/medicion
-      - run: node medir.mjs
+      - run: PARTE="${P%%:*}" RUTA="${P#*:}" node medir.mjs
         working-directory: m/medicion
         env:
+          P: ${{ matrix.parte }}
           NOMBRE: ${{ matrix.nombre }}
-          DIST: ${{ matrix.ref != '' && '../../sitio/dist' || '' }}
+          DIST: ${{ env.REF != '' && '../../sitio/dist' || '' }}
           URL_BASE: https://www.willycorzo.com
       - uses: actions/upload-artifact@v7
         if: always()
-        with: { name: 'medidas-${{ matrix.nombre }}', path: m/medicion/salida, retention-days: 14 }
+        with: { name: 'medidas-${{ matrix.nombre }}-${{ strategy.job-index }}', path: m/medicion/salida, retention-days: 14 }
