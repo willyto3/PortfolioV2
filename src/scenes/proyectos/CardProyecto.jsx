@@ -102,7 +102,7 @@ const CardProyecto = ({ nombre, lugar, imagen, descripcion, tecnologias, url }) 
 
       <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.5rem', pt: '0.75rem', '&:last-child': { pb: '0.5rem' } }}>
         <Typography variant='h4' component='p' sx={{
-          fontSize: 'clamp(0.85rem, 1.5vw, 1.15rem)'
+          fontSize: 'clamp(1rem, 1.5vw, 1.15rem)'
         }}>
           {descripcion}
         </Typography>

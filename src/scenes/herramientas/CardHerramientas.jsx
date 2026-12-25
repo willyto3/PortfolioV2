@@ -10,6 +10,11 @@ import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord'
 import { useTheme } from '@mui/material'
 import { useT } from '../../locales/useT'
 
+// Media linea del texto (interlineado 1.43), para que la viñeta quede centrada
+// en el primer renglon a cualquier tamaño
+const TAMANO_LISTA = 'clamp(1rem, 1.5vw, 1.25rem)'
+const VINETA_ARRIBA = `calc(0.715 * ${TAMANO_LISTA})`
+
 const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento, anios, usos }) => {
   const t = useT()
   const theme = useTheme()
@@ -98,17 +103,17 @@ const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento,
 
       <CardContent sx={{ flex: 1, pt: '0.75rem', '&:last-child': { pb: '0.5rem' } }}>
         <Typography variant='h4' component='p' sx={{
-          fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)'
+          fontSize: 'clamp(1rem, 1.5vw, 1.25rem)'
         }}>{parrafo}</Typography>
 
         {usos?.length > 0 && (
           <List dense disablePadding sx={{ mt: '0.5rem' }}>
             {usos.map((uso, i) => (
               <ListItem key={i} disablePadding sx={{ alignItems: 'flex-start' }}>
-                <FiberManualRecordIcon sx={{ fontSize: '0.5rem', mt: '0.55rem', mr: '0.5rem', color: primary, flexShrink: 0 }} />
+                <FiberManualRecordIcon sx={{ fontSize: '0.5rem', mt: VINETA_ARRIBA, mr: '0.5rem', color: primary, flexShrink: 0 }} />
                 <ListItemText
                   primary={uso}
-                  slotProps={{ primary: { sx: { fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)' } } }}
+                  slotProps={{ primary: { sx: { fontSize: TAMANO_LISTA } } }}
                 />
               </ListItem>
             ))}
