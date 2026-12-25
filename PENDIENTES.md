@@ -28,7 +28,7 @@ medidas sin fecha son del 21 de diciembre de 2026, en el sitio publicado.
 ## De la revisión del 24 de diciembre
 
 Una revisión de la página y su código encontró estos fallos menores. Los medios
-se corrigen en #70 y los de foco y lista del menú, en #68.
+se corrigieron en #70 y los de foco y lista del menú, en #68.
 
 ### Textos
 
