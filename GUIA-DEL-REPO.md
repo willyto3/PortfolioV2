@@ -96,7 +96,7 @@ Home and `LayoutPublic` ship in the initial bundle; the other four scenes are `R
 - `src/store/store.js` — Zustand store with `persist`; manages `mode` (dark/light) and `language` (`es`/`en`), saved to localStorage under key `'cv'`. Note `setMode` is a toggle and ignores any argument.
 - `src/theme.js` — MUI theme factory. Primary color is the CV's blue (`#1F4E79` in light mode, `#8AB8E6` in dark mode). Exports `themeSettings(mode)` used in `LayoutPublic` with `useMemo`.
 - `src/locales/` — i18n source of truth (see below).
-- `public/` — Static assets, referenced by bare filename from the locales (e.g. `imagen: 'excel.png'`). Profile photo is `WillyNegro.webp`.
+- `public/` — Static assets, referenced by bare filename from the locales (e.g. `imagen: 'excel.webp'`). Profile photo is `WillyNegro.webp`. Logos are WebP, at most 480 × 336 px (three times the largest box they are shown in); two stay in PNG because WebP was heavier. `public/fuentes/` holds Fira Sans (300, 400, 700, Latin only, OFL): no request goes to Google Fonts.
 
 ### Theme system
 
@@ -112,7 +112,7 @@ theme.palette.primary.main    // blue accent
 Cards sit on `background.paper`, which is `#1F2937` in dark mode. Any asset that is essentially black or essentially white will disappear in one of the two themes. Three patterns exist for this:
 
 - **A light plate** — `palette.placaLogo` (`#FFFFFF` in both modes). No card uses it unconditionally any more; it remains the fallback for an Experiencia logo that has no dark variant. Because it equals `background.paper` in light mode it is invisible there, so it only changes the dark theme. It fixes both failure modes at once: dark ink becomes legible, and assets with a baked-in white background (every `.jpg`, plus palette PNGs with no alpha) stop reading as glaring boxes.
-- **Light/dark variants** (`X.W.png` in colour, `X.B.png` in white ink): Estudios uses `fondo`/`fondoOscuro` and Herramientas `imagen`/`imagenOscura`, both with no plate; Experiencia uses `imageLight`/`imageDark`, picked by `pickByTheme` in `CardExperiencia.jsx`. That helper returns `{ src, necesitaPlaca }`; `necesitaPlaca` is true only when the entry has no dark variant and we are falling back to its light asset, which is the one case that needs the plate; there the plate hugs the logo instead of filling the column. **Never plate a `.B` asset** — those are white ink and vanish on white.
+- **Light/dark variants** (`X.W` in colour, `X.B` in white ink): Estudios uses `fondo`/`fondoOscuro` and Herramientas `imagen`/`imagenOscura`, both with no plate; Experiencia uses `imageLight`/`imageDark`, picked by `pickByTheme` in `CardExperiencia.jsx`. That helper returns `{ src, necesitaPlaca }`; `necesitaPlaca` is true only when the entry has no dark variant and we are falling back to its light asset, which is the one case that needs the plate; there the plate hugs the logo instead of filling the column. **Never plate a `.B` asset** — those are white ink and vanish on white.
 - **A mid-tone that survives both**, as `public/github.svg` does.
 
 Measured on the dark card before the plate: React and JavaScript sat at 1.43:1, Universidad Isabel I at 2.14:1, while the opaque-white assets hit 11–13.5:1. To re-measure after changing an asset, draw it to a canvas and average the relative luminance of pixels with alpha > 128.
@@ -187,4 +187,5 @@ Vite config lives in `vite.config.mjs` (ESM).
   `<Typography fontSize=...>` is silently ignored now (no error, the style just
   disappears). Put them in `sx`. `Typography`'s own `color='primary'` still works.
 - Use `clamp()` for fluid font sizes.
-- No CSS modules or external CSS files (only `index.css` for font import and root sizing).
+- `theme.js` turns off every transition under `prefers-reduced-motion: reduce`. A hover that moves something still needs its own rule, as in `CardExperiencia.jsx`.
+- No CSS modules or external CSS files (only `index.css` for the `@font-face` rules and root sizing).
