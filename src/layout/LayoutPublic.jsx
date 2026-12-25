@@ -1,7 +1,7 @@
 // Importacion de Outlet de React Router
-import { Outlet, ScrollRestoration } from 'react-router-dom'
+import { Outlet, ScrollRestoration, useLocation } from 'react-router-dom'
 // Importamos useMemo de React
-import { Suspense, useMemo, useRef } from 'react'
+import { Suspense, useEffect, useMemo, useRef } from 'react'
 // Importamos CssBaseLine, Theme Provider y createTheme de mui Material
 import { Box, CircularProgress, CssBaseline, ThemeProvider, createTheme } from '@mui/material'
 // Importamos themeSettings del arhivo theme
@@ -26,6 +26,16 @@ const LayoutPublic = () => {
     contenidoRef.current?.focus({ preventScroll: true })
     window.scrollTo(0, 0)
   }
+  // Al cambiar de pagina el foco pasa al contenido nuevo. Antes se quedaba en el
+  // enlace pulsado: con «Siguiente», al pie de una pagina que ya se veia desde
+  // arriba, y con el cajon del telefono, en el boton del menu.
+  const { pathname } = useLocation()
+  const rutaAnteriorRef = useRef(pathname)
+  useEffect(() => {
+    if (rutaAnteriorRef.current === pathname) return
+    rutaAnteriorRef.current = pathname
+    contenidoRef.current?.focus({ preventScroll: true })
+  }, [pathname])
   // Se hace uso de la Store
   const mode = useCVStore(state => state.mode)
   const theme = useMemo(() => createTheme(themeSettings(mode)), [mode])
@@ -69,7 +79,9 @@ const LayoutPublic = () => {
         >
           <Suspense
             fallback={
-              <Box sx={{ flex: 1, display: 'grid', placeItems: 'center', p: '4rem' }}>
+              // Alto de pantalla completa: con menos, el pie se veia mientras
+              // cargaba la pagina y bajaba de golpe al llegar el contenido
+              <Box sx={{ flex: 1, display: 'grid', placeItems: 'center', p: '4rem', minHeight: '100vh' }}>
                 <CircularProgress color='primary' aria-label={t.nav.aria.cargando} />
               </Box>
             }
