@@ -153,5 +153,16 @@ await paso('compartir', async () => {
   const r = await fetch(base + new URL(img).pathname)
   di('compartir', img, r.status, r.headers.get('content-type'), (await r.arrayBuffer()).byteLength)
 })
+if (process.env.NOMBRE === 'arreglos-con-68') {
+  for (const [ancho, alto, ruta, y, modo] of [[390, 844, '/estudios', 700, 'light'], [390, 844, '/herramientas', 500, 'dark'], [390, 844, '/proyectos', 1700, 'light'], [1366, 768, '/herramientas', 0, 'light']]) {
+    const pag = await nueva(ancho, alto)
+    await pag.evaluateOnNewDocument(m => localStorage.setItem('cv', JSON.stringify({ state: { mode: m, language: 'es' }, version: 0 })), modo)
+    await pag.goto(`${base}/#${ruta}`, { waitUntil: 'networkidle0' })
+    await pag.evaluate(d => scrollTo(0, d), y); await espera(900)
+    fs.writeFileSync(`salida/v-${ruta.slice(1)}-${ancho}.jpg`, await pag.screenshot({ type: 'jpeg', quality: 60 }))
+    await pag.close()
+  }
+  for (const f of ['v-estudios-390.jpg', 'v-herramientas-390.jpg', 'v-proyectos-390.jpg', 'v-herramientas-1366.jpg', 'aviso-1366.png', 'sin-red-390.png']) console.log('@@', f, fs.readFileSync(`salida/${f}`).toString('base64'))
+}
 await nav.close()
 process.exit(0)

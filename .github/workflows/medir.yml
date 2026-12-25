@@ -13,8 +13,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { nombre: main, ref: main }
-          - { nombre: arreglos, ref: fix/revision-del-24-de-diciembre }
           - { nombre: arreglos-con-68, ref: medir/revision-24-dic }
     steps:
       - uses: actions/checkout@v7
