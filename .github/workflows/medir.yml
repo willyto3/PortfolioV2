@@ -12,15 +12,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nombre: [publicado, antes, despues]
+        nombre: [antes, despues]
         parte: ['lh:/', 'lh:/experiencia', 'lh:/estudios', 'lh:/herramientas', 'lh:/proyectos', 'axe:/', 'axe:/experiencia', 'axe:/estudios', 'axe:/herramientas', 'axe:/proyectos', 'uso:']
         exclude:
-          - { nombre: publicado, parte: 'axe:/' }
-          - { nombre: publicado, parte: 'axe:/experiencia' }
-          - { nombre: publicado, parte: 'axe:/estudios' }
-          - { nombre: publicado, parte: 'axe:/herramientas' }
-          - { nombre: publicado, parte: 'axe:/proyectos' }
-          - { nombre: publicado, parte: 'uso:' }
+          - { nombre: antes, parte: 'axe:/' }
+          - { nombre: antes, parte: 'axe:/experiencia' }
+          - { nombre: antes, parte: 'axe:/estudios' }
+          - { nombre: antes, parte: 'axe:/herramientas' }
+          - { nombre: antes, parte: 'axe:/proyectos' }
+          - { nombre: antes, parte: 'uso:' }
     env:
       REF: ${{ matrix.nombre == 'antes' && 'main' || matrix.nombre == 'despues' && 'fix/accesibilidad-y-velocidad' || '' }}
     steps:
@@ -46,11 +46,3 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: 'medidas-${{ matrix.nombre }}-${{ strategy.job-index }}', path: m/medicion/salida, retention-days: 14 }
-  sin-www:
-    runs-on: ubuntu-latest
-    steps:
-      - run: |
-          for h in willycorzo.com www.willycorzo.com; do
-            echo "## DNS $h"; dig +short A $h; dig +short CNAME $h; dig +short NS $h
-            for u in http https; do echo "## $u://$h"; curl -sS -m 20 -o /dev/null -D - $u://$h/ 2>&1 | grep -iE '^(HTTP|location|cache-control|server|curl)' || true; done
-          done
