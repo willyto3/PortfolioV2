@@ -14,7 +14,7 @@ import ListItemText from '@mui/material/ListItemText'
 import MenuIcon from '@mui/icons-material/Menu'
 import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
-import { useTheme } from '@mui/material'
+import { useMediaQuery, useTheme } from '@mui/material'
 
 import { useLayoutEffect, useRef, useState } from 'react'
 
@@ -72,6 +72,13 @@ const NavBar = () => {
 
   const location = useLocation()
   const theme = useTheme()
+
+  // Desde lg el cajon se oculta por CSS. Si seguia abierto al ensanchar la
+  // ventana o girar una tableta, MUI dejaba la pagina sin desplazamiento y
+  // oculta para el lector de pantalla, y solo se arreglaba recargando.
+  const esEscritorio = useMediaQuery(theme.breakpoints.up('lg'))
+  if (esEscritorio && mobileOpen) setMobileOpen(false)
+
   const dark = theme.palette.neutral.dark
   const principal = theme.palette.primary.main
   const isDark = theme.palette.mode === 'dark'
