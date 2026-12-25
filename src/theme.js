@@ -164,6 +164,12 @@ export const themeSettings = mode => {
       MuiCssBaseline: {
         styleOverrides: {
           'a:focus-visible': anilloFoco(mode),
+          // Quien pide menos movimiento no ve transiciones: ni el cajon que
+          // entra, ni las tarjetas, ni los botones. El giro de carga se queda,
+          // porque es lo que dice que la pagina sigue cargando.
+          '@media (prefers-reduced-motion: reduce)': {
+            '*, *::before, *::after': { transitionDuration: '0.01ms !important' },
+          },
         },
       },
       MuiButtonBase: {
