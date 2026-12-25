@@ -46,3 +46,11 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: always()
         with: { name: 'medidas-${{ matrix.nombre }}-${{ strategy.job-index }}', path: m/medicion/salida, retention-days: 14 }
+  sin-www:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for h in willycorzo.com www.willycorzo.com; do
+            echo "## DNS $h"; dig +short A $h; dig +short CNAME $h; dig +short NS $h
+            for u in http https; do echo "## $u://$h"; curl -sS -m 20 -o /dev/null -D - $u://$h/ 2>&1 | grep -iE '^(HTTP|location|cache-control|server|curl)' || true; done
+          done
