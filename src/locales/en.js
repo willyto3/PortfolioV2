@@ -605,7 +605,7 @@ export const en = {
         nombre: 'API Calculator',
         lugar: 'Personal project',
         imagen: 'calculadora-api.svg',
-        descripcion: 'Web app that corrects hydrometer readings to base conditions per ASTM D1298 and calculates the volume correction factor (VCF) per API MPMS 11.1, for crude oil, refined products and lubricating oils. In Spanish, English and Portuguese.',
+        descripcion: 'Web app for hydrocarbon measurement per API MPMS and ASTM: API gravity, density and volume correction factor (VCF) for crude oil, refined products and lubricating oils, plus tanks, meters, provers and unit conversions. In Spanish, English and Portuguese.',
         tecnologias: ['Rust', 'Dioxus', 'WebAssembly'],
         url: 'https://willyto3.github.io/calculadora-api/',
         categoria: 'Metrology & Measurement',
@@ -643,6 +643,14 @@ export const en = {
     descripcion:
       'The address you are looking for does not exist or has been moved. Head back home and keep exploring.',
     boton: 'Back to Home',
+  },
+
+  // Page that exists but could not be loaded
+  errorPagina: {
+    titulo: 'This page could not be loaded',
+    descripcion:
+      'Your connection may have dropped, or the site may have just been updated. Check your connection and try again.',
+    boton: 'Try again',
   },
 
   // Contact

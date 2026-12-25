@@ -12,6 +12,11 @@ import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord'
 import { useTheme } from '@mui/material'
 import { useT } from '../../locales/useT'
 
+// Media linea del texto (interlineado 1.43), para que la viñeta quede centrada
+// en el primer renglon a cualquier tamaño
+const TAMANO_LISTA = 'clamp(1rem, 1.3vw, 1.1rem)'
+const VINETA_ARRIBA = `calc(0.715 * ${TAMANO_LISTA})`
+
 const CardEstudio = ({
   institucion, estudio, fecha, fondo, fondoOscuro, grado,
   descripcion, tesis, logros,
@@ -140,7 +145,7 @@ const CardEstudio = ({
             variant='h4'
             component='p'
             sx={{
-              fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)',
+              fontSize: 'clamp(1rem, 1.5vw, 1.25rem)',
               mt: '0.5rem'
             }}>
             {descripcion}
@@ -152,7 +157,7 @@ const CardEstudio = ({
             variant='h4'
             component='p'
             sx={{
-              fontSize: 'clamp(0.8rem, 1.3vw, 1.1rem)',
+              fontSize: 'clamp(1rem, 1.3vw, 1.1rem)',
               mt: '0.5rem',
               color: 'text.secondary',
               fontStyle: 'italic'
@@ -175,7 +180,7 @@ const CardEstudio = ({
               sx={{
                 color: 'text.secondary',
                 mt: '0.5rem',
-                fontSize: 'clamp(0.8rem, 1.3vw, 1.1rem)',
+                fontSize: 'clamp(1rem, 1.3vw, 1.1rem)',
                 fontWeight: 'bold'
               }}>
               {labels.logros}
@@ -183,10 +188,10 @@ const CardEstudio = ({
             <List dense disablePadding>
               {logros.map((logro, i) => (
                 <ListItem key={i} disablePadding sx={{ alignItems: 'flex-start' }}>
-                  <FiberManualRecordIcon sx={{ fontSize: '0.5rem', mt: '0.55rem', mr: '0.5rem', color: primary, flexShrink: 0 }} />
+                  <FiberManualRecordIcon sx={{ fontSize: '0.5rem', mt: VINETA_ARRIBA, mr: '0.5rem', color: primary, flexShrink: 0 }} />
                   <ListItemText
                     primary={logro}
-                    slotProps={{ primary: { sx: { fontSize: 'clamp(0.8rem, 1.3vw, 1.1rem)', color: 'text.secondary' } } }}
+                    slotProps={{ primary: { sx: { fontSize: TAMANO_LISTA, color: 'text.secondary' } } }}
                   />
                 </ListItem>
               ))}
@@ -212,7 +217,7 @@ const CardEstudio = ({
                   border: `1px solid ${theme.palette.primary.softBorder}`,
                   color: theme.palette.primary.onSoft,
                   fontWeight: 'bold',
-                  fontSize: 'clamp(0.7rem, 1.2vw, 0.85rem)',
+                  fontSize: 'clamp(0.8125rem, 1.2vw, 0.85rem)',
                 }}
               />
             ))}

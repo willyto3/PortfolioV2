@@ -32,6 +32,16 @@ propio pull request.
 | 21 dic | Reglas para trabajar entre dos y registro de decisiones | #47 |
 | 21 dic | Actualización de `react-router-dom`, `vite` y `@eslint-react/eslint-plugin` | #45 |
 
+### Revisión completa del 24 de diciembre
+
+| Qué quedó | PR |
+|---|---|
+| Si una página no se puede descargar, el sitio se recarga una vez cuando hay una versión nueva y, sin conexión, muestra un aviso con «Reintentar», con la barra y el pie. Antes salía «Página no encontrada» y quedaba así hasta recargar | #70 |
+| Ensanchar la ventana o girar una tableta con el menú abierto lo cierra, y la página se puede seguir usando | #70 |
+| Al compartir el enlace sale una imagen propia, `compartir.jpg`, con foto, nombre y cargo | #70 |
+| La tarjeta de la Calculadora API describe lo que calcula hoy | #70 |
+| En el teléfono, el texto de Estudios, Herramientas y Proyectos pasa de 13 a 16 px, con las viñetas centradas en su renglón | #70 |
+
 ## Del 27 de septiembre al 16 de diciembre de 2026
 
 | Fecha | Qué quedó | Referencia |
