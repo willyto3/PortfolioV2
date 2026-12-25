@@ -1,0 +1,35 @@
+# Comprobacion temporal: vive solo en esta rama y no se une a main.
+name: Comprobar
+on:
+  push:
+    branches: [medir/revision-24-dic]
+permissions:
+  contents: read
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { nombre: main, ref: main }
+          - { nombre: arreglos, ref: fix/revision-del-24-de-diciembre }
+          - { nombre: arreglos-con-68, ref: medir/revision-24-dic }
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: m, persist-credentials: false }
+      - uses: actions/checkout@v7
+        with: { path: sitio, ref: '${{ matrix.ref }}', persist-credentials: false }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: npm ci && npm run lint && npm test && npm run build
+        working-directory: sitio
+      - run: npm init -y >/dev/null && npm i --no-audit --no-fund puppeteer-core
+        working-directory: m/medicion
+      - run: node comprobar.mjs
+        working-directory: m/medicion
+        env: { DIST: ../../sitio/dist, NOMBRE: '${{ matrix.nombre }}' }
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: 'capturas-${{ matrix.nombre }}', path: m/medicion/salida, retention-days: 7 }
