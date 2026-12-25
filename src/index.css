@@ -1,5 +1,29 @@
-/* La fuente se carga desde index.html con preconnect. Un @import aqui obliga
-   al navegador a descargar y parsear este CSS antes de siquiera pedirla. */
+/* Fira Sans se sirve desde el propio sitio (public/fuentes, licencia OFL) e
+   index.html la precarga. Son los tres pesos que se usan, solo con el alfabeto
+   latino: cubre el español y el ingles. */
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300;
+  src: url("/fuentes/fira-sans-latin-300-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url("/fuentes/fira-sans-latin-400-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Fira Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url("/fuentes/fira-sans-latin-700-normal.woff2") format("woff2");
+}
 
 html,
 body,

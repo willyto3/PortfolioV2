@@ -136,3 +136,15 @@ test('schema.org declara el cargo y la empresa actuales', () => {
 test('el mensaje precargado de WhatsApp esta traducido', () => {
   assert.notEqual(es.contacto.whatsapp, en.contacto.whatsapp)
 })
+
+// Si falta un archivo de fuente el sitio cambia de letra sin dar ningun error.
+test('las fuentes que piden index.html e index.css existen en public/', () => {
+  const leer = ruta => fs.readFileSync(new URL(ruta, import.meta.url), 'utf8')
+  const pedidas = texto => [...texto.matchAll(/["'(](\/fuentes\/[^"')]+)/g)].map(m => m[1])
+  const enCss = pedidas(leer('../src/index.css'))
+  const enHtml = pedidas(leer('../index.html'))
+  assert.ok(enCss.length > 0)
+  assert.deepEqual([...enHtml].sort(), [...enCss].sort())
+  const ausentes = enCss.filter(r => !fs.existsSync(new URL(`.${r}`, publicDir)))
+  assert.deepEqual(ausentes, [], `fuentes ausentes: ${ausentes.join(', ')}`)
+})

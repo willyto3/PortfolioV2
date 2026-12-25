@@ -14,8 +14,8 @@ empezar.
 - **Botón para descargar el CV en PDF,** en la portada. Hay que decidir de dónde
   se descarga, porque el CV maestro no se copia a este repo.
 - **Capturas en Proyectos, con datos ficticios** · **decisión pendiente**. Salvo
-  la Calculadora API, las tarjetas usan logos genéricos: `piton.png` en dos y
-  `excel.png` en otras dos.
+  la Calculadora API, las tarjetas usan logos genéricos: `piton.webp` en dos y
+  `excel.webp` en otras dos.
 - **Enlaces a las empresas en Experiencia** · **decisión pendiente**. Ninguna
   tarjeta enlaza al sitio de la empresa ni al del cliente.
 - **Sección de idiomas.** El inglés solo aparece como un curso.
@@ -43,6 +43,4 @@ empezar.
 - **Cargar solo el idioma activo** · **decisión pendiente**. Hoy se descargan
   siempre los dos. Ahorraría cerca de la mitad del archivo de textos, pero
   obliga a volver `useT` asíncrono.
-- **Logos más livianos.** El de Ecopetrol pesa 174 kB para verse a unos 100 px.
-  En WebP bajarían mucho.
 - **Borrar `Frontera.W.png` y `Frontera.B.png`** de `public/`: ya no se usan.
