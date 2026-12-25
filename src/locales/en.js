@@ -269,7 +269,7 @@ export const en = {
   proyectosUI: {
     verProyecto: 'View project',
     // The link opens in a new tab; announced in the accessible name.
-    verProyectoAria: 'View the project (opens in a new tab)',
+    verProyectoAria: 'View project (opens in a new tab)',
     titulo: 'Projects',
   },
 

@@ -269,7 +269,7 @@ export const es = {
   proyectosUI: {
     verProyecto: 'Ver proyecto',
     // El enlace abre en otra pestaña; se avisa en el nombre accesible.
-    verProyectoAria: 'Ver el proyecto (se abre en otra pestaña)',
+    verProyectoAria: 'Ver proyecto (se abre en otra pestaña)',
     titulo: 'Proyectos',
   },
 
