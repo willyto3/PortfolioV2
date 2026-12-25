@@ -605,7 +605,7 @@ export const es = {
         nombre: 'Calculadora API',
         lugar: 'Proyecto personal',
         imagen: 'calculadora-api.svg',
-        descripcion: 'Aplicación web que lleva la lectura del hidrómetro a condiciones base según ASTM D1298 y calcula el factor de corrección de volumen (VCF) según API MPMS 11.1, para crudo, refinados y lubricantes. En español, inglés y portugués.',
+        descripcion: 'Aplicación web de medición de hidrocarburos según API MPMS y ASTM: gravedad API, densidad y factor de corrección de volumen (VCF) para crudo, refinados y lubricantes, además de tanques, medidores, probadores y conversiones de unidades. En español, inglés y portugués.',
         tecnologias: ['Rust', 'Dioxus', 'WebAssembly'],
         url: 'https://willyto3.github.io/calculadora-api/',
         categoria: 'Metrología y Medición',
