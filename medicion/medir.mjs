@@ -72,6 +72,8 @@ for (const modo of ['telefono', 'computador']) {
     }
     out.lighthouse.push(fila)
     di('LH', JSON.stringify(fila))
+    const corto = z => JSON.stringify(z, (k, v) => (['node', 'subItems', 'items', 'details', 'snippet', 'nodeLabel', 'score', 'selector', 'cause', 'value', 'duration', 'subpart', 'label'].includes(k) || k === '' || /^\d+$/.test(k) ? v : undefined)).slice(0, 1800)
+    di('LCP', r, modo, corto(c.audits['lcp-breakdown-insight']?.details), 'CLS', corto(c.audits['cls-culprits-insight']?.details ?? c.audits['layout-shifts']?.details))
     if (i0(r, modo)) {
       for (const it of c.audits['network-requests']?.details?.items ?? []) di('RED', r, it.resourceType, it.transferSize, it.url, `cc=${it.protocol}`)
     }
@@ -138,6 +140,38 @@ if (hacer('axe')) for (const r of RUTAS) for (const idioma of ['es', 'en']) for 
     await q.cerrar()
   }
 }
+// Contraste en oscuro: MUI pinta un degradado parejo sobre las superficies y axe
+// no sabe calcularlo. Se cambia por el color plano equivalente y se vuelve a medir.
+const CONTRASTE = (p) => p.evaluate(async () => {
+  const num = s => (s.match(/[\d.]+/g) ?? []).map(Number)
+  let n = 0
+  for (const e of document.querySelectorAll('*')) {
+    const c = getComputedStyle(e)
+    const g = c.backgroundImage.match(/^linear-gradient\((rgba?\([^)]+\)), \1\)$/)
+    if (!g) continue
+    const f = num(c.backgroundColor), [r, gg, b, a = 1] = num(g[1])
+    e.style.setProperty('background-color', `rgb(${[r, gg, b].map((v, i) => Math.round(v * a + f[i] * (1 - a))).join(',')})`, 'important')
+    e.style.setProperty('background-image', 'none', 'important'); n++
+  }
+  await new Promise(z => setTimeout(z, 400))
+  const x = await axe.run(document, { runOnly: ['color-contrast'] })
+  const peor = x.passes.flatMap(z => z.nodes.flatMap(q => q.any.map(w => w.data?.contrastRatio))).filter(Boolean).sort((a, b) => a - b)[0]
+  return { superficies: n, fallas: x.violations.flatMap(z => z.nodes.map(q => q.html.slice(0, 120) + JSON.stringify(q.any[0]?.data?.contrastRatio))), bien: x.passes[0]?.nodes.length ?? 0, dudas: x.incomplete.flatMap(z => z.nodes.map(q => q.html.slice(0, 100) + ' ' + q.any[0]?.data?.messageKey)).slice(0, 5), peor }
+})
+if (hacer('uso')) for (const r of RUTAS) for (const tema of ['light', 'dark']) for (const vista of ['t390', 'pc']) {
+  const p = await abrir(r, { tema, vista })
+  await p.evaluate(AXE)
+  di('CONTRASTE', r, tema, vista, JSON.stringify(await CONTRASTE(p)))
+  await p.cerrar()
+}
+// Capturas al registro, en base64, porque los artefactos no se pueden bajar
+if (hacer('uso')) for (const [r, vista, tema] of [['/', 't390', 'light'], ['/', 'pc', 'dark'], ['/experiencia', 'pc', 'light'], ['/experiencia', 't390', 'dark'], ['/estudios', 'pc', 'light'], ['/herramientas', 'z200', 'light'], ['/proyectos', 't320', 'light']]) {
+  const p = await abrir(r, { vista, tema })
+  const b = await p.screenshot({ type: 'webp', quality: 70, encoding: 'base64' })
+  const n = `${nom(r)}-${vista}-${tema}`
+  for (let i = 0; i < b.length; i += 8000) console.log(`IMG ${n} ${b.slice(i, i + 8000)}`)
+  await p.cerrar()
+}
 // 4. Movimiento reducido
 if (hacer('uso')) {
   for (const quieto of [true, false]) {
@@ -176,7 +210,7 @@ if (hacer('uso')) {
   await q.tap('header button'); await espera(600)
   await q.evaluate(AXE)
   di('CAJON axe', JSON.stringify((await q.evaluate(() => axe.run())).violations.map(z => [z.id, z.nodes.map(n => n.html.slice(0, 150))])))
-  await q.screenshot({ path: `${SALIDA}/capturas/cajon-t390.png` })
+  { const b = await q.screenshot({ type: 'webp', quality: 70, encoding: 'base64' }); for (let i = 0; i < b.length; i += 8000) console.log(`IMG cajon-t390 ${b.slice(i, i + 8000)}`) }
   await q.tap('.MuiDrawer-paper nav li:nth-child(2) a'); await espera(1500)
   di('FOCO tras cajon', JSON.stringify(await foco(q)))
   await q.cerrar()
