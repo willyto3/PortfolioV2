@@ -190,30 +190,34 @@ const NavBar = () => {
 
       <Divider />
 
-      <List component='nav' aria-label={t.nav.aria.navegacion}>
-        {t.nav.items.map(item => (
-          <ListItem key={item.ruta} disablePadding>
-            <ListItemButton
-              component={RouterLink}
-              to={item.ruta}
-              aria-current={location.pathname === item.ruta ? 'page' : undefined}
-              sx={{ textAlign: 'center' }}
-              onClick={() => setMobileOpen(false)}
-            >
-              <ListItemText>
-                <Typography
-                  sx={{
-                    fontSize: '1rem',
-                    textTransform: 'capitalize',
-                    '&:hover': { color: principal, cursor: 'pointer' }
-                  }}>
-                  {item.label}
-                </Typography>
-              </ListItemText>
-            </ListItemButton>
-          </ListItem>
-        ))}
-      </List>
+      {/* El nav envuelve la lista: puesto en el propio List le quitaba el ul, y
+          un lector de pantalla no contaba los enlaces */}
+      <Box component='nav' aria-label={t.nav.aria.navegacion}>
+        <List>
+          {t.nav.items.map(item => (
+            <ListItem key={item.ruta} disablePadding>
+              <ListItemButton
+                component={RouterLink}
+                to={item.ruta}
+                aria-current={location.pathname === item.ruta ? 'page' : undefined}
+                sx={{ textAlign: 'center' }}
+                onClick={() => setMobileOpen(false)}
+              >
+                <ListItemText>
+                  <Typography
+                    sx={{
+                      fontSize: '1rem',
+                      textTransform: 'capitalize',
+                      '&:hover': { color: principal, cursor: 'pointer' }
+                    }}>
+                    {item.label}
+                  </Typography>
+                </ListItemText>
+              </ListItemButton>
+            </ListItem>
+          ))}
+        </List>
+      </Box>
     </Box>
   )
 

@@ -114,6 +114,7 @@ const CardExperiencia = ({
           boxShadow: 6,
           transform: 'translateY(-2px)',
         },
+        '@media (prefers-reduced-motion: reduce)': { '&:hover': { transform: 'none' } },
       }}
     >
       {/* En PC la cabecera es una fila: logo, datos del cargo y logo del

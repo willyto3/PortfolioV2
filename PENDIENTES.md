@@ -113,11 +113,20 @@ Recuperarlas exige estos pasos **en orden**:
 
 ---
 
+## Dirección sin «www»
+
+- [ ] **`willycorzo.com` no abre.** Comprobado el 24 de diciembre desde un
+      servidor de GitHub: el dominio no tiene registro A, y `www` sí. Paso de
+      Willy en el DNS del dominio: registro `A`, nombre `@`, valor
+      `216.24.57.1`, que es el que pide la documentación de Render para la raíz.
+      Luego, **Verify** en Render → Settings → Custom Domains, que ya redirige
+      la raíz a `www`.
+
+---
+
 ## Falta comprobar
 
-- [ ] **En un teléfono real,** vertical y horizontal. Hasta ahora se ha visto a
-      500 px de ancho o más, que es el mínimo del navegador de pruebas.
-- [ ] **Con zoom al 200 %, con un lector de pantalla y con movimiento reducido.**
-- [ ] **Axe, Lighthouse y velocidad de carga.**
-- [ ] **`willycorzo.com` sin «www».** El 21 de diciembre no abrió desde el
-      navegador de pruebas; puede haber sido la conexión.
+- [ ] **En un teléfono real,** vertical y horizontal. El 24 de diciembre se probó
+      simulado a 320, 390 y 844 px de ancho, sin nada cortado.
+- [ ] **Con un lector de pantalla real** (NVDA, VoiceOver o TalkBack). Hasta
+      ahora solo se ha revisado con Axe y con el árbol que recibe el lector.
