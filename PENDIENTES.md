@@ -25,6 +25,73 @@ medidas sin fecha son del 21 de diciembre de 2026, en el sitio publicado.
 
 ---
 
+## De la revisión del 24 de diciembre
+
+Una revisión de la página y su código encontró estos fallos menores. Los medios
+se corrigen en #70 y los de foco y lista del menú, en #68.
+
+### Textos
+
+- [ ] **Desarrollador Web Full Stack** · **decisión pendiente**. La página ya no
+      lo dice, pero `index.html` sí, en palabras clave, `schema.org` y el texto
+      sin JavaScript. Tampoco nombra ahí Python, metrología ni API MPMS.
+- [ ] **Nombre de la maestría** · **decisión pendiente**. «Project Management» en
+      Estudios y «Gerencia de Proyectos» en la portada y los buscadores. El título
+      del SENA también varía: «Tecnológica» y «técnica». Va el del diploma.
+- [ ] **Descripción de Experiencia** (`seo` en los dos idiomas). Sitúa en
+      Ecopetrol trabajo de medición; en las tarjetas es el cliente de dos trabajos
+      de automatización de datos.
+- [ ] **Inglés incompleto.** En Intertek faltan la responsabilidad fiscal y el
+      «evaluar técnicamente», y «Specialization in implementation and quality
+      management systems» no se entiende.
+- [ ] **Mensaje de WhatsApp en inglés.** No saluda ni dice que viene de la página,
+      como sí hace el de español.
+
+### Navegación y accesibilidad
+
+- [ ] **`#/experiencia/` con barra final o con mayúsculas** abre la página, pero
+      con el título de la 404 y sin los botones Anterior y Siguiente. Normalizar la
+      ruta en un solo sitio.
+- [ ] **El menú del teléfono no marca la página actual.** Falta `selected` en
+      `ListItemButton`.
+- [ ] **Los enlaces del pie abren otra pestaña sin avisarlo;** los demás botones
+      sí avisan.
+- [ ] **El lector de pantalla oye dos veces cada proyecto y herramienta:** el
+      icono repite el título en su `alt`. Va `alt=''`.
+- [ ] **«Volver al Inicio» de la 404 es un botón** y no un enlace.
+
+### Diseño
+
+- [ ] **El título de cada tarjeta es su texto más fino** en Estudios, Herramientas
+      y Proyectos: MUI da peso 300 a `h2`.
+- [ ] **Los botones piden el peso 500,** que no se carga, y salen a 400.
+- [ ] **En modo oscuro la barra de desplazamiento es blanca.** Falta
+      `enableColorScheme` en `CssBaseline`.
+- [ ] **Contrastes anotados en `theme.js`.** MUI aclara las tarjetas y el menú en
+      oscuro: el borde de los chips da 2,61:1 y no 3,04:1, y el texto del menú con
+      el ratón encima, unos 4,4:1.
+- [ ] **Las tarjetas crecen unos 50 px cuando llega el logo,** desde 600 px de
+      ancho: la caja no reserva su alto. `COMPLETADOS.md` dice que no pasa.
+- [ ] **A 1920 px, un tercio de cada tarjeta de Experiencia queda vacío.**
+- [ ] **La portada salta 12 px al cambiar de idioma,** a 1366 px de ancho.
+- [ ] **Huecos a los lados en dos chips de la portada,** «Custody transfer» y
+      «Fiscalización»: se reserva el ancho del idioma más largo.
+
+### Código y documentos
+
+- [ ] **Cambiar de idioma también fija el tema.** `store.js` guarda todo el
+      estado, y el sitio deja de seguir el tema del dispositivo.
+- [ ] **La guía promete una vista previa por página al compartir.** Lo que va tras
+      `#` no llega a quien la genera: siempre sale la de la portada.
+- [ ] **Las pruebas no detectan que `index.html` se separe de los textos,** y la
+      portada sigue sin límite de longitud.
+- [ ] **Guía y comentarios desactualizados:** el ejemplo de `Secciones` va sin
+      `titulo`, y `theme.js` habla de una placa y de unos `.jpg` que ya no se usan.
+- [ ] **Actualizar `semver`,** que solo se usa en desarrollo.
+- [ ] **README.** Qué es el sitio, enlace, captura y cómo arrancarlo.
+
+---
+
 ## Para recuperar las URLs propias
 
 El sitio volvió al router de hash en `fd8262d` porque las rutas reales servían

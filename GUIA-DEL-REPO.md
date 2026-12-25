@@ -38,6 +38,8 @@ carpeta de Drive.
 - Los textos que muestra el sitio están en `src/locales/es.js` y `src/locales/en.js`; los datos
   para buscadores, además, en el `schema.org` de `index.html`. Un dato que cambia se actualiza en
   todos los sitios donde aparece.
+- El cargo también está escrito en `public/compartir.jpg`, la imagen que sale al compartir el
+  enlace (1200 × 630). Si cambia el cargo o la foto, hay que rehacerla.
 - La fuente de los datos es el CV maestro de Willy, en «Hoja de vida» > «CV maestro», en Drive. Esa es la
   copia que se actualiza, y no se copia a este repo.
 - No inventar ni cambiar cargos, fechas, empresas, estudios, logros, cifras ni niveles sin el visto
@@ -86,7 +88,7 @@ Home and `LayoutPublic` ship in the initial bundle; the other four scenes are `R
 
 ### Key directories
 
-- `src/scenes/` — One folder per page (`home`, `experiencia`, `estudios`, `herramientas`, `proyectos`, `error404`). Each has an `index.jsx` plus its card sub-components.
+- `src/scenes/` — One folder per page (`home`, `experiencia`, `estudios`, `herramientas`, `proyectos`, `error404`, `errorPagina`). Each has an `index.jsx` plus its card sub-components.
 - `src/components/` — Shared components:
   - `NavBar.jsx`, `Footer.jsx`
   - `Secciones.jsx` — the layout behind Estudios, Herramientas and Proyectos (see below). Also owns the `<h1>` of those three pages.
@@ -127,7 +129,7 @@ const t = useT()
 // t.home.roles, t.nav.items, etc.
 ```
 
-Top-level keys: `nav`, `seo`, `home`, `experienciaUI`, `experiencia`, `estudiosUI`, `herramientasUI`, `proyectosUI`, `estudios`, `proyectos`, `error404`, `contacto`, `footer`.
+Top-level keys: `nav`, `seo`, `home`, `experienciaUI`, `experiencia`, `estudiosUI`, `herramientasUI`, `proyectosUI`, `estudios`, `proyectos`, `error404`, `errorPagina`, `contacto`, `footer`.
 
 `seo` is keyed by route path (`'/'`, `'/experiencia'`, …) and holds the `titulo`/`descripcion` that `useMetadatosRuta` writes into the document head. Keep `titulo` under 60 characters and `descripcion` under 160, or search results truncate them.
 
@@ -135,7 +137,7 @@ The `*UI` keys hold labels and headings; the matching plain key holds the data r
 
 The language switch is text (`ES | EN`), not flags: `nav.idiomas` lists each language named in its own tongue and is identical in both files. The active one is marked with `aria-pressed`.
 
-**The two locale files must stay structurally identical.** A key present in one and missing in the other crashes the page that reads it as soon as the user switches language. Both files currently expose 475 key paths.
+**The two locale files must stay structurally identical.** A key present in one and missing in the other crashes the page that reads it as soon as the user switches language. Both files currently expose 478 key paths.
 
 To add another language: create `locales/xx.js` with the same structure, import it in `locales/index.js`, and add it to the `locales` object. The active language is stored in Zustand (`language`) and toggled via `setLanguage(code)`.
 
@@ -176,7 +178,9 @@ Hash router — routes live under `/#/…`, so no server configuration is needed
 
 Per-route `<title>`, `<meta name="description">` and `og:*` are still set at runtime by `hooks/useMetadatosRuta.js`, reading from the `seo` key of the active locale, and that hook also keeps `<html lang>` in sync with the language toggle. Under hash routing the `canonical` always points at the root, since `/#/experiencia` is not a separate address for a crawler, while `og:url` carries the real hash link so sharing opens the right page. **A new route needs an entry in `seo` in both locale files**, or it will inherit a 404's `noindex`.
 
-`Error404` is used both as the wildcard route and as the root `errorElement`, so a render error anywhere in the tree falls through to it.
+`Error404` is only the wildcard route. `ErrorPagina` is the `errorElement`, twice: on a pathless route inside `LayoutPublic`, so a page that fails to load or to render keeps the NavBar, Footer and theme; and on the root, for a failure in the layout itself.
+
+The four lazy pages go through `router/cargarPagina.js`. When a chunk does not arrive it reloads once if the server answers (a tab left open across a deploy asks for a file that no longer exists), and otherwise throws, so `ErrorPagina` offers «Reintentar». `React.lazy` caches the rejection: only a reload recovers that page. **A new lazy page must be wrapped in `cargarPagina` too.**
 
 Vite config lives in `vite.config.mjs` (ESM).
 
