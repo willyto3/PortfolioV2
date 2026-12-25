@@ -5,16 +5,18 @@ import { lazy } from 'react'
 // Importacion de Paginas
 import LayoutPublic from '../layout/LayoutPublic'
 import Error404 from '../scenes/error404'
+import ErrorPagina from '../scenes/errorPagina'
 import Home from '../scenes/home'
+import { cargarPagina } from './cargarPagina'
 
 // Home y el layout van en el bundle inicial porque son lo primero que se pinta.
 // El resto se parte en chunks: quien entra por la portada no descarga las
 // tarjetas de las otras cuatro paginas. LayoutPublic envuelve el Outlet en un
 // Suspense, asi que la barra y el pie siguen visibles mientras llega el trozo.
-const Experiencia = lazy(() => import('../scenes/experiencia'))
-const Estudios = lazy(() => import('../scenes/estudios'))
-const Herramientas = lazy(() => import('../scenes/herramientas'))
-const Proyectos = lazy(() => import('../scenes/proyectos'))
+const Experiencia = lazy(cargarPagina(() => import('../scenes/experiencia')))
+const Estudios = lazy(cargarPagina(() => import('../scenes/estudios')))
+const Herramientas = lazy(cargarPagina(() => import('../scenes/herramientas')))
+const Proyectos = lazy(cargarPagina(() => import('../scenes/proyectos')))
 
 // Funcion Router
 //
@@ -31,31 +33,39 @@ export const router = createHashRouter([
   {
     path: '/',
     element: <LayoutPublic />,
-    errorElement: <Error404 />,
+    // Fallo en la barra, el pie o el propio layout: se pinta sin ellos
+    errorElement: <ErrorPagina />,
     children: [
       {
-        index: true,
-        element: <Home />,
-      },
-      {
-        path: '/experiencia',
-        element: <Experiencia />,
-      },
-      {
-        path: '/estudios',
-        element: <Estudios />,
-      },
-      {
-        path: '/herramientas',
-        element: <Herramientas />,
-      },
-      {
-        path: '/proyectos',
-        element: <Proyectos />,
-      },
-      {
-        path: '*',
-        element: <Error404 />,
+        // Fallo en una pagina: el error sale dentro del layout, con la barra, el
+        // pie y el tema puestos, y se va al pasar a otra pagina
+        errorElement: <ErrorPagina />,
+        children: [
+          {
+            index: true,
+            element: <Home />,
+          },
+          {
+            path: '/experiencia',
+            element: <Experiencia />,
+          },
+          {
+            path: '/estudios',
+            element: <Estudios />,
+          },
+          {
+            path: '/herramientas',
+            element: <Herramientas />,
+          },
+          {
+            path: '/proyectos',
+            element: <Proyectos />,
+          },
+          {
+            path: '*',
+            element: <Error404 />,
+          },
+        ],
       },
     ],
   },

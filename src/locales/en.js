@@ -645,6 +645,14 @@ export const en = {
     boton: 'Back to Home',
   },
 
+  // Page that exists but could not be loaded
+  errorPagina: {
+    titulo: 'This page could not be loaded',
+    descripcion:
+      'Your connection may have dropped, or the site may have just been updated. Check your connection and try again.',
+    boton: 'Try again',
+  },
+
   // Contact
   contacto: {
     email: 'ing.willy.corzo@gmail.com',

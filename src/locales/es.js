@@ -645,6 +645,14 @@ export const es = {
     boton: 'Volver al Inicio',
   },
 
+  // Página que existe pero no se pudo cargar
+  errorPagina: {
+    titulo: 'No se pudo cargar esta página',
+    descripcion:
+      'Puede ser un corte de la conexión o que el sitio se acabe de actualizar. Revisa tu conexión y vuelve a intentarlo.',
+    boton: 'Reintentar',
+  },
+
   // Contacto
   contacto: {
     email: 'ing.willy.corzo@gmail.com',
