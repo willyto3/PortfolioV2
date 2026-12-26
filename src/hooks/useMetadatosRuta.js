@@ -30,9 +30,10 @@ const canonicalNode = () => {
   return nodo
 }
 
-// index.html solo puede declarar un juego de metadatos, y con rutas reales las
-// cinco paginas comparten ese archivo. Sin esto las cinco URLs anunciarian el
-// canonical de la home y los buscadores las descartarian como duplicados.
+// index.html solo puede declarar un juego de metadatos, el de la portada. Esto
+// pone el titulo, la descripcion y el idioma de cada pagina en la pestaña, en el
+// historial y para quien ejecuta el JavaScript. No llega a las vistas previas de
+// LinkedIn o WhatsApp: ver el comentario de la URL, mas abajo.
 export const useMetadatosRuta = () => {
   const t = useT()
   const language = useCVStore(state => state.language)
@@ -51,9 +52,11 @@ export const useMetadatosRuta = () => {
     // Una ruta inexistente no debe competir por indexacion ni declararse
     // canonica de si misma, pero sus enlaces si merecen seguirse.
     // Con router de hash la unica direccion indexable es la raiz: /#/experiencia
-    // no es una URL propia para un rastreador. El canonical apunta siempre ahi,
-    // mientras que og:url lleva el enlace real para que al compartir se abra la
-    // pagina correcta. Al volver a rutas reales, canonical = ORIGEN + pathname.
+    // no es una URL propia para un rastreador, y el canonical apunta siempre ahi.
+    // Tampoco lo es para quien genera una vista previa: lo que va tras # no sale
+    // del navegador, asi que al compartir cualquier pagina se ve la tarjeta de la
+    // portada, aunque el enlace abra la pagina correcta. Al volver a rutas
+    // reales, canonical = ORIGEN + pathname.
     const url = conocida ? `${ORIGEN}/` : null
     const urlParaCompartir = conocida
       ? `${ORIGEN}/${pathname === '/' ? '' : '#' + pathname}`

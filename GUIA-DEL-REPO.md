@@ -68,7 +68,7 @@ npm run dev       # Start Vite dev server
 npm run build     # Production build
 npm run preview   # Preview production build
 npm run lint      # ESLint over src/ and tests/
-npm test          # node --test: data invariants (locale parity, assets, sitemap)
+npm test          # node --test: data invariants (locale parity, assets, sitemap, index.html), page loading and saved preferences
 ```
 
 CI runs lint, tests and build on every pull request.
@@ -95,7 +95,7 @@ Home and `LayoutPublic` ship in the initial bundle; the other four scenes are `R
 - `src/hooks/useMetadatosRuta.js` — per-route document head (title, description, canonical, `og:*`, `robots`) plus `<html lang>`.
 - `src/layout/LayoutPublic.jsx` — Theme provider setup, global layout.
 - `src/router/index.jsx` — `createHashRouter` with `LayoutPublic` as parent and scenes as children; the four non-home scenes are `React.lazy`.
-- `src/store/store.js` — Zustand store with `persist`; manages `mode` (dark/light) and `language` (`es`/`en`), saved to localStorage under key `'cv'`. Note `setMode` is a toggle and ignores any argument.
+- `src/store/store.js` — Zustand store with `persist`; manages `mode` (dark/light) and `language` (`es`/`en`), saved to localStorage under key `'cv'`. `mode` is saved only once the visitor presses the theme button (`modeChosen`); until then every visit follows the device. Note `setMode` is a toggle and ignores any argument.
 - `src/theme.js` — MUI theme factory. Primary color is the CV's blue (`#1F4E79` in light mode, `#8AB8E6` in dark mode). Exports `themeSettings(mode)` used in `LayoutPublic` with `useMemo`.
 - `src/locales/` — i18n source of truth (see below).
 - `public/` — Static assets, referenced by bare filename from the locales (e.g. `imagen: 'excel.webp'`). Profile photo is `WillyNegro.webp`. Logos are WebP, at most 480 × 336 px (three times the largest box they are shown in); two stay in PNG because WebP was heavier. `public/fuentes/` holds Fira Sans (300, 400, 700, Latin only, OFL): no request goes to Google Fonts.
@@ -113,7 +113,7 @@ theme.palette.primary.main    // blue accent
 
 Cards sit on `background.paper`, which is `#1F2937` in dark mode. Any asset that is essentially black or essentially white will disappear in one of the two themes. Three patterns exist for this:
 
-- **A light plate** — `palette.placaLogo` (`#FFFFFF` in both modes). No card uses it unconditionally any more; it remains the fallback for an Experiencia logo that has no dark variant. Because it equals `background.paper` in light mode it is invisible there, so it only changes the dark theme. It fixes both failure modes at once: dark ink becomes legible, and assets with a baked-in white background (every `.jpg`, plus palette PNGs with no alpha) stop reading as glaring boxes.
+- **A light plate** — `palette.placaLogo` (`#FFFFFF` in both modes). No card uses it unconditionally any more; it remains the fallback for an Experiencia logo that has no dark variant. Because it equals `background.paper` in light mode it is invisible there, so it only changes the dark theme. It fixes both failure modes at once: dark ink becomes legible, and an asset with a baked-in white background stops reading as a glaring box. Every logo in `public/` now has a dark variant or works on both themes, so no card shows the plate today.
 - **Light/dark variants** (`X.W` in colour, `X.B` in white ink): Estudios uses `fondo`/`fondoOscuro` and Herramientas `imagen`/`imagenOscura`, both with no plate; Experiencia uses `imageLight`/`imageDark`, picked by `pickByTheme` in `CardExperiencia.jsx`. That helper returns `{ src, necesitaPlaca }`; `necesitaPlaca` is true only when the entry has no dark variant and we are falling back to its light asset, which is the one case that needs the plate; there the plate hugs the logo instead of filling the column. **Never plate a `.B` asset** — those are white ink and vanish on white.
 - **A mid-tone that survives both**, as `public/github.svg` does.
 
@@ -147,6 +147,7 @@ Estudios, Herramientas and Proyectos are all the same layout: a list of sections
 
 ```jsx
 <Secciones
+  titulo={t.proyectosUI.titulo}                    // the page's <h1>
   grupos={agruparPorCategoria(t.proyectos.items)}  // [{ titulo, items }]
   Tarjeta={CardProyecto}                           // receives {...item}
   getKey={proyecto => proyecto.nombre}
@@ -176,7 +177,7 @@ Hash router — routes live under `/#/…`, so no server configuration is needed
 > only applies to services linked to a Blueprint, and this site was created
 > manually in the dashboard.
 
-Per-route `<title>`, `<meta name="description">` and `og:*` are still set at runtime by `hooks/useMetadatosRuta.js`, reading from the `seo` key of the active locale, and that hook also keeps `<html lang>` in sync with the language toggle. Under hash routing the `canonical` always points at the root, since `/#/experiencia` is not a separate address for a crawler, while `og:url` carries the real hash link so sharing opens the right page. **A new route needs an entry in `seo` in both locale files**, or it will inherit a 404's `noindex`.
+Per-route `<title>`, `<meta name="description">` and `og:*` are still set at runtime by `hooks/useMetadatosRuta.js`, reading from the `seo` key of the active locale, and that hook also keeps `<html lang>` in sync with the language toggle. Under hash routing the `canonical` always points at the root, since `/#/experiencia` is not a separate address for a crawler, and link previews behave the same way: what comes after `#` never reaches the service that builds them, so sharing any page shows the home page card, even though the link opens the right page. That card is the static head of `index.html`, and `tests/locales.test.js` checks that it matches `seo['/']`. **A new route needs an entry in `seo` in both locale files**, or it will inherit a 404's `noindex`.
 
 `Error404` is only the wildcard route. `ErrorPagina` is the `errorElement`, twice: on a pathless route inside `LayoutPublic`, so a page that fails to load or to render keeps the NavBar, Footer and theme; and on the root, for a failure in the layout itself.
 

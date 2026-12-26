@@ -67,9 +67,7 @@ test('los titulos seo no pasan de 60 caracteres y las descripciones de 160', () 
       if (meta.descripcion.length > 160) excesos.push(`${nombre} ${ruta} descripcion ${meta.descripcion.length}`)
     }
   }
-  // La portada hereda la copia historica de index.html y se deja como esta.
-  const sinLaPortada = excesos.filter(e => !e.includes(' / '))
-  assert.deepEqual(sinLaPortada, [], sinLaPortada.join(' | '))
+  assert.deepEqual(excesos, [], excesos.join(' | '))
 })
 
 test('toda imagen referenciada en los locales existe en public/', () => {
@@ -119,6 +117,42 @@ test('el sitemap declara solo la raiz mientras el router sea de hash', () => {
   const xml = fs.readFileSync(new URL('../public/sitemap.xml', import.meta.url), 'utf8')
   const enElSitemap = [...xml.matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1])
   assert.deepEqual(enElSitemap, ['https://www.willycorzo.com/'])
+})
+
+// index.html repite a mano el titulo y la descripcion de la portada, que es lo
+// unico que leen las vistas previas y quien no ejecuta JavaScript.
+test('index.html lleva el titulo y la descripcion de la portada', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  const meta = clave =>
+    html.match(new RegExp(`<meta (?:property|name)="${clave}" content="([^"]*)"`))?.[1]
+  const { titulo, descripcion } = es.seo['/']
+  assert.equal(html.match(/<title>([^<]*)<\/title>/)[1], titulo)
+  for (const clave of ['og:title', 'twitter:title']) assert.equal(meta(clave), titulo, clave)
+  for (const clave of ['description', 'og:description', 'twitter:description']) {
+    assert.equal(meta(clave), descripcion, clave)
+  }
+})
+
+// Los datos de contacto tambien estan en schema.org y en el texto que se ve sin
+// JavaScript.
+test('index.html lleva los mismos datos de contacto que los textos', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
+  const persona = JSON.parse(json)['@graph'].find(n => n['@type'] === 'Person')
+  const noscript = html.match(/<noscript>([\s\S]*?)<\/noscript>/)[1]
+  const { email, telefono, linkedin, github, whatsapp } = es.contacto
+  assert.equal(persona.email, email)
+  assert.equal(persona.telephone, telefono.replace(/\s/g, ''))
+  assert.deepEqual([...persona.sameAs].sort(), [linkedin, github].sort())
+  for (const enlace of [`mailto:${email}`, linkedin, github]) {
+    assert.ok(noscript.includes(`href="${enlace}"`), `sin JavaScript falta ${enlace}`)
+  }
+  // El numero de WhatsApp es el mismo telefono, sin el signo mas
+  assert.equal(new URL(whatsapp).searchParams.get('phone'), telefono.replace(/\D/g, ''))
+  // Entre idiomas solo cambia el mensaje de WhatsApp
+  const { whatsapp: whatsappEn, ...restoEn } = en.contacto
+  assert.deepEqual(restoEn, { email, telefono, linkedin, github })
+  assert.equal(new URL(whatsappEn).searchParams.get('phone'), telefono.replace(/\D/g, ''))
 })
 
 // index.html repite el cargo y la empresa actuales para los buscadores, y ya se

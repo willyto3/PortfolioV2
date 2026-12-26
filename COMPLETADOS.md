@@ -36,6 +36,9 @@ propio pull request.
 
 | Qué quedó | PR |
 |---|---|
+| Cambiar de idioma ya no fija el tema: mientras no se pulse el botón, cada visita sigue el del dispositivo. Quien ya tenía un tema guardado lo conserva | #74 |
+| README con qué es el sitio, captura y cómo arrancarlo | #74 |
+| Pruebas nuevas: `index.html` y los textos deben tener el mismo título, descripción y datos de contacto, y la portada también tiene límite de longitud. Guía y comentarios al día, `semver` a 6.3.2 y sin avisos en `npm audit` | #74 |
 | Si una página no se puede descargar, el sitio se recarga una vez cuando hay una versión nueva y, sin conexión, muestra un aviso con «Reintentar», con la barra y el pie. Antes salía «Página no encontrada» y quedaba así hasta recargar | #70 |
 | Ensanchar la ventana o girar una tableta con el menú abierto lo cierra, y la página se puede seguir usando | #70 |
 | Al compartir el enlace sale una imagen propia, `compartir.jpg`, con foto, nombre y cargo | #70 |
@@ -286,7 +289,7 @@ dedo. Ahora las pestañas solo entran a partir de `lg`, donde caben las cinco.
   Mínimo 4.54:1 en claro y 5.86:1 en oscuro.
 - **Contraste no textual (WCAG 1.4.11):** 38 elementos, cero fallos.
 - **Foco de teclado:** visible mediante el *ripple* pulsante de MUI, 4.61:1.
-  La medida del 21 de diciembre da menos de 3:1: ver PENDIENTES.md.
+  La medida del 21 de diciembre dio menos de 3:1, corregido en #54.
 - **Cajón móvil:** cierra con Escape, bloquea el scroll del `body`, pone
   `aria-hidden` al fondo y devuelve el foco.
 - **Enlaces externos:** los cinco con `rel="noopener noreferrer"`.
