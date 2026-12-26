@@ -1,8 +1,7 @@
 import { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
-
 import { useCVStore } from '../store/store'
 import { useT } from '../locales/useT'
+import { useCurrentPath } from './useCurrentPath'
 
 const ORIGEN = 'https://www.willycorzo.com'
 
@@ -36,7 +35,7 @@ const canonicalNode = () => {
 export const useMetadatosRuta = () => {
   const t = useT()
   const language = useCVStore(state => state.language)
-  const { pathname } = useLocation()
+  const pathname = useCurrentPath()
 
   useEffect(() => {
     const conocida = Object.prototype.hasOwnProperty.call(t.seo, pathname)

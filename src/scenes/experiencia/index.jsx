@@ -11,7 +11,9 @@ const Experiencia = () => {
   const primary = theme.palette.primary.main
 
   return (
-    <Box sx={{ px: { xs: 1, sm: 2 }, py: { xs: '1.5rem', md: '2rem' } }}>
+    // maxWidth: el renglon se corta a 75 caracteres, y a 1920 px quedaba vacio
+    // un tercio de cada tarjeta. Con menos, el cargo se partia en cuatro lineas.
+    <Box sx={{ px: { xs: 1, sm: 2 }, py: { xs: '1.5rem', md: '2rem' }, width: '100%', maxWidth: 1536, mx: 'auto' }}>
       <Typography
         variant='h2'
         component='h1'

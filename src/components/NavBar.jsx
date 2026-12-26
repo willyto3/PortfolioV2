@@ -18,10 +18,11 @@ import { useMediaQuery, useTheme } from '@mui/material'
 
 import { useLayoutEffect, useRef, useState } from 'react'
 
-import { Link as RouterLink, useLocation } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router-dom'
 
 import { useCVStore } from '../store/store'
 import { useT } from '../locales/useT'
+import { useCurrentPath } from '../hooks/useCurrentPath'
 
 const drawerWidth = 280
 const TRANSICION_MENU_MS = 250
@@ -70,7 +71,7 @@ const NavBar = () => {
     setMobileOpen(prevState => !prevState)
   }
 
-  const location = useLocation()
+  const currentPath = useCurrentPath()
   const theme = useTheme()
 
   // Desde lg el cajon se oculta por CSS. Si seguia abierto al ensanchar la
@@ -194,28 +195,41 @@ const NavBar = () => {
           un lector de pantalla no contaba los enlaces */}
       <Box component='nav' aria-label={t.nav.aria.navegacion}>
         <List>
-          {t.nav.items.map(item => (
-            <ListItem key={item.ruta} disablePadding>
-              <ListItemButton
-                component={RouterLink}
-                to={item.ruta}
-                aria-current={location.pathname === item.ruta ? 'page' : undefined}
-                sx={{ textAlign: 'center' }}
-                onClick={() => setMobileOpen(false)}
-              >
-                <ListItemText>
-                  <Typography
-                    sx={{
-                      fontSize: '1rem',
-                      textTransform: 'capitalize',
-                      '&:hover': { color: principal, cursor: 'pointer' }
-                    }}>
-                    {item.label}
-                  </Typography>
-                </ListItemText>
-              </ListItemButton>
-            </ListItem>
-          ))}
+          {t.nav.items.map(item => {
+            const activo = currentPath === item.ruta
+            return (
+              <ListItem key={item.ruta} disablePadding>
+                <ListItemButton
+                  component={RouterLink}
+                  to={item.ruta}
+                  selected={activo}
+                  aria-current={activo ? 'page' : undefined}
+                  sx={{
+                    textAlign: 'center',
+                    // Los colores de los chips: el tono que MUI pone al pasar el
+                    // puntero por la opcion marcada dejaba el texto en 4.3:1
+                    '&.Mui-selected, &.Mui-selected:hover': {
+                      backgroundColor: 'primary.soft',
+                      color: 'primary.onSoft',
+                    },
+                  }}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <ListItemText>
+                    <Typography
+                      sx={{
+                        fontSize: '1rem',
+                        fontWeight: activo ? 700 : 400,
+                        textTransform: 'capitalize',
+                        '&:hover': { color: principal, cursor: 'pointer' }
+                      }}>
+                      {item.label}
+                    </Typography>
+                  </ListItemText>
+                </ListItemButton>
+              </ListItem>
+            )
+          })}
         </List>
       </Box>
     </Box>
@@ -306,7 +320,7 @@ const NavBar = () => {
           sx={{ display: { xs: 'none', lg: 'flex' }, alignSelf: 'stretch' }}
         >
           {t.nav.items.map(item => {
-            const activo = location.pathname === item.ruta
+            const activo = currentPath === item.ruta
             return (
               <Box
                 key={item.ruta}
