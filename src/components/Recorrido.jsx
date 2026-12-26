@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { Link as RouterLink, useLocation } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router-dom'
 import Box from '@mui/material/Box'
 import Button from '@mui/material/Button'
 import ArrowBackIcon from '@mui/icons-material/ArrowBack'
@@ -8,6 +8,7 @@ import WhatsAppIcon from '@mui/icons-material/WhatsApp'
 import { useTheme } from '@mui/material'
 import { useT } from '../locales/useT'
 import { useAnchosSuaves } from '../hooks/useAnchosSuaves'
+import { useCurrentPath } from '../hooks/useCurrentPath'
 
 // Botones al pie de cada pagina para recorrer el portafolio en el orden del
 // menu. Inicio ya trae su propio boton hacia Experiencia, asi que aqui se
@@ -17,7 +18,7 @@ import { useAnchosSuaves } from '../hooks/useAnchosSuaves'
 const Recorrido = () => {
   const t = useT()
   const theme = useTheme()
-  const { pathname } = useLocation()
+  const pathname = useCurrentPath()
   const navRef = useRef(null)
   useAnchosSuaves(navRef, pathname)
 
