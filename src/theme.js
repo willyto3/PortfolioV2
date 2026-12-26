@@ -152,6 +152,8 @@ export const themeSettings = mode => {
         fontFamily: ['Fira Sans', 'sans-serif'].join(','),
         fontSize: 14,
       },
+      // Los pesos que se cargan son 300, 400 y 700: el 500 de MUI salia a 400
+      button: { fontWeight: 700 },
       body1: {
         fontSize: 'clamp(0.95rem, 1vw, 1.125rem)',
         lineHeight: 1.6,
@@ -171,6 +173,12 @@ export const themeSettings = mode => {
             '*, *::before, *::after': { transitionDuration: '0.01ms !important' },
           },
         },
+      },
+      // En oscuro MUI aclara cada superficie segun su elevacion. Sin esa capa,
+      // tarjetas, barra y cajon son background.paper y las cifras de contraste
+      // de este archivo son las que se ven.
+      MuiPaper: {
+        styleOverrides: { root: { backgroundImage: 'none' } },
       },
       MuiButtonBase: {
         styleOverrides: {

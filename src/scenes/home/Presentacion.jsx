@@ -6,6 +6,7 @@ import { useRef } from 'react'
 import { Link as RouterLink } from 'react-router-dom'
 
 import { useT } from '../../locales/useT'
+import StableHeight from '../../components/StableHeight'
 import TextoFijo from '../../components/TextoFijo'
 import { useAnchosSuaves } from '../../hooks/useAnchosSuaves'
 import { RotadorRoles } from './RotadorRoles'
@@ -60,7 +61,7 @@ const Presentacion = () => {
 
       <RotadorRoles />
 
-      <Box
+      <StableHeight
         sx={{
           // El ancho lo fijan ya maxWidth y el padding de los contenedores; el
           // 95% anterior solo restaba un margen derecho asimetrico.
@@ -75,7 +76,7 @@ const Presentacion = () => {
           // izquierdo con el rol, los botones y los chips.
         }}
       >
-        {t.home.bio.map((parrafo, i) => (
+        {loc => loc.home.bio.map((parrafo, i) => (
           <Typography
             key={i}
             variant='body1'
@@ -89,7 +90,7 @@ const Presentacion = () => {
             {parrafo}
           </Typography>
         ))}
-      </Box>
+      </StableHeight>
 
       {/* La portada terminaba sin nada que pulsar. El solido marca el camino
           que interesa a un reclutador; el de borde abre el canal de contacto.
@@ -134,23 +135,23 @@ const Presentacion = () => {
         </Button>
       </Box>
 
-      {/* Dos filas: herramientas y medicion. Cada chip con el ancho de su
-          texto mas largo: asi la fila parte en el mismo sitio en los dos
-          idiomas. */}
-      <Box sx={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', order: { xs: 3, md: 0 }, mt: '1.25rem' }}>
-        {['habilidades', 'medicion'].map(grupo => (
+      {/* Dos filas: herramientas y medicion. Cada chip mide lo que su texto:
+          reservar el ancho del idioma mas largo dejaba huecos a los lados. */}
+      <StableHeight sx={{ order: { xs: 3, md: 0 }, mt: '1.25rem' }}>
+        {loc => ['habilidades', 'medicion'].map((grupo, n) => (
           <Box
             key={grupo}
             sx={{
               display: 'flex',
               flexWrap: 'wrap',
               gap: '0.5rem',
+              mt: n === 0 ? 0 : '0.5rem',
               justifyContent: { xs: 'center', md: 'flex-start' }
             }}>
-            {t.home[grupo].map((habilidad, i) => (
+            {loc.home[grupo].map(habilidad => (
               <Chip
                 key={habilidad}
-                label={<TextoFijo texto={loc => loc.home[grupo][i]} align='center' />}
+                label={habilidad}
                 size='small'
                 sx={{
                   border: `1px solid ${primary}`,
@@ -163,7 +164,7 @@ const Presentacion = () => {
             ))}
           </Box>
         ))}
-      </Box>
+      </StableHeight>
     </Box>
   )
 }
