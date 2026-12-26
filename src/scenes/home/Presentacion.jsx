@@ -102,7 +102,9 @@ const Presentacion = () => {
         sx={{
           display: 'flex',
           flexWrap: 'wrap',
-          gap: '0.75rem',
+          rowGap: '0.75rem',
+          // En un telefono de 412 px los dos botones caben en una linea por 3 px
+          columnGap: { xs: '0.5rem', sm: '0.75rem' },
           order: { xs: 1, md: 0 },
           mt: '1.25rem',
           justifyContent: { xs: 'center', md: 'flex-start' }
