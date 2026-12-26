@@ -41,6 +41,12 @@ propio pull request.
 | Al compartir el enlace sale una imagen propia, `compartir.jpg`, con foto, nombre y cargo | #70 |
 | La tarjeta de la Calculadora API describe lo que calcula hoy | #70 |
 | En el teléfono, el texto de Estudios, Herramientas y Proyectos pasa de 13 a 16 px, con las viñetas centradas en su renglón | #70 |
+| En inglés, Intertek ya dice la responsabilidad fiscal y la evaluación técnica de proveedores, la especialización del SENA se entiende y el mensaje de WhatsApp saluda y dice que viene de la página. La descripción de Experiencia separa la medición de la automatización de datos para Ecopetrol | #73 |
+| Una dirección escrita con barra final o con mayúsculas, como `#/experiencia/`, sale con su título y sus botones Anterior y Siguiente. El menú del teléfono marca la página actual | #73 |
+| Los enlaces del pie avisan de que abren otra pestaña, el lector de pantalla ya no oye dos veces cada proyecto y herramienta, y «Volver al Inicio» de la 404 es un enlace | #73 |
+| El título de las tarjetas de Estudios, Herramientas y Proyectos va en negrita, y los botones, en un peso que sí se carga | #73 |
+| En modo oscuro la barra de desplazamiento es oscura, y las tarjetas, la barra y el menú son del color que dice `theme.js`, así que los contrastes anotados ahí son los reales | #73 |
+| Las tarjetas no crecen al llegar el logo. Experiencia no pasa de 1400 px de ancho, para no dejar un tercio de cada tarjeta vacío. La portada no se mueve al cambiar de idioma y sus chips ya no tienen huecos | #73 |
 
 ## Del 27 de septiembre al 16 de diciembre de 2026
 
@@ -295,8 +301,9 @@ dedo. Ahora las pestañas solo entran a partir de `lg`, donde caben las cinco.
 - **Encabezados** de Experiencia, Estudios, Herramientas y Proyectos: un `h1`
   por página y después `h2` y `h3`, sin saltos.
 - **Imágenes** de esas cuatro páginas: todas con `alt` y `loading="lazy"`. No
-  llevan `width` ni `height`, y aun así la página no salta, porque cada
-  contenedor tiene alto propio. No hace falta arreglarlo.
+  llevan `width` ni `height`. En teléfono cada contenedor tiene alto propio;
+  desde 600 px no lo tenía y la tarjeta crecía al llegar el logo: corregido en
+  #73.
 
 ### Descartado por Willy
 

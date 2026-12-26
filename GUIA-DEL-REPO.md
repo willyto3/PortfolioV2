@@ -91,7 +91,9 @@ Home and `LayoutPublic` ship in the initial bundle; the other four scenes are `R
 - `src/scenes/` — One folder per page (`home`, `experiencia`, `estudios`, `herramientas`, `proyectos`, `error404`, `errorPagina`). Each has an `index.jsx` plus its card sub-components.
 - `src/components/` — Shared components:
   - `NavBar.jsx`, `Footer.jsx`
+  - `StableHeight.jsx` — a text block as tall as its tallest language, so the centered home page does not move when the language changes.
   - `Secciones.jsx` — the layout behind Estudios, Herramientas and Proyectos (see below). Also owns the `<h1>` of those three pages.
+- `src/hooks/useCurrentPath.js` — the current route as `nav.items` and `seo` write it. Compare routes with this hook, never with `useLocation()`: the router also opens `/experiencia/` and `/Experiencia`.
 - `src/hooks/useMetadatosRuta.js` — per-route document head (title, description, canonical, `og:*`, `robots`) plus `<html lang>`.
 - `src/layout/LayoutPublic.jsx` — Theme provider setup, global layout.
 - `src/router/index.jsx` — `createHashRouter` with `LayoutPublic` as parent and scenes as children; the four non-home scenes are `React.lazy`.
@@ -111,7 +113,7 @@ theme.palette.neutral.dark    // text color
 theme.palette.primary.main    // blue accent
 ```
 
-Cards sit on `background.paper`, which is `#1F2937` in dark mode. Any asset that is essentially black or essentially white will disappear in one of the two themes. Three patterns exist for this:
+Cards sit on `background.paper`, which is `#1F2937` in dark mode. MUI's elevation overlay is turned off in `theme.js`, so that is the color on screen. Any asset that is essentially black or essentially white will disappear in one of the two themes. Three patterns exist for this:
 
 - **A light plate** — `palette.placaLogo` (`#FFFFFF` in both modes). No card uses it unconditionally any more; it remains the fallback for an Experiencia logo that has no dark variant. Because it equals `background.paper` in light mode it is invisible there, so it only changes the dark theme. It fixes both failure modes at once: dark ink becomes legible, and assets with a baked-in white background (every `.jpg`, plus palette PNGs with no alpha) stop reading as glaring boxes.
 - **Light/dark variants** (`X.W` in colour, `X.B` in white ink): Estudios uses `fondo`/`fondoOscuro` and Herramientas `imagen`/`imagenOscura`, both with no plate; Experiencia uses `imageLight`/`imageDark`, picked by `pickByTheme` in `CardExperiencia.jsx`. That helper returns `{ src, necesitaPlaca }`; `necesitaPlaca` is true only when the entry has no dark variant and we are falling back to its light asset, which is the one case that needs the plate; there the plate hugs the logo instead of filling the column. **Never plate a `.B` asset** — those are white ink and vanish on white.
