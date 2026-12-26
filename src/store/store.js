@@ -1,7 +1,7 @@
 import {create} from 'zustand'
 import { persist } from 'zustand/middleware'
 
-// Solo cuenta en la primera visita: en cuanto hay algo en localStorage, manda
+// Solo cuenta mientras el visitante no elija tema con el boton: desde ahi manda
 // lo guardado. Antes se forzaba 'dark' a todo el mundo, ignorando que el
 // sistema operativo ya expresa esta preferencia.
 const temaDelSistema = () => {
@@ -13,19 +13,26 @@ export const useCVStore = create(
   persist(
     set => ({
       mode: temaDelSistema(),
+      // Si el tema lo eligio el visitante o viene del sistema
+      modeChosen: false,
       setMode: () =>
-        set(state => ({ mode: state.mode === 'dark' ? 'light' : 'dark' })),
+        set(state => ({ mode: state.mode === 'dark' ? 'light' : 'dark', modeChosen: true })),
       language: 'es',
       setLanguage: lang => set({ language: lang }),
     }),
     {
       name: 'cv',
-      version: 1,
+      version: 2,
+      // El tema solo se guarda si se eligio. Guardarlo siempre hacia que cambiar
+      // de idioma lo dejara fijo, y el sitio ya no seguia el del dispositivo.
+      partialize: ({ language, mode, modeChosen }) =>
+        modeChosen ? { language, mode, modeChosen } : { language },
       // Obligatoria en cuanto existe version: sin ella zustand tira lo guardado
       // y todo visitante que ya tuviera preferencias pierde tema e idioma.
-      // La forma de la v0 era ya {mode, language}, asi que pasa tal cual; al
-      // cambiarla de verdad, traducir aqui segun versionPrevia.
-      migrate: estadoPrevio => estadoPrevio,
+      // Hasta la v1 se guardaba {mode, language} sin decir si el tema se habia
+      // elegido: se respeta como elegido, para no cambiarselo a nadie.
+      migrate: estadoPrevio =>
+        estadoPrevio?.mode ? { ...estadoPrevio, modeChosen: true } : estadoPrevio,
     }
   )
 )
