@@ -4,7 +4,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import puppeteer from 'puppeteer-core'
 const AXE = fs.readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8')
-const N = process.env.NOMBRE, raiz = path.resolve(process.env.DIST)
+const N = process.env.NOMBRE, raiz = path.resolve(process.env.DIST ?? '.')
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.woff2': 'font/woff2' }
 http.createServer((q, r) => {
   let p = decodeURIComponent(new URL(q.url, 'http://x').pathname); if (p === '/') p = '/index.html'
@@ -12,8 +12,8 @@ http.createServer((q, r) => {
   if (!fs.existsSync(f)) { r.writeHead(404); return r.end() }
   r.writeHead(200, { 'content-type': TIPOS[path.extname(f)] ?? 'application/octet-stream' }); r.end(fs.readFileSync(f))
 }).listen(4173)
-const base = 'http://localhost:4173', RUTAS = ['/', '/experiencia', '/estudios', '/herramientas', '/proyectos']
-const url = r => `${base}/#${r}`
+const base = process.env.URL_BASE ?? 'http://localhost:4173', RUTAS = ['/', '/experiencia', '/estudios', '/herramientas', '/proyectos']
+const url = r => process.env.URL_BASE ? `${base}/?v=${process.env.GITHUB_RUN_ID}#${r}` : `${base}/#${r}`
 const esp = ms => new Promise(r => setTimeout(r, ms))
 const di = (...a) => console.log('##', N, ...a.map(x => typeof x === 'string' ? x : JSON.stringify(x)))
 const nav = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] })
