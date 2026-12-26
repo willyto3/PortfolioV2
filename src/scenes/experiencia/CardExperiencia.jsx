@@ -128,7 +128,7 @@ const CardExperiencia = ({
         }}>
         <Box
           sx={{
-            width: { xs: '100%', lg: '10rem', xl: '12rem' },
+            width: { xs: '100%', lg: '10rem' },
             // Alto fijo: con auto, la tarjeta crecia al llegar el logo
             height: '9rem',
             display: 'flex',
@@ -232,7 +232,7 @@ const CardExperiencia = ({
           <Box
             sx={{
               display: { xs: 'none', lg: 'flex' },
-              width: { lg: '8rem', xl: '10rem' },
+              width: '8rem',
               flexShrink: 0,
               justifyContent: 'center',
               alignItems: 'center',

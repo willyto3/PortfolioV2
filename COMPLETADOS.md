@@ -46,7 +46,7 @@ propio pull request.
 | Los enlaces del pie avisan de que abren otra pestaña, el lector de pantalla ya no oye dos veces cada proyecto y herramienta, y «Volver al Inicio» de la 404 es un enlace | #73 |
 | El título de las tarjetas de Estudios, Herramientas y Proyectos va en negrita, y los botones, en un peso que sí se carga | #73 |
 | En modo oscuro la barra de desplazamiento es oscura, y las tarjetas, la barra y el menú son del color que dice `theme.js`, así que los contrastes anotados ahí son los reales | #73 |
-| Las tarjetas no crecen al llegar el logo. Experiencia no pasa de 1400 px de ancho, para no dejar un tercio de cada tarjeta vacío. La portada no se mueve al cambiar de idioma y sus chips ya no tienen huecos | #73 |
+| Las tarjetas no crecen al llegar el logo. Experiencia no pasa de 1536 px de ancho: a 1920 px quedaba vacío un tercio de cada tarjeta. La portada no se mueve al cambiar de idioma y sus chips ya no tienen huecos | #73 |
 
 ## Del 27 de septiembre al 16 de diciembre de 2026
 
