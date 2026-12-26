@@ -31,7 +31,8 @@ const abrir = async (r, { w = 1366, h = 768, d = 1, idioma = 'es', tema = 'light
   p.cerrar = () => ctx.close()
   return p
 }
-const paso = async (n, f) => { try { await f() } catch (e) { di(n, 'ERROR', String(e.stack).slice(0, 400)) } }
+const P = process.env.PARTE.split(':'), quiere = n => P[0] === n
+const paso = async (n, f) => { if (!quiere(n)) return; try { await f() } catch (e) { di(n, 'ERROR', String(e.stack).slice(0, 400)) } }
 const foto = async (p, n, o = {}) => { const b = await p.screenshot({ type: 'webp', quality: 78, encoding: 'base64', ...o }); for (let i = 0; i < b.length; i += 8000) console.log(`IMG ${N}-${n} ${b.slice(i, i + 8000)}`) }
 const idiomaA = (p, c) => p.evaluate(c => [...document.querySelectorAll('header button')].find(b => b.lang === c).click(), c)
 
@@ -45,7 +46,7 @@ await paso('portada', async () => {
   }
 })
 await paso('logos', async () => {
-  for (const r of RUTAS.slice(1)) for (const w of [390, 700, 1024, 1366, 1920]) {
+  for (const r of RUTAS.slice(1).filter(x => x === P[1])) for (const w of [390, 700, 1024, 1366, 1920]) {
     const alt = []
     for (const sinImg of [true, false]) { const p = await abrir(r, { w, h: 900, sinImg }); alt.push(await p.evaluate(() => [...document.querySelectorAll('main .MuiCard-root')].map(e => Math.round(e.getBoundingClientRect().height)))); await p.cerrar() }
     di('LOGOS', r, w, 'crecen', alt[0].map((a, i) => alt[1][i] - a).join(','), 'suma', alt[1].reduce((a, b) => a + b, 0))
@@ -78,7 +79,7 @@ await paso('ancho', async () => {
 })
 await paso('axe', async () => {
   let n = 0
-  for (const r of [...RUTAS, '/no-existe']) for (const idioma of ['es', 'en']) for (const tema of ['light', 'dark']) for (const [w, h] of [[390, 844], [1366, 768]]) {
+  for (const r of [...RUTAS, '/no-existe'].filter(x => !P[1] || x === P[1])) for (const idioma of ['es', 'en']) for (const tema of ['light', 'dark']) for (const [w, h] of [[390, 844], [1366, 768]]) {
     const p = await abrir(r, { w, h, idioma, tema }); await p.evaluate(AXE)
     const x = await p.evaluate(() => axe.run(document, { rules: { 'target-size': { enabled: true } } })); n++
     const v = x.violations.map(z => [z.id, z.nodes.length, z.nodes[0].html.slice(0, 160)]), cd = x.incomplete.filter(z => z.id === 'color-contrast').flatMap(z => z.nodes).length
@@ -91,7 +92,7 @@ await paso('axe', async () => {
 })
 await paso('desborde', async () => {
   let malos = 0, n = 0
-  for (const r of [...RUTAS, '/no-existe']) for (const idioma of ['es', 'en']) for (const [w, h] of [[320, 640], [390, 844], [600, 900], [844, 390], [1024, 768], [1200, 800], [1366, 768], [1920, 1080]]) {
+  for (const r of [...RUTAS, '/no-existe'].filter(x => !P[1] || x === P[1])) for (const idioma of ['es', 'en']) for (const [w, h] of [[320, 640], [390, 844], [600, 900], [844, 390], [1024, 768], [1200, 800], [1366, 768], [1920, 1080]]) {
     const p = await abrir(r, { w, h, idioma }); n++
     const m = await p.evaluate(() => { const w = document.documentElement.clientWidth, l = []; if (document.documentElement.scrollWidth > w) l.push('pagina ' + document.documentElement.scrollWidth); for (const e of document.querySelectorAll('body *')) { const c = getComputedStyle(e); if (c.visibility === 'hidden' || c.display === 'none' || e.closest('.MuiDrawer-root')) continue; const b = e.getBoundingClientRect(); if (b.width && b.left > -9000 && (b.right > w + 1 || b.left < -1)) l.push(e.tagName + ' ' + e.textContent.slice(0, 30)); if (e.matches('.MuiButton-root') && b.height > 60) l.push('boton partido ' + e.textContent) } return l.slice(0, 5) })
     if (m.length) { malos++; di('DESBORDE', r, idioma, w, m) }

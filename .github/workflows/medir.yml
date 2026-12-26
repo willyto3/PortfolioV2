@@ -13,6 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         nombre: [antes, despues]
+        parte: [portada, rutas, nombres, letra, ancho, cajon, tema, foto, readme, 'logos:/experiencia', 'logos:/estudios', 'logos:/herramientas', 'logos:/proyectos', 'axe:/', 'axe:/experiencia', 'axe:/estudios', 'axe:/herramientas', 'axe:/proyectos', 'axe:/no-existe', 'desborde:/', 'desborde:/experiencia', 'desborde:/estudios', 'desborde:/herramientas', 'desborde:/proyectos', 'desborde:/no-existe']
     steps:
       - uses: actions/checkout@v7
         with: { path: m, persist-credentials: false }
@@ -29,4 +30,4 @@ jobs:
         run: npm init -y >/dev/null && npm i --no-audit --no-fund puppeteer-core axe-core
       - working-directory: m/medicion
         run: node pendientes.mjs
-        env: { NOMBRE: '${{ matrix.nombre }}', DIST: ../../sitio/dist }
+        env: { NOMBRE: '${{ matrix.nombre }}', PARTE: '${{ matrix.parte }}', DIST: ../../sitio/dist }
