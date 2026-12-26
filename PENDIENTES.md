@@ -39,19 +39,6 @@ se corrigieron en #70 y los de foco y lista del menú, en #68.
       Estudios y «Gerencia de Proyectos» en la portada y los buscadores. El título
       del SENA también varía: «Tecnológica» y «técnica». Va el del diploma.
 
-### Código y documentos
-
-- [ ] **Cambiar de idioma también fija el tema.** `store.js` guarda todo el
-      estado, y el sitio deja de seguir el tema del dispositivo.
-- [ ] **La guía promete una vista previa por página al compartir.** Lo que va tras
-      `#` no llega a quien la genera: siempre sale la de la portada.
-- [ ] **Las pruebas no detectan que `index.html` se separe de los textos,** y la
-      portada sigue sin límite de longitud.
-- [ ] **Guía y comentarios desactualizados:** el ejemplo de `Secciones` va sin
-      `titulo`, y `theme.js` habla de una placa y de unos `.jpg` que ya no se usan.
-- [ ] **Actualizar `semver`,** que solo se usa en desarrollo.
-- [ ] **README.** Qué es el sitio, enlace, captura y cómo arrancarlo.
-
 ---
 
 ## Para recuperar las URLs propias

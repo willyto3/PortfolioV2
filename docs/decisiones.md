@@ -21,6 +21,7 @@ fecha es la del commit.
 | 2026-12-25 | En oscuro las superficies no llevan la capa clara de MUI: `MuiPaper` va con `backgroundImage: 'none'` | Con ella los contrastes anotados en `theme.js` no eran los reales, y el borde de los chips quedaba en 2,61:1 | #73 |
 | 2026-12-25 | La portada reserva el alto del idioma más largo (`StableHeight`), no el ancho de cada chip | Con el ancho reservado había huecos en los chips, y sin reservar el alto la tarjeta se movía 12 px al cambiar de idioma | #73 |
 | 2026-12-24 | Al cambiar de página el foco pasa al contenido (`main`), también desde el menú del teléfono | Se quedaba en el enlace pulsado: con «Siguiente», al pie de la página nueva | #68 |
+| 2026-12-25 | El tema solo se guarda cuando se elige con el botón | Se guardaba también al cambiar de idioma, y el sitio dejaba de seguir el del dispositivo | #74 |
 | 2026-12-24 | Fira Sans se sirve desde `public/fuentes`, no desde Google Fonts | La hoja de Google retrasaba el primer pintado unos 0,7 s en un teléfono con red lenta | #68 |
 | 2026-12-23 | El repo se trabaja solo entre las dos cuentas de Willy, `[personal]` y `[team]`. Los commits de las dos van con el autor Willy Corzo | Así queda cerrado con qué autor se firma | #66 |
 | 2026-12-23 | Todo cambio entra a `main` por pull request y se une con el visto bueno de Willy, también los de Dependabot. `main` no lleva protección en GitHub | Un push a `main` publica el sitio. Willy descartó la protección el 22 de diciembre | #66 |
