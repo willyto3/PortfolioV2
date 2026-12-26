@@ -46,7 +46,7 @@ export const es = {
     '/experiencia': {
       titulo: 'Experiencia Profesional | Willy Corzo',
       descripcion:
-        'Más de 18 años en el sector de hidrocarburos: medición y transferencia de custodia en Applus+, Ecopetrol, SGS, Intertek, OTI e Inspectorate.',
+        'Más de 18 años en hidrocarburos: medición y transferencia de custodia en Applus+, SGS, Intertek, OTI e Inspectorate, y automatización de datos para Ecopetrol.',
     },
     '/estudios': {
       titulo: 'Formación Académica | Willy Corzo',
@@ -667,9 +667,10 @@ export const es = {
     aria: {
       telefono: 'Llamar por teléfono',
       email: 'Enviar correo',
-      linkedin: 'Abrir perfil de LinkedIn',
-      github: 'Abrir perfil de GitHub',
-      whatsapp: 'Abrir WhatsApp',
+      // Abren otra pestaña y lo dicen, como los demás enlaces externos
+      linkedin: 'Perfil de LinkedIn (se abre en otra pestaña)',
+      github: 'Perfil de GitHub (se abre en otra pestaña)',
+      whatsapp: 'WhatsApp (se abre en otra pestaña)',
     },
   },
 }
