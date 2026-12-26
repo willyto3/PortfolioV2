@@ -46,7 +46,7 @@ export const en = {
     '/experiencia': {
       titulo: 'Professional Experience | Willy Corzo',
       descripcion:
-        'Over 18 years in the hydrocarbon sector: measurement and custody transfer at Applus+, Ecopetrol, SGS, Intertek, OTI and Inspectorate.',
+        'Over 18 years in hydrocarbons: measurement and custody transfer at Applus+, SGS, Intertek, OTI and Inspectorate, and data automation for Ecopetrol.',
     },
     '/estudios': {
       titulo: 'Education | Willy Corzo',
@@ -207,10 +207,10 @@ export const en = {
       lugar: 'Bogotá D.C., Colombia',
       actividades: [
         'Coordinated 6 hydrocarbon inspection contracts simultaneously, leading and training a team of up to 50 people.',
-        'Managed procurement of goods and services for the best quality/cost ratio, with budget control.',
+        'Managed the procurement of goods and services for the best quality/cost ratio within budget, with fiscal responsibility.',
         'Managed the budget process and operating cost control of the contracts.',
         'Prepared terms of reference and contract documentation for procuring goods and services.',
-        'Evaluated and negotiated with suppliers, tracking corporate performance indicators.',
+        'Carried out technical evaluations of suppliers and negotiated with them, tracking corporate performance indicators.',
         'Planned and carried out audits of hydrocarbon transport systems.',
         'Handled and responded to claims.',
         'Developed the Nómina program in Excel VBA for payroll control and overtime surcharge calculation.',
@@ -311,7 +311,7 @@ export const en = {
         fondoOscuro: 'sena.B.webp',
         grado: 'Technological Specialization',
         tipo: 'formal',
-        descripcion: 'Specialization in implementation and quality management systems for testing and calibration laboratories under the requirements of the NTC-ISO/IEC 17025 standard.',
+        descripcion: 'Specialization in implementing and managing quality systems for testing and calibration laboratories under the requirements of the NTC-ISO/IEC 17025 standard.',
         tesis: null,
       },
       {
@@ -657,7 +657,7 @@ export const en = {
   contacto: {
     email: 'ing.willy.corzo@gmail.com',
     telefono: '+57 301 789 3883',
-    whatsapp: 'https://api.whatsapp.com/send?phone=573017893883&text=I%27d%20like%20to%20know%20more%20about%20your%20r%C3%A9sum%C3%A9',
+    whatsapp: 'https://api.whatsapp.com/send?phone=573017893883&text=Hi%2C%20Willy.%20I%20saw%20your%20website%20and%20I%27d%20like%20to%20know%20more%20about%20your%20r%C3%A9sum%C3%A9.',
     linkedin: 'https://www.linkedin.com/in/ing-quimico-willy-corzo/',
     github: 'https://github.com/willyto3',
   },
@@ -667,9 +667,10 @@ export const en = {
     aria: {
       telefono: 'Call phone number',
       email: 'Send email',
-      linkedin: 'Open LinkedIn profile',
-      github: 'Open GitHub profile',
-      whatsapp: 'Open WhatsApp',
+      // They open a new tab and say so, like every other external link
+      linkedin: 'LinkedIn profile (opens in a new tab)',
+      github: 'GitHub profile (opens in a new tab)',
+      whatsapp: 'WhatsApp (opens in a new tab)',
     },
   },
 }

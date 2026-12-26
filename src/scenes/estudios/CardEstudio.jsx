@@ -54,7 +54,8 @@ const CardEstudio = ({
         <Box
           sx={{
             width: { xs: '100%', sm: '9rem' },
-            height: { xs: '8rem', sm: 'auto' },
+            // Alto fijo: con auto, la tarjeta crecia al llegar el logo
+            height: '8rem',
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
@@ -88,7 +89,9 @@ const CardEstudio = ({
             px: { xs: '1rem', sm: 0 }
           }}>
           <Typography variant='h2' component='h3' color='primary' sx={{
-            fontSize: 'clamp(1.2rem, 2vw, 1.5rem)'
+            fontSize: 'clamp(1.2rem, 2vw, 1.5rem)',
+            // MUI da peso 300 a h2: el titulo era lo mas fino de la tarjeta
+            fontWeight: 'bold'
           }}>
             {estudio}
           </Typography>

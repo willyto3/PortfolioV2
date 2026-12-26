@@ -45,7 +45,8 @@ const LayoutPublic = () => {
   useTransicionIdioma()
   return (
     <ThemeProvider theme={theme}>
-      <CssBaseline />
+      {/* enableColorScheme: la barra de desplazamiento sigue el tema */}
+      <CssBaseline enableColorScheme />
       <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
         {/* Oculto hasta recibir foco por tabulacion: evita recorrer el menu
             entero en cada pagina antes de llegar al contenido */}

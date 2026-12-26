@@ -1,13 +1,12 @@
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import Button from '@mui/material/Button'
-import { useNavigate } from 'react-router-dom'
+import { Link as RouterLink } from 'react-router-dom'
 
 import { useT } from '../../locales/useT'
 
 const Error404 = () => {
   const t = useT()
-  const navigate = useNavigate()
 
   return (
     <Box
@@ -49,7 +48,8 @@ const Error404 = () => {
       <Button
         variant='contained'
         size='large'
-        onClick={() => navigate('/')}
+        component={RouterLink}
+        to='/'
         sx={{ mt: '2rem', px: '2rem', py: '0.75rem', fontSize: '1rem' }}
       >
         {t.error404.boton}
