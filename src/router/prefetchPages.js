@@ -1,6 +1,6 @@
 // Descarga las paginas partidas cuando la actual ya cargo y el navegador esta
-// libre, para no ver el circulo de carga al pasar de una a otra. Pesan de 1 a
-// 9 kB cada una.
+// libre, para que al pasar de una a otra no haya que esperar a la red. Pesan de
+// 1 a 9 kB cada una.
 //
 // Un fallo aqui no se avisa ni recarga: si la pagina hace falta, la pide de
 // nuevo cargarPagina, que si lo trata.
