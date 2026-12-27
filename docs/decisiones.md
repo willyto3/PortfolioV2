@@ -17,6 +17,7 @@ fecha es la del commit.
 
 | Fecha | Decisión | Motivo | Referencia |
 |---|---|---|---|
+| 2026-12-27 | Las secciones de Estudios, Herramientas y Proyectos van a todo el ancho por debajo de `md` (900 px); desde ahí siguen en 10 de 12 columnas | A 500 px quedaban 40 px vacíos por lado | #76 |
 | 2026-12-25 | Las rutas se comparan con `useCurrentPath`, no con `useLocation` | El router abre igual `/experiencia/` y `/Experiencia`, y al compararlas tal cual salían como 404 | #73 |
 | 2026-12-25 | En oscuro las superficies no llevan la capa clara de MUI: `MuiPaper` va con `backgroundImage: 'none'` | Con ella los contrastes anotados en `theme.js` no eran los reales, y el borde de los chips quedaba en 2,61:1 | #73 |
 | 2026-12-25 | La portada reserva el alto del idioma más largo (`StableHeight`), no el ancho de cada chip | Con el ancho reservado había huecos en los chips, y sin reservar el alto la tarjeta se movía 12 px al cambiar de idioma | #73 |
