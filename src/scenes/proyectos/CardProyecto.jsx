@@ -75,7 +75,9 @@ const CardProyecto = ({ nombre, lugar, imagen, descripcion, tecnologias, url }) 
             alignItems: 'center',
             justifyContent: 'space-between',
             gap: '0.5rem',
-            px: { xs: '1rem', sm: 0 }
+            // A la derecha, el mismo margen que el texto de debajo
+            pl: { xs: '1rem', sm: 0 },
+            pr: '1rem'
           }}>
           <Box sx={{ minWidth: 0 }}>
             <Typography variant='h2' component='h3' color='primary' sx={{
