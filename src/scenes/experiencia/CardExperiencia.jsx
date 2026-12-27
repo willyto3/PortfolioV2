@@ -101,6 +101,9 @@ const CardExperiencia = ({
         flexDirection: 'column',
         width: '100%',
         height: '100%',
+        // Las unicas que pueden seguir en la hoja siguiente: enteras salia una
+        // por hoja, con media en blanco. Ni la cabecera ni una actividad se cortan.
+        '@media print': { breakInside: 'auto' },
       }}
     >
       {/* En PC la cabecera es una fila: logo, datos del cargo y logo del
@@ -110,7 +113,9 @@ const CardExperiencia = ({
         sx={{
           display: 'flex',
           flexDirection: { xs: 'column', lg: 'row' },
-          alignItems: { lg: 'center' }
+          alignItems: { lg: 'center' },
+          breakInside: 'avoid',
+          breakAfter: 'avoid'
         }}>
         <Box
           sx={{
@@ -232,7 +237,7 @@ const CardExperiencia = ({
       <CardContent sx={{ flex: '1 0 auto', pt: '0.5rem' }}>
         <Box component='ul' sx={{ listStyle: 'none', p: 0, m: 0 }}>
           {actividades.map(item => (
-            <Box component='li' key={item} sx={{ py: '2px' }}>
+            <Box component='li' key={item} sx={{ py: '2px', breakInside: 'avoid' }}>
               <InfoRow icon={CheckIcon} color={primary}>{item}</InfoRow>
             </Box>
           ))}
