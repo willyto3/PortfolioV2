@@ -101,9 +101,6 @@ const CardExperiencia = ({
         flexDirection: 'column',
         width: '100%',
         height: '100%',
-        // Las unicas que pueden seguir en la hoja siguiente: enteras salia una
-        // por hoja, con media en blanco. Ni la cabecera ni una actividad se cortan.
-        '@media print': { breakInside: 'auto' },
       }}
     >
       {/* En PC la cabecera es una fila: logo, datos del cargo y logo del
@@ -114,8 +111,8 @@ const CardExperiencia = ({
           display: 'flex',
           flexDirection: { xs: 'column', lg: 'row' },
           alignItems: { lg: 'center' },
-          breakInside: 'avoid',
-          breakAfter: 'avoid'
+          // En papel, el logo al lado: con el encima cabia un cargo por hoja
+          '@media print': { flexDirection: 'row', alignItems: 'center' }
         }}>
         <Box
           sx={{
@@ -126,7 +123,8 @@ const CardExperiencia = ({
             justifyContent: 'center',
             alignItems: 'center',
             flexShrink: 0,
-            p: { xs: '0.75rem', lg: '1rem' }
+            p: { xs: '0.75rem', lg: '1rem' },
+            '@media print': { width: '10rem', height: '7rem' }
           }}>
           {/* Caja comun para todos los logos: los anchos (Applus) y los altos
               (BV) ocupan lo mismo a la vista. La placa abraza el logo en vez
@@ -237,7 +235,7 @@ const CardExperiencia = ({
       <CardContent sx={{ flex: '1 0 auto', pt: '0.5rem' }}>
         <Box component='ul' sx={{ listStyle: 'none', p: 0, m: 0 }}>
           {actividades.map(item => (
-            <Box component='li' key={item} sx={{ py: '2px', breakInside: 'avoid' }}>
+            <Box component='li' key={item} sx={{ py: '2px' }}>
               <InfoRow icon={CheckIcon} color={primary}>{item}</InfoRow>
             </Box>
           ))}
