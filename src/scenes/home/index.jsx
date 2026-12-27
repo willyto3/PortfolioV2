@@ -8,7 +8,7 @@ const Home = () => {
   return (
     <Box sx={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', p: 2 }}>
       <Paper
-        elevation={2}
+        elevation={0}
         sx={{
           display: 'flex',
           // Foto y texto lado a lado desde md: en una tablet horizontal (1024 px)
@@ -20,7 +20,7 @@ const Home = () => {
           mx: 'auto',
           maxWidth: 1120,
           width: '100%',
-          // Igual que las tarjetas: el canto no puede depender solo de la sombra
+          // Igual que las tarjetas: borde y sin sombra
           border: theme => `1px solid ${theme.palette.bordeSuperficie}`,
         }}
       >

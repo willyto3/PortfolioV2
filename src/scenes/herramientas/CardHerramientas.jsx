@@ -2,23 +2,14 @@ import Box from '@mui/material/Box'
 import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import CardMedia from '@mui/material/CardMedia'
-import List from '@mui/material/List'
-import ListItem from '@mui/material/ListItem'
-import ListItemText from '@mui/material/ListItemText'
 import Typography from '@mui/material/Typography'
-import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord'
 import { useTheme } from '@mui/material'
+import BulletList from '../../components/BulletList'
 import { useT } from '../../locales/useT'
-
-// Media linea del texto (interlineado 1.43), para que la viñeta quede centrada
-// en el primer renglon a cualquier tamaño
-const TAMANO_LISTA = 'clamp(1rem, 1.5vw, 1.25rem)'
-const VINETA_ARRIBA = `calc(0.715 * ${TAMANO_LISTA})`
 
 const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento, anios, usos }) => {
   const t = useT()
   const theme = useTheme()
-  const primary = theme.palette.primary.main
 
   return (
     <Card
@@ -29,9 +20,6 @@ const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento,
         flexDirection: 'column',
         p: '1rem',
         mb: 0,
-        // El canto de la tarjeta no puede depender solo de la sombra
-        border: `1px solid ${theme.palette.bordeSuperficie}`,
-        borderTop: `4px solid ${primary}`,
       }}
     >
       {/* Igual que en Experiencia: desde sm la cabecera es una fila (icono,
@@ -91,10 +79,7 @@ const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento,
 
           {/* Nivel y anios, sin barra: un porcentaje sin escala no dice
               respecto a que, y la barra no tenia nombre accesible */}
-          <Typography variant='h4' component='p' sx={{
-            fontSize: 'clamp(0.875rem, 1.5vw, 1.25rem)',
-            mt: '0.4rem'
-          }}>
+          <Typography component='p' sx={{ mt: '0.25rem' }}>
             {conocimiento}
             {anios && (
               <Box component='span' sx={{ color: 'text.secondary' }}>
@@ -106,22 +91,10 @@ const CardHerramientas = ({ titulo, imagen, imagenOscura, parrafo, conocimiento,
       </Box>
 
       <CardContent sx={{ flex: 1, pt: '0.75rem', '&:last-child': { pb: '0.5rem' } }}>
-        <Typography variant='h4' component='p' sx={{
-          fontSize: 'clamp(1rem, 1.5vw, 1.25rem)'
-        }}>{parrafo}</Typography>
+        <Typography component='p'>{parrafo}</Typography>
 
         {usos?.length > 0 && (
-          <List dense disablePadding sx={{ mt: '0.5rem' }}>
-            {usos.map((uso, i) => (
-              <ListItem key={i} disablePadding sx={{ alignItems: 'flex-start' }}>
-                <FiberManualRecordIcon sx={{ fontSize: '0.5rem', mt: VINETA_ARRIBA, mr: '0.5rem', color: primary, flexShrink: 0 }} />
-                <ListItemText
-                  primary={uso}
-                  slotProps={{ primary: { sx: { fontSize: TAMANO_LISTA } } }}
-                />
-              </ListItem>
-            ))}
-          </List>
+          <BulletList items={usos} sx={{ mt: '0.5rem' }} />
         )}
       </CardContent>
     </Card>

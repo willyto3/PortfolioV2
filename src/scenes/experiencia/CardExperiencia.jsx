@@ -37,13 +37,8 @@ const InfoRow = ({ icon: Icon, children, color }) => (
     <Icon fontSize='small' sx={{ color, mt: '2px', flexShrink: 0 }} />
     <Typography
       component='span'
-      sx={{
-        // 16px tambien en movil: es el texto que se viene a leer. 64ch de
-        // Fira Sans son unos 75 caracteres por linea.
-        fontSize: '1rem',
-        lineHeight: 1.5,
-        maxWidth: '64ch'
-      }}>
+      // 64ch de Fira Sans son unos 75 caracteres por linea
+      sx={{ maxWidth: '64ch' }}>
       {children}
     </Typography>
   </Box>
@@ -104,17 +99,8 @@ const CardExperiencia = ({
       sx={{
         display: 'flex',
         flexDirection: 'column',
-        // El canto de la tarjeta no puede depender solo de la sombra
-        border: `1px solid ${theme.palette.bordeSuperficie}`,
-        borderTop: `4px solid ${primary}`,
         width: '100%',
         height: '100%',
-        transition: 'box-shadow 0.2s ease, transform 0.2s ease',
-        '&:hover': {
-          boxShadow: 6,
-          transform: 'translateY(-2px)',
-        },
-        '@media (prefers-reduced-motion: reduce)': { '&:hover': { transform: 'none' } },
       }}
     >
       {/* En PC la cabecera es una fila: logo, datos del cargo y logo del

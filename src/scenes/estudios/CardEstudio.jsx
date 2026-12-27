@@ -3,19 +3,11 @@ import Card from '@mui/material/Card'
 import CardContent from '@mui/material/CardContent'
 import CardMedia from '@mui/material/CardMedia'
 import Chip from '@mui/material/Chip'
-import List from '@mui/material/List'
-import ListItem from '@mui/material/ListItem'
-import ListItemText from '@mui/material/ListItemText'
 import Typography from '@mui/material/Typography'
 import AccessTimeIcon from '@mui/icons-material/AccessTime'
-import FiberManualRecordIcon from '@mui/icons-material/FiberManualRecord'
 import { useTheme } from '@mui/material'
+import BulletList from '../../components/BulletList'
 import { useT } from '../../locales/useT'
-
-// Media linea del texto (interlineado 1.43), para que la viñeta quede centrada
-// en el primer renglon a cualquier tamaño
-const TAMANO_LISTA = 'clamp(1rem, 1.3vw, 1.1rem)'
-const VINETA_ARRIBA = `calc(0.715 * ${TAMANO_LISTA})`
 
 const CardEstudio = ({
   institucion, estudio, fecha, fondo, fondoOscuro, grado,
@@ -24,7 +16,6 @@ const CardEstudio = ({
 }) => {
   const t = useT()
   const theme = useTheme()
-  const primary = theme.palette.primary.main
   const labels = t.estudiosUI.labels
 
   return (
@@ -36,9 +27,6 @@ const CardEstudio = ({
         flexDirection: 'column',
         p: '1rem',
         mb: 0,
-        // El canto de la tarjeta no puede depender solo de la sombra
-        border: `1px solid ${theme.palette.bordeSuperficie}`,
-        borderTop: `4px solid ${primary}`,
       }}
     >
       {/* Igual que en Experiencia: desde sm la cabecera es una fila (logo y
@@ -95,12 +83,8 @@ const CardEstudio = ({
           }}>
             {estudio}
           </Typography>
-          <Typography variant='h3' component='p' sx={{
-            fontSize: 'clamp(1rem, 2vw, 1.5rem)'
-          }}>{grado}</Typography>
-          <Typography variant='h3' component='p' sx={{
-            fontSize: 'clamp(1rem, 2vw, 1.5rem)'
-          }}>{institucion}</Typography>
+          <Typography component='p'>{grado}</Typography>
+          <Typography component='p'>{institucion}</Typography>
 
           <Box
             sx={{
@@ -115,7 +99,7 @@ const CardEstudio = ({
               component='p'
               sx={{
                 color: 'text.secondary',
-                fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)'
+                fontSize: 'clamp(0.85rem, 1.3vw, 1rem)'
               }}>
               {fecha}
             </Typography>
@@ -126,13 +110,13 @@ const CardEstudio = ({
                   alignItems: 'center',
                   gap: '0.25rem'
                 }}>
-                <AccessTimeIcon sx={{ fontSize: 'clamp(0.85rem, 1.5vw, 1.1rem)', color: 'text.secondary' }} />
+                <AccessTimeIcon sx={{ fontSize: '1rem', color: 'text.secondary' }} />
                 <Typography
                   variant='h4'
                   component='p'
                   sx={{
                     color: 'text.secondary',
-                    fontSize: 'clamp(0.85rem, 1.5vw, 1.25rem)'
+                    fontSize: 'clamp(0.85rem, 1.3vw, 1rem)'
                   }}>
                   {duracion}
                 </Typography>
@@ -144,23 +128,15 @@ const CardEstudio = ({
 
       <CardContent sx={{ flex: 1, pt: '0.5rem', '&:last-child': { pb: '0.5rem' } }}>
         {descripcion && (
-          <Typography
-            variant='h4'
-            component='p'
-            sx={{
-              fontSize: 'clamp(1rem, 1.5vw, 1.25rem)',
-              mt: '0.5rem'
-            }}>
+          <Typography component='p' sx={{ mt: '0.5rem' }}>
             {descripcion}
           </Typography>
         )}
 
         {tesis && (
           <Typography
-            variant='h4'
             component='p'
             sx={{
-              fontSize: 'clamp(1rem, 1.3vw, 1.1rem)',
               mt: '0.5rem',
               color: 'text.secondary',
               fontStyle: 'italic'
@@ -178,27 +154,15 @@ const CardEstudio = ({
         {logros?.length > 0 && (
           <>
             <Typography
-              variant='h4'
               component='p'
               sx={{
                 color: 'text.secondary',
                 mt: '0.5rem',
-                fontSize: 'clamp(1rem, 1.3vw, 1.1rem)',
                 fontWeight: 'bold'
               }}>
               {labels.logros}
             </Typography>
-            <List dense disablePadding>
-              {logros.map((logro, i) => (
-                <ListItem key={i} disablePadding sx={{ alignItems: 'flex-start' }}>
-                  <FiberManualRecordIcon sx={{ fontSize: '0.5rem', mt: VINETA_ARRIBA, mr: '0.5rem', color: primary, flexShrink: 0 }} />
-                  <ListItemText
-                    primary={logro}
-                    slotProps={{ primary: { sx: { fontSize: TAMANO_LISTA, color: 'text.secondary' } } }}
-                  />
-                </ListItem>
-              ))}
-            </List>
+            <BulletList items={logros} color='text.secondary' />
           </>
         )}
 

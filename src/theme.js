@@ -62,10 +62,8 @@ export const themeSettings = mode => {
       // coincide con background.paper y no se nota.
       placaLogo: '#FFFFFF',
       // La pagina y la tarjeta solo distan 1.05:1 en claro y 1.21:1 en oscuro,
-      // asi que hoy el canto de las tarjetas existe unicamente por la sombra de
-      // elevacion: con sombras desactivadas o contraste forzado, la estructura
-      // de la pagina desaparece. Este borde lo hace explicito sin tocar los
-      // fondos: 1.78:1 sobre la tarjeta clara y 2.56:1 sobre la oscura.
+      // asi que el canto de las tarjetas lo da este borde, sin sombra: 1.78:1
+      // sobre la tarjeta clara y 2.56:1 sobre la oscura.
       bordeSuperficie: mode === 'dark' ? colorTokens.grey[500] : colorTokens.grey[200],
       ...(mode === 'dark'
         ? {
@@ -150,9 +148,12 @@ export const themeSettings = mode => {
       },
       // Los pesos que se cargan son 300, 400 y 700: el 500 de MUI salia a 400
       button: { fontWeight: 700 },
+      // El texto que se viene a leer, igual en todas las paginas: 16 px, y 18
+      // desde 1536 px de ancho
       body1: {
-        fontSize: 'clamp(0.95rem, 1vw, 1.125rem)',
-        lineHeight: 1.6,
+        fontSize: '1rem',
+        lineHeight: 1.5,
+        '@media (min-width: 1536px)': { fontSize: '1.125rem' },
       },
     },
     components: {
@@ -168,6 +169,10 @@ export const themeSettings = mode => {
           '@media (prefers-reduced-motion: reduce)': {
             '*, *::before, *::after': { transitionDuration: '0.01ms !important' },
           },
+          // En papel, ningun titulo queda solo al final de una hoja
+          '@media print': {
+            'h1, h2, h3': { breakAfter: 'avoid' },
+          },
         },
       },
       // En oscuro MUI aclara cada superficie segun su elevacion. Sin esa capa,
@@ -175,6 +180,17 @@ export const themeSettings = mode => {
       // de este archivo son las que se ven.
       MuiPaper: {
         styleOverrides: { root: { backgroundImage: 'none' } },
+      },
+      // Borde y nada mas: con sombra o con una franja de color parecian botones,
+      // y no abren nada. En papel, una tarjeta no se parte entre dos hojas.
+      MuiCard: {
+        defaultProps: { elevation: 0 },
+        styleOverrides: {
+          root: ({ theme }) => ({
+            border: `1px solid ${theme.palette.bordeSuperficie}`,
+            '@media print': { breakInside: 'avoid' },
+          }),
+        },
       },
       MuiButtonBase: {
         styleOverrides: {
