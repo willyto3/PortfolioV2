@@ -25,7 +25,7 @@ jobs:
         working-directory: sitio
         run: git -c user.name=x -c user.email=x@x merge --no-edit origin/feat/mejoras-visibles
       - working-directory: sitio
-        run: npm ci && npm run build && (npm run lint; npm test 2>&1 | grep -E 'not ok|^# ' ; true)
+        run: npm ci && npm run build; npm run lint || true; npm test 2>&1 | grep -E 'not ok|^# ' || true
       - working-directory: m/medicion
         run: npm init -y >/dev/null && npm i --no-audit --no-fund puppeteer-core axe-core
       - working-directory: m/medicion
