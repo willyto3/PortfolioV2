@@ -72,6 +72,7 @@ propio pull request.
 | Al imprimir sale el tema claro, sin barra, pie ni botones, con el nombre y el contacto arriba | #79 |
 | La primera visita abre en el idioma del navegador. Los buscadores reciben siempre el español | #79 |
 | Icono propio al agregar el sitio a la pantalla de inicio del iPhone | #79 |
+| «Ver proyecto» va a la derecha del nombre en las tarjetas de Proyectos. Si no caben los dos, baja debajo del nombre | #82 |
 
 ## Del 27 de septiembre al 16 de diciembre de 2026
 
