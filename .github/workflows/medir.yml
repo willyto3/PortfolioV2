@@ -6,27 +6,28 @@ on:
 permissions:
   contents: read
 jobs:
-  publicado:
+  medir:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        parte: [portada, rutas, nombres, letra, ancho, cajon, tema, foto, 'desborde:/', 'desborde:/experiencia', 'desborde:/proyectos', 'axe:/', 'axe:/estudios']
+        nombre: [antes, despues]
+        parte: [portada, secciones, foto, 'axe:/', 'axe:/estudios', 'axe:/herramientas', 'axe:/proyectos', 'desborde:/', 'desborde:/estudios', 'desborde:/herramientas', 'desborde:/proyectos']
     steps:
       - uses: actions/checkout@v7
         with: { path: m, persist-credentials: false }
+      - uses: actions/checkout@v7
+        with: { path: sitio, ref: main, fetch-depth: 0, persist-credentials: false }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - name: Esperar la version nueva
-        run: |
-          for i in $(seq 1 24); do
-            curl -sS "https://www.willycorzo.com/?v=$GITHUB_RUN_ID$i" -o h; js=$(grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' h | head -1)
-            curl -sS "https://www.willycorzo.com$js" -o j; grep -q 'modeChosen' j && { echo "## NUEVA $js"; break; }; sleep 10
-          done
-          echo "## RAIZ $(curl -sS -D - https://www.willycorzo.com/ -o h0 | grep -iE '^(age|cache-control|cf-cache)' | tr -d '\r' | tr '\n' ' ') $(grep -oE '/assets/index-[A-Za-z0-9_-]+\.js' h0)"
+      - if: matrix.nombre == 'despues'
+        working-directory: sitio
+        run: git -c user.name=x -c user.email=x@x merge --no-edit origin/fix/maestria-buscadores-ancho
+      - working-directory: sitio
+        run: npm ci && npm run lint && npm test && npm run build && npm audit || true
       - working-directory: m/medicion
         run: npm init -y >/dev/null && npm i --no-audit --no-fund puppeteer-core axe-core
       - working-directory: m/medicion
         run: node pendientes.mjs
-        env: { NOMBRE: publicado, PARTE: '${{ matrix.parte }}', URL_BASE: 'https://www.willycorzo.com' }
+        env: { NOMBRE: '${{ matrix.nombre }}', PARTE: '${{ matrix.parte }}', DIST: ../../sitio/dist }

@@ -77,6 +77,13 @@ await paso('letra', async () => {
 await paso('ancho', async () => {
   for (const w of [1366, 1536, 1920, 2560]) { const p = await abrir('/experiencia', { w, h: 1080 }); di('ANCHO', w, await p.evaluate(() => { const c = document.querySelector('main .MuiCard-root').getBoundingClientRect(); const t = Math.max(...[...document.querySelectorAll('main .MuiCard-root')[0].querySelectorAll('li span')].map(e => e.getBoundingClientRect().right)); return { izq: Math.round(c.left), ancho: Math.round(c.width), vacio: Math.round(c.right - t), vaciopct: Math.round(100 * (c.right - t) / c.width) } })); await p.cerrar() }
 })
+await paso('secciones', async () => {
+  for (const r of ['/estudios', '/herramientas', '/proyectos']) for (const w of [320, 360, 390, 412, 500, 600, 768, 844, 899, 900, 1024, 1366, 1920]) {
+    const p = await abrir(r, { w, h: 900 })
+    di('SECCIONES', r, w, await p.evaluate(() => { const c = [...document.querySelectorAll('main .MuiCard-root')].map(e => e.getBoundingClientRect()); return { izq: Math.round(Math.min(...c.map(b => b.left))), der: Math.round(document.documentElement.clientWidth - Math.max(...c.map(b => b.right))), ancho: Math.round(c[0].width), cols: new Set(c.map(b => Math.round(b.left))).size, pagina: document.documentElement.scrollWidth, alto: document.documentElement.scrollHeight } }))
+    await p.cerrar()
+  }
+})
 await paso('axe', async () => {
   let n = 0
   for (const r of [...RUTAS, '/no-existe'].filter(x => !P[1] || x === P[1])) for (const idioma of ['es', 'en']) for (const tema of ['light', 'dark']) for (const [w, h] of [[390, 844], [1366, 768]]) {
@@ -92,7 +99,7 @@ await paso('axe', async () => {
 })
 await paso('desborde', async () => {
   let malos = 0, n = 0
-  for (const r of [...RUTAS, '/no-existe'].filter(x => !P[1] || x === P[1])) for (const idioma of ['es', 'en']) for (const [w, h] of [[320, 640], [390, 844], [600, 900], [844, 390], [1024, 768], [1200, 800], [1366, 768], [1920, 1080]]) {
+  for (const r of [...RUTAS, '/no-existe'].filter(x => !P[1] || x === P[1])) for (const idioma of ['es', 'en']) for (const [w, h] of [[320, 640], [390, 844], [412, 915], [500, 900], [600, 900], [844, 390], [1024, 768], [1200, 800], [1366, 768], [1920, 1080]]) {
     const p = await abrir(r, { w, h, idioma }); n++
     const m = await p.evaluate(() => { const w = document.documentElement.clientWidth, l = []; if (document.documentElement.scrollWidth > w) l.push('pagina ' + document.documentElement.scrollWidth); for (const e of document.querySelectorAll('body *')) { const c = getComputedStyle(e); if (c.visibility === 'hidden' || c.display === 'none' || e.closest('.MuiDrawer-root')) continue; const b = e.getBoundingClientRect(); if (b.width && b.left > -9000 && (b.right > w + 1 || b.left < -1)) l.push(e.tagName + ' ' + e.textContent.slice(0, 30)); if (e.matches('.MuiButton-root') && b.height > 60) l.push('boton partido ' + e.textContent) } return l.slice(0, 5) })
     if (m.length) { malos++; di('DESBORDE', r, idioma, w, m) }
@@ -117,7 +124,7 @@ await paso('tema', async () => {
   await p.evaluate(() => [...document.querySelectorAll('header button')].filter(b => b.offsetParent).slice(-1)[0].click()); await esp(300); di('TEMA tras pulsar boton', await f())
   await p.reload({ waitUntil: 'networkidle0' }); di('TEMA recargado, elegido', await f()); await p.cerrar()
 })
-const FOTOS = [['/', 1366, 768, 1, 'en', 'light'], ['/', 1366, 768, 1, 'es', 'dark'], ['/', 390, 844, 1.5, 'es', 'dark'], ['/experiencia', 1920, 1080, 1, 'es', 'light'], ['/experiencia', 1536, 864, 1, 'en', 'dark'], ['/estudios', 1366, 768, 1, 'es', 'dark'], ['/estudios', 390, 844, 1.5, 'es', 'light'], ['/herramientas', 1366, 768, 1, 'en', 'light'], ['/proyectos', 1366, 768, 1, 'en', 'dark'], ['/proyectos', 390, 844, 1.5, 'es', 'light']]
+const FOTOS = [['/', 1366, 768, 1, 'es', 'light'], ['/', 390, 844, 1.5, 'es', 'light'], ['/estudios', 1366, 768, 1, 'es', 'light'], ['/estudios', 390, 844, 1.5, 'es', 'light'], ['/herramientas', 390, 844, 1.5, 'es', 'dark'], ['/proyectos', 390, 844, 1.5, 'en', 'light'], ['/estudios', 500, 900, 1.5, 'es', 'light']]
 for (const [r, w, h, d, idioma, tema] of FOTOS) await paso('foto', async () => { const p = await abrir(r, { w, h, d, idioma, tema }); await foto(p, `${r === '/' ? 'inicio' : r.slice(1)}-${w}-${tema}-${idioma}`); await p.cerrar() })
 if (N === 'despues') await paso('readme', async () => { const p = await abrir('/', { w: 1280, h: 820 }); await foto(p, 'README', { quality: 82 }); await p.cerrar() })
 await nav.close(); process.exit(0)
