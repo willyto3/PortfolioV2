@@ -137,6 +137,7 @@ const CardExperiencia = ({
               height: 'auto',
               maxWidth: { xs: '10rem', lg: '100%' },
               maxHeight: { xs: '7rem', lg: '7rem' },
+              '@media print': { maxWidth: '100%', maxHeight: '5rem' },
               ...(logo.necesitaPlaca && {
                 backgroundColor: placa,
                 borderRadius: 1,
@@ -154,7 +155,8 @@ const CardExperiencia = ({
             flex: 1,
             minWidth: 0,
             px: { xs: '1rem', lg: '0.5rem' },
-            pt: { xs: 0, lg: '1rem' }
+            pt: { xs: 0, lg: '1rem' },
+            '@media print': { pt: '0.75rem' }
           }}>
           <Typography
             variant='h3'
