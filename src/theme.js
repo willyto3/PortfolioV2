@@ -148,12 +148,12 @@ export const themeSettings = mode => {
       },
       // Los pesos que se cargan son 300, 400 y 700: el 500 de MUI salia a 400
       button: { fontWeight: 700 },
-      // El texto que se viene a leer, igual en todas las paginas: 16 px, y 18
-      // desde 1536 px de ancho
+      // El texto que se viene a leer, igual en todas las paginas: 16 px hasta
+      // 1536 px de ancho y de ahi sube a 18. Con clamp y no con @media: la media
+      // query ganaba al fontSize de sx y agrandaba tambien el pie.
       body1: {
-        fontSize: '1rem',
+        fontSize: 'clamp(1rem, 0.25rem + 0.78vw, 1.125rem)',
         lineHeight: 1.5,
-        '@media (min-width: 1536px)': { fontSize: '1.125rem' },
       },
     },
     components: {

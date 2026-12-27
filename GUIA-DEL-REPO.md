@@ -116,7 +116,7 @@ theme.palette.neutral.dark    // text color
 theme.palette.primary.main    // blue accent
 ```
 
-Main text is `body1` (the `Typography` default) with no `fontSize` of its own: 16 px, 18 from 1536 px. Card borders come from `MuiCard` in `theme.js`; there are no shadows on cards.
+Main text is `body1` (the `Typography` default) with no `fontSize` of its own: 16 px, growing to 18 on screens wider than 1536 px. Card borders come from `MuiCard` in `theme.js`; there are no shadows on cards.
 
 Cards sit on `background.paper`, which is `#1F2937` in dark mode. MUI's elevation overlay is turned off in `theme.js`, so that is the color on screen. Any asset that is essentially black or essentially white will disappear in one of the two themes. Three patterns exist for this:
 

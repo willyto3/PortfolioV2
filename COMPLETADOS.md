@@ -59,7 +59,7 @@ propio pull request.
 | Qué quedó | PR |
 |---|---|
 | Las tarjetas llevan solo un borde: sin franja de color, sin sombra y quietas al pasar el puntero | #79 |
-| El texto principal mide lo mismo en todas las páginas: 16 px, y 18 en pantallas de 1536 px o más | #79 |
+| El texto principal mide lo mismo en todas las páginas: 16 px, y hasta 18 en pantallas de más de 1536 px | #79 |
 | Sección de idiomas en Estudios: español nativo e inglés B2, como en el CV | #79 |
 | Al imprimir sale el tema claro, sin barra, pie ni botones, con el nombre y el contacto arriba | #79 |
 | La primera visita abre en el idioma del navegador. Los buscadores reciben siempre el español | #79 |
