@@ -1,21 +1,20 @@
-import { useEffect, useState } from 'react'
-import { flushSync } from 'react-dom'
+import { useSyncExternalStore } from 'react'
 
-// Verdadero mientras el navegador prepara la impresion. flushSync porque la hoja
-// se arma nada mas terminar beforeprint: un cambio en cola llegaria tarde.
-export const usePrinting = () => {
-  const [printing, setPrinting] = useState(false)
+let printing = false
 
-  useEffect(() => {
-    const start = () => flushSync(() => setPrinting(true))
-    const end = () => setPrinting(false)
-    window.addEventListener('beforeprint', start)
-    window.addEventListener('afterprint', end)
-    return () => {
-      window.removeEventListener('beforeprint', start)
-      window.removeEventListener('afterprint', end)
-    }
-  }, [])
-
-  return printing
+const subscribe = onChange => {
+  const start = () => { printing = true; onChange() }
+  const end = () => { printing = false; onChange() }
+  window.addEventListener('beforeprint', start)
+  window.addEventListener('afterprint', end)
+  return () => {
+    window.removeEventListener('beforeprint', start)
+    window.removeEventListener('afterprint', end)
+  }
 }
+const getSnapshot = () => printing
+
+// Verdadero mientras el navegador prepara la impresion. useSyncExternalStore y
+// no un estado: React lo pinta nada mas terminar beforeprint, antes de que el
+// navegador arme la hoja. Con un estado el cambio puede llegar tarde.
+export const usePrinting = () => useSyncExternalStore(subscribe, getSnapshot)
