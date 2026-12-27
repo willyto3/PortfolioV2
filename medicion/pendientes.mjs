@@ -128,9 +128,9 @@ await paso('idioma', async () => {
   }
 })
 await paso('texto', async () => {
-  for (const r of RUTAS) for (const w of [390, 768, 1366, 1536, 1920]) {
+  for (const r of RUTAS) for (const w of [390, 1366, 1536, 1920, 2560]) {
     const p = await abrir(r, { w, h: 900 })
-    di('TEXTO', r, w, await p.evaluate(() => { const m = {}; for (const e of document.querySelectorAll('main p, main span, main li')) { const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(); if (t.length < 40 || getComputedStyle(e).visibility === 'hidden') continue; const k = getComputedStyle(e).fontSize; m[k] = (m[k] ?? 0) + 1 } return { m, alto: document.documentElement.scrollHeight } }))
+    di('TEXTO', r, w, await p.evaluate(() => { const m = {}; for (const e of document.querySelectorAll('main p, main span, main li')) { const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(); if (t.length < 40 || getComputedStyle(e).visibility === 'hidden') continue; const k = getComputedStyle(e).fontSize; m[k] = (m[k] ?? 0) + 1 } return { m, pie: [...document.querySelectorAll('footer a span')].filter(e => e.offsetWidth).map(e => getComputedStyle(e).fontSize).join(), lugar: [...document.querySelectorAll('main .MuiCard-root p')].slice(0, 4).map(e => getComputedStyle(e).fontSize).join(), alto: document.documentElement.scrollHeight } }))
     await p.cerrar()
   }
 })
