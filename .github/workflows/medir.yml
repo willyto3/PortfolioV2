@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nombre: [antes, despues]
+        nombre: [despues, antes]
         parte: [boton]
     steps:
       - uses: actions/checkout@v7

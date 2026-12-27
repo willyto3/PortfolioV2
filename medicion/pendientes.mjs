@@ -68,12 +68,12 @@ await paso('nombres', async () => {
   }
 })
 await paso('boton', async () => {
-  for (const w of [320, 360, 375, 390, 412, 500, 600, 700, 768, 900, 1024, 1200, 1366, 1536, 1920]) for (const idioma of ['es', 'en']) {
+  for (const w of [320, 360, 375, 390, 412, 500, 600, 700, 768, 900, 1024, 1200, 1280, 1366, 1536, 1920]) for (const idioma of ['es', 'en']) {
     const p = await abrir('/proyectos', { w, h: 900, idioma })
     di('BOTON', w, idioma, await p.evaluate(() => { const b = document.querySelector('main .MuiCard-root .MuiButton-root'), c = b.closest('.MuiCard-root'), h = c.querySelector('h3'); const R = e => e.getBoundingClientRect(), r = document.createRange(); r.selectNodeContents(h); const n = R(r), x = R(b), k = R(c); return { desborde: document.documentElement.scrollWidth - innerWidth, tarjeta: Math.round(k.width), alLado: x.top < n.bottom && x.left >= n.right, hueco: Math.round(x.left - n.right), derecha: Math.round(k.right - x.right), textoDer: Math.round(k.right - R([...c.querySelectorAll('p')].at(-1)).right), lineasNombre: r.getClientRects().length, boton: [Math.round(x.width), Math.round(x.height)], cuantos: document.querySelectorAll('main .MuiCard-root .MuiButton-root').length } }), p.errores)
     await p.cerrar()
   }
-  for (const [w, d, tema] of [[1366, 1.5, 'light'], [390, 2, 'light'], [320, 2, 'dark']]) for (const idioma of ['es', 'en']) {
+  for (const [w, d, tema] of [[1366, 1.5, "light"], [1920, 1, "dark"], [1024, 1.5, "light"], [390, 2, "light"], [320, 2, 'dark']]) for (const idioma of ['es', 'en']) {
     const p = await abrir('/proyectos', { w, h: 900, d, idioma, tema }); await p.evaluate(AXE)
     di('AXE', w, tema, idioma, await p.evaluate(async () => (await axe.run()).violations.map(z => z.id)))
     await p.evaluate(() => { const c = document.querySelector('main .MuiCard-root .MuiButton-root').closest('.MuiCard-root'); c.dataset.f = 1; scrollTo(0, c.getBoundingClientRect().top + scrollY - 100) }); await esp(300)
