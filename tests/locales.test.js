@@ -4,6 +4,7 @@ import fs from 'node:fs'
 
 import { es } from '../src/locales/es.js'
 import { en } from '../src/locales/en.js'
+import { SUPPORTED_LANGUAGES } from '../src/store/browserLanguage.js'
 
 const publicDir = new URL('../public/', import.meta.url)
 const locales = { es, en }
@@ -144,6 +145,13 @@ test('schema.org nombra los estudios como la pagina de Estudios', () => {
     assert.equal(credentialCategory, tarjeta.grado)
     assert.ok([tarjeta.estudio, `${tarjeta.grado} en ${tarjeta.estudio}`].includes(name), name)
   }
+})
+
+// La lista de idiomas se escribe en tres sitios
+test('los idiomas del sitio son los mismos en la store, el menu y los textos', () => {
+  const index = fs.readFileSync(new URL('../src/locales/index.js', import.meta.url), 'utf8')
+  assert.deepEqual(es.nav.idiomas.map(i => i.codigo), SUPPORTED_LANGUAGES)
+  assert.ok(index.includes(`locales = { ${SUPPORTED_LANGUAGES.join(', ')} }`))
 })
 
 // Los datos de contacto tambien estan en schema.org y en el texto que se ve sin

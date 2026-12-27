@@ -72,14 +72,14 @@ const Secciones = ({ titulo, grupos, Tarjeta, getKey, anchoTarjeta = { xs: 12, l
         gap: '2rem',
         px: { xs: 1, sm: 2, md: 0 }
       }}>
-      {grupos.map(({ titulo, items }) => (
+      {/* Un grupo puede traer su propia tarjeta, clave y ancho */}
+      {grupos.map(grupo => (
         <Seccion
-          key={titulo}
-          titulo={titulo}
-          items={items}
+          key={grupo.titulo}
           Tarjeta={Tarjeta}
           getKey={getKey}
           anchoTarjeta={anchoTarjeta}
+          {...grupo}
         />
       ))}
     </Grid>
