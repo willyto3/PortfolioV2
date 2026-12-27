@@ -278,6 +278,11 @@ export const es = {
   estudios: {
     tituloFormales: 'Formación Académica',
     tituloCortos: 'Formación Complementaria',
+    tituloIdiomas: 'Idiomas',
+    idiomas: [
+      { idioma: 'Español', nivel: 'Nativo' },
+      { idioma: 'Inglés', nivel: 'B2, intermedio alto' },
+    ],
     tarjetas: [
       {
         institucion: 'Universidad Isabel I',

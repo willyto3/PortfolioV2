@@ -28,3 +28,11 @@ test('la imagen para compartir existe y mide lo que declara index.html', () => {
   assert.equal(String(ancho), meta('og:image:width'))
   assert.equal(String(alto), meta('og:image:height'))
 })
+
+// El iPhone agranda o recorta un icono de otra medida, y si falta pone una captura
+test('el icono del iPhone existe y mide 180 x 180', () => {
+  const ruta = html.match(/<link rel="apple-touch-icon" href="([^"]*)"/)[1]
+  const png = fs.readFileSync(new URL(`../public${ruta}`, import.meta.url))
+  assert.equal(png.readUInt32BE(0), 0x89504e47, 'no es un PNG')
+  assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [180, 180])
+})

@@ -8,10 +8,12 @@ import { Box, CircularProgress, CssBaseline, ThemeProvider, createTheme } from '
 import NavBar from '../components/NavBar'
 import { themeSettings } from '../theme'
 import Footer, { RESERVA_FOOTER } from '../components/Footer'
+import PrintHeader from '../components/PrintHeader'
 import Recorrido from '../components/Recorrido'
 // ? IMPORTACION DE MODULOS
 import { useCVStore } from '../store/store'
 import { useMetadatosRuta } from '../hooks/useMetadatosRuta'
+import { usePrinting } from '../hooks/usePrinting'
 import { useTransicionIdioma } from '../hooks/useTransicionIdioma'
 import { useT } from '../locales/useT'
 // Importacion de Componentes
@@ -37,7 +39,9 @@ const LayoutPublic = () => {
     contenidoRef.current?.focus({ preventScroll: true })
   }, [pathname])
   // Se hace uso de la Store
-  const mode = useCVStore(state => state.mode)
+  const chosenMode = useCVStore(state => state.mode)
+  // En papel siempre va el tema claro
+  const mode = usePrinting() ? 'light' : chosenMode
   const theme = useMemo(() => createTheme(themeSettings(mode)), [mode])
   // title, description, canonical, og:* y <html lang> segun la ruta y el idioma
   useMetadatosRuta()
@@ -47,7 +51,7 @@ const LayoutPublic = () => {
     <ThemeProvider theme={theme}>
       {/* enableColorScheme: la barra de desplazamiento sigue el tema */}
       <CssBaseline enableColorScheme />
-      <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', minHeight: '100vh', '@media print': { display: 'block', minHeight: 0 } }}>
         {/* Oculto hasta recibir foco por tabulacion: evita recorrer el menu
             entero en cada pagina antes de llegar al contenido */}
         <Box
@@ -70,13 +74,14 @@ const LayoutPublic = () => {
         </Box>
 
         <NavBar />
+        <PrintHeader />
         {/* pb reserva la altura del footer donde es fijo y no ocupa sitio en el flujo */}
         <Box
           component='main'
           id='contenido'
           ref={contenidoRef}
           tabIndex={-1}
-          sx={{ flex: 1, display: 'flex', flexDirection: 'column', pb: RESERVA_FOOTER, outline: 'none' }}
+          sx={{ flex: 1, display: 'flex', flexDirection: 'column', pb: RESERVA_FOOTER, outline: 'none', '@media print': { pb: 0 } }}
         >
           <Suspense
             fallback={

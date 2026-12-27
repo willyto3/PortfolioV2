@@ -17,6 +17,10 @@ fecha es la del commit.
 
 | Fecha | Decisión | Motivo | Referencia |
 |---|---|---|---|
+| 2026-12-27 | La primera visita abre en el idioma del navegador, o en español si no es ninguno de los dos. Los buscadores reciben siempre el español | El robot de Google usa un navegador en inglés: sin la excepción indexaría esa versión en la única dirección del sitio | #79 |
+| 2026-12-27 | Las tarjetas se separan de la página solo con el borde: sin sombra, sin franja de color y sin movimiento | Con el movimiento parecían botones, y no abren nada | #79 |
+| 2026-12-27 | El texto principal es `body1` en todas las páginas: 16 px, y hasta 18 en pantallas de más de 1536 px | En computador iba de 15 a 20 px según la página | #79 |
+| 2026-12-27 | En papel va siempre el tema claro, sin barra ni pie, con una línea de nombre y contacto | Sin esa línea la hoja no dice de quién es | #79 |
 | 2026-12-27 | Las secciones de Estudios, Herramientas y Proyectos van a todo el ancho por debajo de `md` (900 px); desde ahí siguen en 10 de 12 columnas | A 500 px quedaban 40 px vacíos por lado | #76 |
 | 2026-12-25 | Las rutas se comparan con `useCurrentPath`, no con `useLocation` | El router abre igual `/experiencia/` y `/Experiencia`, y al compararlas tal cual salían como 404 | #73 |
 | 2026-12-25 | En oscuro las superficies no llevan la capa clara de MUI: `MuiPaper` va con `backgroundImage: 'none'` | Con ella los contrastes anotados en `theme.js` no eran los reales, y el borde de los chips quedaba en 2,61:1 | #73 |

@@ -23,9 +23,6 @@ const CardProyecto = ({ nombre, lugar, imagen, descripcion, tecnologias, url }) 
         display: 'flex',
         flexDirection: 'column',
         p: '1rem',
-        // El canto de la tarjeta no puede depender solo de la sombra
-        border: `1px solid ${theme.palette.bordeSuperficie}`,
-        borderTop: `4px solid ${primary}`,
       }}
     >
       {/* Igual que Experiencia, Estudios y Herramientas: desde sm la cabecera
@@ -105,9 +102,7 @@ const CardProyecto = ({ nombre, lugar, imagen, descripcion, tecnologias, url }) 
       </Box>
 
       <CardContent sx={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '0.5rem', pt: '0.75rem', '&:last-child': { pb: '0.5rem' } }}>
-        <Typography variant='h4' component='p' sx={{
-          fontSize: 'clamp(1rem, 1.5vw, 1.15rem)'
-        }}>
+        <Typography component='p'>
           {descripcion}
         </Typography>
 

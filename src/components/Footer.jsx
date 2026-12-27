@@ -99,6 +99,7 @@ const Footer = () => {
         justifyContent: 'space-between',
         gap: 1,
         px: { xs: 0.5, sm: 2 },
+        '@media print': { display: 'none' },
       }}
     >
       {/* Contacto: en movil solo el icono, el texto entra a partir de sm */}

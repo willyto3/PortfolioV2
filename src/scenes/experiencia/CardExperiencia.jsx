@@ -37,13 +37,8 @@ const InfoRow = ({ icon: Icon, children, color }) => (
     <Icon fontSize='small' sx={{ color, mt: '2px', flexShrink: 0 }} />
     <Typography
       component='span'
-      sx={{
-        // 16px tambien en movil: es el texto que se viene a leer. 64ch de
-        // Fira Sans son unos 75 caracteres por linea.
-        fontSize: '1rem',
-        lineHeight: 1.5,
-        maxWidth: '64ch'
-      }}>
+      // 64ch de Fira Sans son unos 75 caracteres por linea
+      sx={{ maxWidth: '64ch' }}>
       {children}
     </Typography>
   </Box>
@@ -104,17 +99,8 @@ const CardExperiencia = ({
       sx={{
         display: 'flex',
         flexDirection: 'column',
-        // El canto de la tarjeta no puede depender solo de la sombra
-        border: `1px solid ${theme.palette.bordeSuperficie}`,
-        borderTop: `4px solid ${primary}`,
         width: '100%',
         height: '100%',
-        transition: 'box-shadow 0.2s ease, transform 0.2s ease',
-        '&:hover': {
-          boxShadow: 6,
-          transform: 'translateY(-2px)',
-        },
-        '@media (prefers-reduced-motion: reduce)': { '&:hover': { transform: 'none' } },
       }}
     >
       {/* En PC la cabecera es una fila: logo, datos del cargo y logo del
@@ -124,7 +110,9 @@ const CardExperiencia = ({
         sx={{
           display: 'flex',
           flexDirection: { xs: 'column', lg: 'row' },
-          alignItems: { lg: 'center' }
+          alignItems: { lg: 'center' },
+          // En papel, el logo al lado: con el encima cabia un cargo por hoja
+          '@media print': { flexDirection: 'row', alignItems: 'center' }
         }}>
         <Box
           sx={{
@@ -135,7 +123,8 @@ const CardExperiencia = ({
             justifyContent: 'center',
             alignItems: 'center',
             flexShrink: 0,
-            p: { xs: '0.75rem', lg: '1rem' }
+            p: { xs: '0.75rem', lg: '1rem' },
+            '@media print': { width: '10rem', height: '7rem' }
           }}>
           {/* Caja comun para todos los logos: los anchos (Applus) y los altos
               (BV) ocupan lo mismo a la vista. La placa abraza el logo en vez
@@ -148,6 +137,7 @@ const CardExperiencia = ({
               height: 'auto',
               maxWidth: { xs: '10rem', lg: '100%' },
               maxHeight: { xs: '7rem', lg: '7rem' },
+              '@media print': { maxWidth: '100%', maxHeight: '5rem' },
               ...(logo.necesitaPlaca && {
                 backgroundColor: placa,
                 borderRadius: 1,
@@ -165,7 +155,8 @@ const CardExperiencia = ({
             flex: 1,
             minWidth: 0,
             px: { xs: '1rem', lg: '0.5rem' },
-            pt: { xs: 0, lg: '1rem' }
+            pt: { xs: 0, lg: '1rem' },
+            '@media print': { pt: '0.75rem' }
           }}>
           <Typography
             variant='h3'

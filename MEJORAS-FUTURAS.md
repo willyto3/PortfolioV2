@@ -18,26 +18,12 @@ empezar.
   `excel.webp` en otras dos.
 - **Enlaces a las empresas en Experiencia** · **decisión pendiente**. Ninguna
   tarjeta enlaza al sitio de la empresa ni al del cliente.
-- **Sección de idiomas.** El inglés solo aparece como un curso.
 - **Quitar las definiciones de Herramientas** y dejar años y usos.
 - **Rust en Herramientas** · **decisión pendiente**. La Calculadora API está hecha
   con Rust y no aparece ahí.
 
-## Diseño
-
-- **Tarjetas más sobrias.** Sin franja superior, con borde o sombra pero no
-  ambos, y quietas al pasar el puntero: la de Experiencia sube 2 px y parece un
-  botón, pero no abre nada. Son las cuatro `Card*.jsx`.
-- **Un solo tamaño para el texto principal.** En el teléfono ya es de 16 px en
-  todas las páginas; en computador todavía cambia de una a otra.
-- **Icono para la pantalla de inicio del iPhone.** Solo hay `favicon.svg`; hace
-  falta un PNG de 180 × 180.
-- **Estilos para imprimir.** Hoy la barra, el pie y el tema oscuro irían al papel.
-
 ## Idiomas
 
-- **Abrir en el idioma del navegador** en la primera visita. Hoy abre siempre en
-  español.
 - **URL propia para el inglés** (`/en/...`) · **decisión pendiente**. `es` y `en`
   comparten dirección, así que Google no puede indexar la versión en inglés.
   Depende de recuperar las URLs propias y obliga a rediseñar la i18n.
