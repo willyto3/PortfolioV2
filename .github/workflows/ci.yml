@@ -5,6 +5,10 @@ on:
     branches: [main]
   pull_request:
 
+# Solo lee el codigo: nada de este flujo escribe en el repo
+permissions:
+  contents: read
+
 jobs:
   verificar:
     runs-on: ubuntu-latest

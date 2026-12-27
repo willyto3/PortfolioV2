@@ -8,15 +8,24 @@ import Error404 from '../scenes/error404'
 import ErrorPagina from '../scenes/errorPagina'
 import Home from '../scenes/home'
 import { cargarPagina } from './cargarPagina'
+import { prefetchPages } from './prefetchPages'
 
 // Home y el layout van en el bundle inicial porque son lo primero que se pinta.
-// El resto se parte en chunks: quien entra por la portada no descarga las
-// tarjetas de las otras cuatro paginas. LayoutPublic envuelve el Outlet en un
+// El resto se parte en chunks, que se descargan cuando el navegador queda libre
+// o al abrir la pagina, lo que pase antes. LayoutPublic envuelve el Outlet en un
 // Suspense, asi que la barra y el pie siguen visibles mientras llega el trozo.
-const Experiencia = lazy(cargarPagina(() => import('../scenes/experiencia')))
-const Estudios = lazy(cargarPagina(() => import('../scenes/estudios')))
-const Herramientas = lazy(cargarPagina(() => import('../scenes/herramientas')))
-const Proyectos = lazy(cargarPagina(() => import('../scenes/proyectos')))
+const pages = {
+  experiencia: () => import('../scenes/experiencia'),
+  estudios: () => import('../scenes/estudios'),
+  herramientas: () => import('../scenes/herramientas'),
+  proyectos: () => import('../scenes/proyectos'),
+}
+const Experiencia = lazy(cargarPagina(pages.experiencia))
+const Estudios = lazy(cargarPagina(pages.estudios))
+const Herramientas = lazy(cargarPagina(pages.herramientas))
+const Proyectos = lazy(cargarPagina(pages.proyectos))
+
+prefetchPages(Object.values(pages))
 
 // Funcion Router
 //

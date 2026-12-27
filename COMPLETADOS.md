@@ -32,6 +32,14 @@ propio pull request.
 | 21 dic | Reglas para trabajar entre dos y registro de decisiones | #47 |
 | 21 dic | Actualización de `react-router-dom`, `vite` y `@eslint-react/eslint-plugin` | #45 |
 
+### Mejoras técnicas del 27 de diciembre
+
+| Qué quedó | PR |
+|---|---|
+| Las otras páginas se descargan cuando el navegador queda libre, y la foto de la portada se pide a la vez que el JavaScript | #80 |
+| El CI declara que solo lee el repo | #80 |
+| Fuera el código y los logos sin uso. Los iconos de la barra se importan de uno en uno | #80 |
+
 ### Revisión completa del 24 de diciembre
 
 | Qué quedó | PR |

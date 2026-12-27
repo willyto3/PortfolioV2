@@ -1,4 +1,6 @@
-import { Close, DarkMode, LightMode } from '@mui/icons-material'
+import Close from '@mui/icons-material/Close'
+import DarkMode from '@mui/icons-material/DarkMode'
+import LightMode from '@mui/icons-material/LightMode'
 
 // ? IMPORTACION DE ELEMENTOS DE DISEÑO
 import AppBar from '@mui/material/AppBar'

@@ -30,21 +30,12 @@ empezar.
 
 ## Publicación y repo
 
-- **Descargar las otras páginas cuando el navegador esté libre.** Evita la espera
-  al pasar de una a otra.
-- **Precargar la foto de la portada.** Hoy se pide cuando ya corrió el JavaScript.
 - **Publicar solo si pasan las pruebas.** En Render, «After CI Checks Pass».
 - **Definir las cabeceras de respuesta en Render** y anotarlas en la guía.
-- **Declarar en `ci.yml` los permisos que usa,** `contents: read`.
-- **Borrar código sin uso:** `t` y `defaultLocale` en `locales/index.js`, tonos de
-  `theme.js`, `image` y `clientImage`, y el selector `app`.
-- **Importar los iconos de uno en uno en `NavBar.jsx`.** Solo acelera el arranque
-  en desarrollo.
 - **Borrar las ramas ya unidas.** GitHub puede hacerlo solo al unir.
 
-## Rendimiento y limpieza
+## Rendimiento
 
 - **Cargar solo el idioma activo** · **decisión pendiente**. Hoy se descargan
   siempre los dos. Ahorraría cerca de la mitad del archivo de textos, pero
   obliga a volver `useT` asíncrono.
-- **Borrar `Frontera.W.png` y `Frontera.B.png`** de `public/`: ya no se usan.
