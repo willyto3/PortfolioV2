@@ -64,39 +64,67 @@ const CardProyecto = ({ nombre, lugar, imagen, descripcion, tecnologias, url }) 
           />
         </Box>
 
+        {/* El boton va a la derecha del nombre. Si no caben los dos en la
+            fila, baja debajo del nombre en vez de partirlo. */}
         <Box
           sx={{
             flex: 1,
             minWidth: 0,
-            px: { xs: '1rem', sm: 0 }
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '0.5rem',
+            // A la derecha, el mismo margen que el texto de debajo
+            pl: { xs: '1rem', sm: 0 },
+            pr: '1rem'
           }}>
-          <Typography variant='h2' component='h3' color='primary' sx={{
-            fontSize: 'clamp(1.2rem, 2vw, 1.5rem)',
-            // MUI da peso 300 a h2: el titulo era lo mas fino de la tarjeta
-            fontWeight: 'bold'
-          }}>
-            {nombre}
-          </Typography>
+          <Box sx={{ minWidth: 0 }}>
+            <Typography variant='h2' component='h3' color='primary' sx={{
+              fontSize: 'clamp(1.2rem, 2vw, 1.5rem)',
+              // MUI da peso 300 a h2: el titulo era lo mas fino de la tarjeta
+              fontWeight: 'bold'
+            }}>
+              {nombre}
+            </Typography>
 
-          {lugar && (
-            <Box
-              sx={{
-                display: 'flex',
-                alignItems: 'flex-start',
-                gap: '6px',
-                color: 'text.secondary',
-                mt: '0.25rem'
-              }}>
-              <BusinessOutlinedIcon fontSize='small' sx={{ mt: '2px', flexShrink: 0 }} />
-              <Typography
-                component='p'
+            {lugar && (
+              <Box
                 sx={{
-                  fontSize: 'clamp(0.85rem, 1.3vw, 1rem)',
-                  lineHeight: 1.5
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  gap: '6px',
+                  color: 'text.secondary',
+                  mt: '0.25rem'
                 }}>
-                {lugar}
-              </Typography>
-            </Box>
+                <BusinessOutlinedIcon fontSize='small' sx={{ mt: '2px', flexShrink: 0 }} />
+                <Typography
+                  component='p'
+                  sx={{
+                    fontSize: 'clamp(0.85rem, 1.3vw, 1rem)',
+                    lineHeight: 1.5
+                  }}>
+                  {lugar}
+                </Typography>
+              </Box>
+            )}
+          </Box>
+
+          {url && (
+            <Button
+              variant='outlined'
+              size='small'
+              endIcon={<OpenInNewIcon />}
+              href={url}
+              target='_blank'
+              rel='noopener noreferrer'
+              aria-label={`${t.proyectosUI.verProyectoAria}: ${nombre}`}
+              // MUI dibuja el borde del outlined al 50% de alfa, por debajo del
+              // 3:1 que WCAG 1.4.11 pide al limite de un control.
+              sx={{ flexShrink: 0, borderColor: primary }}
+            >
+              {t.proyectosUI.verProyecto}
+            </Button>
           )}
         </Box>
       </Box>
@@ -105,23 +133,6 @@ const CardProyecto = ({ nombre, lugar, imagen, descripcion, tecnologias, url }) 
         <Typography component='p'>
           {descripcion}
         </Typography>
-
-        {url && (
-          <Button
-            variant='outlined'
-            size='small'
-            endIcon={<OpenInNewIcon />}
-            href={url}
-            target='_blank'
-            rel='noopener noreferrer'
-            aria-label={`${t.proyectosUI.verProyectoAria}: ${nombre}`}
-            // MUI dibuja el borde del outlined al 50% de alfa, por debajo del
-            // 3:1 que WCAG 1.4.11 pide al limite de un control.
-            sx={{ mt: '0.5rem', alignSelf: 'flex-start', borderColor: primary }}
-          >
-            {t.proyectosUI.verProyecto}
-          </Button>
-        )}
 
         {tecnologias?.length > 0 && (
           <Box
