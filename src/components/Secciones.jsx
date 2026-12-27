@@ -14,7 +14,8 @@ const Seccion = ({ titulo, items, Tarjeta, getKey, anchoTarjeta }) => {
   const theme = useTheme()
 
   return (
-    <Grid size={{ xs: 10 }}>
+    // En telefono todo el ancho, como Experiencia; desde md, 10 de 12 columnas
+    <Grid size={{ xs: 12, md: 10 }}>
       {/* Entre el titulo de la pagina (36 px) y el de las tarjetas (24 px) */}
       <Typography
         variant='h3'
@@ -68,7 +69,8 @@ const Secciones = ({ titulo, grupos, Tarjeta, getKey, anchoTarjeta = { xs: 12, l
         mb: '2rem',
         alignContent: 'center',
         justifyContent: 'center',
-        gap: '2rem'
+        gap: '2rem',
+        px: { xs: 1, sm: 2, md: 0 }
       }}>
       {grupos.map(({ titulo, items }) => (
         <Seccion

@@ -41,7 +41,7 @@ export const es = {
     '/': {
       titulo: 'Willy Corzo | Líder de Medición | Ingeniero Químico',
       descripcion:
-        'Willy Corzo, Ingeniero Químico y Máster en Gerencia de Proyectos: más de 18 años en hidrocarburos, con foco en medición y transferencia de custodia.',
+        'Ingeniero Químico y Máster en Project Management (Gerencia de Proyectos): más de 18 años en hidrocarburos, con foco en medición y transferencia de custodia.',
     },
     '/experiencia': {
       titulo: 'Experiencia Profesional | Willy Corzo',
@@ -51,7 +51,7 @@ export const es = {
     '/estudios': {
       titulo: 'Formación Académica | Willy Corzo',
       descripcion:
-        'Maestría en Gerencia de Proyectos (Universidad Isabel I), Ingeniería Química (Universidad del Atlántico) y especialización técnica en la norma ISO/IEC 17025.',
+        'Máster en Project Management (Gerencia de Proyectos), Ingeniería Química y especialización tecnológica en laboratorios de ensayo y calibración (ISO/IEC 17025).',
     },
     '/herramientas': {
       titulo: 'Herramientas y Tecnologías | Willy Corzo',
@@ -73,13 +73,15 @@ export const es = {
     roles: [
       'Líder de Medición y Fiscalización',
       'Ingeniero Químico',
-      'Máster en Gerencia de Proyectos',
+      // Sin la traduccion entre parentesis: en dos lineas, la portada reservaria
+      // ese alto para todos los cargos
+      'Máster en Project Management',
       'Especialista ISO/IEC 17025',
       'Automatización e Inteligencia de Datos',
       'Desarrollador Python y Power BI',
     ],
     bio: [
-      'Ingeniero Químico con Maestría en Gerencia de Proyectos y más de 18 años en el sector de hidrocarburos. Hoy soy Líder de Medición en Sabana Resources (con Applus+), donde trabajo en medición, fiscalización y transferencia de custodia bajo API MPMS, ASTM, ISO/IEC 17025 y la Resolución 40236 de 2022 del Ministerio de Minas y Energía.',
+      'Ingeniero Químico con Máster en Project Management (Gerencia de Proyectos) y más de 18 años en el sector de hidrocarburos. Hoy soy Líder de Medición en Sabana Resources (con Applus+), donde trabajo en medición, fiscalización y transferencia de custodia bajo API MPMS, ASTM, ISO/IEC 17025 y la Resolución 40236 de 2022 del Ministerio de Minas y Energía.',
       'Construyo las herramientas que mi trabajo necesita: programas de cálculo y balance para laboratorio e inspección, tableros de control en Power BI y un sistema de gestión metrológica en Python, desarrollado con apoyo de IA. Automatizo desde el problema, no desde la tecnología.',
     ],
     cta: {
@@ -280,10 +282,10 @@ export const es = {
       {
         institucion: 'Universidad Isabel I',
         fecha: 'En línea, España - 2020',
-        estudio: 'Project Management',
+        estudio: 'Project Management (Gerencia de Proyectos)',
         fondo: 'isabel.W.png',
         fondoOscuro: 'isabel.B.webp',
-        grado: 'Maestría',
+        grado: 'Máster',
         tipo: 'formal',
         descripcion: 'Posgrado enfocado en dirección y gestión de proyectos bajo el marco del PMI, con énfasis en liderazgo de equipos, planificación estratégica y control de costos en entornos complejos.',
         tesis: null,

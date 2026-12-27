@@ -17,30 +17,6 @@ medidas sin fecha son del 21 de diciembre de 2026, en el sitio publicado.
 
 ---
 
-## Estudios, Herramientas y Proyectos
-
-- [ ] **Ancho sin usar** · **decisión pendiente**. `Secciones.jsx` fija 10 de 12
-      columnas, así que las secciones ocupan el 83 % del ancho: a 500 px quedan
-      40 libres por lado. Comprobado el 22 de diciembre.
-
----
-
-## De la revisión del 24 de diciembre
-
-Una revisión de la página y su código encontró estos fallos menores. Los medios
-se corrigieron en #70 y los de foco y lista del menú, en #68.
-
-### Textos
-
-- [ ] **Desarrollador Web Full Stack** · **decisión pendiente**. La página ya no
-      lo dice, pero `index.html` sí, en palabras clave, `schema.org` y el texto
-      sin JavaScript. Tampoco nombra ahí Python, metrología ni API MPMS.
-- [ ] **Nombre de la maestría** · **decisión pendiente**. «Project Management» en
-      Estudios y «Gerencia de Proyectos» en la portada y los buscadores. El título
-      del SENA también varía: «Tecnológica» y «técnica». Va el del diploma.
-
----
-
 ## Para recuperar las URLs propias
 
 El sitio volvió al router de hash en `fd8262d` porque las rutas reales servían

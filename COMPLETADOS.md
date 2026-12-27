@@ -36,6 +36,9 @@ propio pull request.
 
 | Qué quedó | PR |
 |---|---|
+| La maestría se llama igual en toda la página, «Máster en Project Management (Gerencia de Proyectos)», como en el diploma y en el CV. El cargo que cambia en la portada va sin el paréntesis. La especialización del SENA es «tecnológica» también para los buscadores | #76 |
+| Los datos para buscadores y el texto sin JavaScript ya no dicen «Desarrollador Web Full Stack»: nombran medición de hidrocarburos, metrología, API MPMS y Python, como la página | #76 |
+| En el teléfono, Estudios, Herramientas y Proyectos usan todo el ancho | #76 |
 | Cambiar de idioma ya no fija el tema: mientras no se pulse el botón, cada visita sigue el del dispositivo. Quien ya tenía un tema guardado lo conserva | #74 |
 | README con qué es el sitio, captura y cómo arrancarlo | #74 |
 | Pruebas nuevas: `index.html` y los textos deben tener el mismo título, descripción y datos de contacto, y la portada también tiene límite de longitud. Guía y comentarios al día, `semver` a 6.3.2 y sin avisos en `npm audit` | #74 |
