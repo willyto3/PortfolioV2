@@ -84,6 +84,28 @@ await paso('secciones', async () => {
     await p.cerrar()
   }
 })
+await paso('red', async () => {
+  const med = a => a.sort((x, y) => x - y)[Math.floor(a.length / 2)]
+  for (const r of ['/', '/estudios']) {
+    const lcp = [], fotoIni = [], paso2 = []; let extra
+    for (let k = 0; k < 5; k++) {
+      const ctx = await nav.createBrowserContext(), p = await ctx.newPage(), avisos = [], pedidos = []
+      p.on('console', m => ['error', 'warn'].includes(m.type()) && avisos.push(m.text().slice(0, 160)))
+      p.on('request', q => pedidos.push(q.url().split('/').pop()))
+      await p.setViewport({ width: 390, height: 844, isMobile: true })
+      const c = await p.createCDPSession(); await c.send('Network.enable')
+      await c.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 }); await c.send('Emulation.setCPUThrottlingRate', { rate: 4 })
+      await p.evaluateOnNewDocument(() => { new PerformanceObserver(l => { window.lcp = l.getEntries().at(-1) }).observe({ type: 'largest-contentful-paint', buffered: true }) })
+      await p.goto(url(r), { waitUntil: 'load' }); await esp(5000)
+      const m = await p.evaluate(() => ({ lcp: Math.round(window.lcp?.startTime), que: window.lcp?.element?.tagName, foto: Math.round(performance.getEntriesByName(location.origin + '/WillyNegro.webp')[0]?.startTime ?? -1) }))
+      lcp.push(m.lcp); fotoIni.push(m.foto)
+      const t = await p.evaluate(async () => { const a = performance.now(); let giro = false; location.hash = '#/proyectos'; while (!document.querySelector('main .MuiCard-root h3')?.textContent.match(/Metrol|Measure|Laborat/)) { giro ||= !!document.querySelector('main .MuiCircularProgress-root'); await new Promise(requestAnimationFrame) } return [Math.round(performance.now() - a), giro] })
+      paso2.push(t[0]); extra = { que: m.que, giro: t[1], avisos, chunks: pedidos.filter(x => /\.js$/.test(x)).length, foto: pedidos.filter(x => x.startsWith('Willy')).length }
+      await ctx.close()
+    }
+    di('RED', r, 'LCP', med(lcp), lcp, 'inicio foto', med(fotoIni), 'pasar a Proyectos ms', med(paso2), extra)
+  }
+})
 await paso('imprimir', async () => {
   for (const r of RUTAS) for (const [tema, idioma, baja] of [['dark', 'es', true], ['dark', 'en', false]]) {
     const ctx = await nav.createBrowserContext(), p = baja ? await abrir(r, { tema, idioma }) : await ctx.newPage()
