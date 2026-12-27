@@ -92,12 +92,15 @@ Home and `LayoutPublic` ship in the initial bundle; the other four scenes are `R
 - `src/components/` — Shared components:
   - `NavBar.jsx`, `Footer.jsx`
   - `StableHeight.jsx` — a text block as tall as its tallest language, so the centered home page does not move when the language changes.
+  - `BulletList.jsx` — the dotted lists inside cards.
+  - `PrintHeader.jsx` — name and contact line, on paper only.
   - `Secciones.jsx` — the layout behind Estudios, Herramientas and Proyectos (see below). Also owns the `<h1>` of those three pages.
 - `src/hooks/useCurrentPath.js` — the current route as `nav.items` and `seo` write it. Compare routes with this hook, never with `useLocation()`: the router also opens `/experiencia/` and `/Experiencia`.
 - `src/hooks/useMetadatosRuta.js` — per-route document head (title, description, canonical, `og:*`, `robots`) plus `<html lang>`.
+- `src/hooks/usePrinting.js` — true while the browser prints; `LayoutPublic` uses it to force the light theme on paper.
 - `src/layout/LayoutPublic.jsx` — Theme provider setup, global layout.
 - `src/router/index.jsx` — `createHashRouter` with `LayoutPublic` as parent and scenes as children; the four non-home scenes are `React.lazy`.
-- `src/store/store.js` — Zustand store with `persist`; manages `mode` (dark/light) and `language` (`es`/`en`), saved to localStorage under key `'cv'`. `mode` is saved only once the visitor presses the theme button (`modeChosen`); until then every visit follows the device. Note `setMode` is a toggle and ignores any argument.
+- `src/store/store.js` — Zustand store with `persist`; manages `mode` (dark/light) and `language` (`es`/`en`), saved to localStorage under key `'cv'`. `mode` is saved only once the visitor presses the theme button (`modeChosen`); until then every visit follows the device. `language` starts as the browser's (`browserLanguage.js`), except for search engines, which always get Spanish. Note `setMode` is a toggle and ignores any argument.
 - `src/theme.js` — MUI theme factory. Primary color is the CV's blue (`#1F4E79` in light mode, `#8AB8E6` in dark mode). Exports `themeSettings(mode)` used in `LayoutPublic` with `useMemo`.
 - `src/locales/` — i18n source of truth (see below).
 - `public/` — Static assets, referenced by bare filename from the locales (e.g. `imagen: 'excel.webp'`). Profile photo is `WillyNegro.webp`. Logos are WebP, at most 480 × 336 px (three times the largest box they are shown in); two stay in PNG because WebP was heavier. `public/fuentes/` holds Fira Sans (300, 400, 700, Latin only, OFL): no request goes to Google Fonts.
@@ -112,6 +115,8 @@ theme.palette.neutral.light   // background color
 theme.palette.neutral.dark    // text color
 theme.palette.primary.main    // blue accent
 ```
+
+Main text is `body1` (the `Typography` default) with no `fontSize` of its own: 16 px, 18 from 1536 px. Card borders come from `MuiCard` in `theme.js`; there are no shadows on cards.
 
 Cards sit on `background.paper`, which is `#1F2937` in dark mode. MUI's elevation overlay is turned off in `theme.js`, so that is the color on screen. Any asset that is essentially black or essentially white will disappear in one of the two themes. Three patterns exist for this:
 
@@ -139,9 +144,9 @@ The `*UI` keys hold labels and headings; the matching plain key holds the data r
 
 The language switch is text (`ES | EN`), not flags: `nav.idiomas` lists each language named in its own tongue and is identical in both files. The active one is marked with `aria-pressed`.
 
-**The two locale files must stay structurally identical.** A key present in one and missing in the other crashes the page that reads it as soon as the user switches language. Both files currently expose 478 key paths.
+**The two locale files must stay structurally identical.** A key present in one and missing in the other crashes the page that reads it as soon as the user switches language. Both files currently expose 483 key paths.
 
-To add another language: create `locales/xx.js` with the same structure, import it in `locales/index.js`, and add it to the `locales` object. The active language is stored in Zustand (`language`) and toggled via `setLanguage(code)`.
+To add another language: create `locales/xx.js` with the same structure, import it in `locales/index.js`, add it to the `locales` object, and list its code in `SUPPORTED_LANGUAGES` (`store/browserLanguage.js`). The active language is stored in Zustand (`language`) and toggled via `setLanguage(code)`.
 
 ### The `Secciones` component
 
@@ -157,7 +162,9 @@ Estudios, Herramientas and Proyectos are all the same layout: a list of sections
 />
 ```
 
-`agruparPorCategoria` (exported from the same module) groups by an item's `categoria` field, preserving order. Estudios does not use it — it splits by `tipo` and builds its two groups by hand.
+A group may bring its own `Tarjeta`, `getKey` and `anchoTarjeta`, as the languages one in Estudios does.
+
+`agruparPorCategoria` (exported from the same module) groups by an item's `categoria` field, preserving order. Estudios does not use it — it splits by `tipo` and adds the languages by hand.
 
 Proyectos deliberately wraps at `md` while the other two wrap at `lg`, which is why the card width is a prop rather than a constant.
 
@@ -194,5 +201,6 @@ Vite config lives in `vite.config.mjs` (ESM).
   `<Typography fontSize=...>` is silently ignored now (no error, the style just
   disappears). Put them in `sx`. `Typography`'s own `color='primary'` still works.
 - Use `clamp()` for fluid font sizes.
-- `theme.js` turns off every transition under `prefers-reduced-motion: reduce`. A hover that moves something still needs its own rule, as in `CardExperiencia.jsx`.
-- No CSS modules or external CSS files (only `index.css` for the `@font-face` rules and root sizing).
+- `theme.js` turns off every transition under `prefers-reduced-motion: reduce`.
+- What must not reach paper hides itself with `'@media print': { display: 'none' }`.
+- No CSS modules or external CSS files (only `index.css` for the `@font-face` rules, root sizing and the print margin).

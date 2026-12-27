@@ -9,7 +9,7 @@ propio pull request.
 
 ---
 
-## 21 al 24 de diciembre de 2026
+## 21 al 27 de diciembre de 2026
 
 | Fecha | Qué quedó | PR |
 |---|---|---|
@@ -53,6 +53,17 @@ propio pull request.
 | El título de las tarjetas de Estudios, Herramientas y Proyectos va en negrita, y los botones, en un peso que sí se carga | #73 |
 | En modo oscuro la barra de desplazamiento es oscura, y las tarjetas, la barra y el menú son del color que dice `theme.js`, así que los contrastes anotados ahí son los reales | #73 |
 | Las tarjetas no crecen al llegar el logo. Experiencia no pasa de 1536 px de ancho: a 1920 px quedaba vacío un tercio de cada tarjeta. La portada no se mueve al cambiar de idioma y sus chips ya no tienen huecos | #73 |
+
+### Mejoras visibles del 27 de diciembre
+
+| Qué quedó | PR |
+|---|---|
+| Las tarjetas llevan solo un borde: sin franja de color, sin sombra y quietas al pasar el puntero | #79 |
+| El texto principal mide lo mismo en todas las páginas: 16 px, y 18 en pantallas de 1536 px o más | #79 |
+| Sección de idiomas en Estudios: español nativo e inglés B2, como en el CV | #79 |
+| Al imprimir sale el tema claro, sin barra, pie ni botones, con el nombre y el contacto arriba | #79 |
+| La primera visita abre en el idioma del navegador. Los buscadores reciben siempre el español | #79 |
+| Icono propio al agregar el sitio a la pantalla de inicio del iPhone | #79 |
 
 ## Del 27 de septiembre al 16 de diciembre de 2026
 
