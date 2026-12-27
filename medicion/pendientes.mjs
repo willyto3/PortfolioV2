@@ -84,14 +84,42 @@ await paso('secciones', async () => {
     await p.cerrar()
   }
 })
+await paso('imprimir', async () => {
+  for (const r of RUTAS) for (const [tema, idioma, baja] of [['dark', 'es', true], ['dark', 'en', false]]) {
+    const ctx = await nav.createBrowserContext(), p = baja ? await abrir(r, { tema, idioma }) : await ctx.newPage()
+    if (!baja) { await p.setViewport({ width: 1366, height: 768 }); await p.evaluateOnNewDocument((language, mode) => localStorage.setItem('cv', JSON.stringify({ state: { mode, language }, version: 1 })), idioma, tema); await p.goto(url(r), { waitUntil: 'networkidle0' }) }
+    const b = Buffer.from(await p.pdf({ format: 'Letter', preferCSSPageSize: false })).toString('base64')
+    for (let i = 0; i < b.length; i += 8000) console.log(`PDF ${N}-${r === '/' ? 'inicio' : r.slice(1)}-${idioma} ${b.slice(i, i + 8000)}`)
+    di('IMPRIMIR', r, idioma, 'pdf', b.length, 'tras imprimir', await p.evaluate(() => getComputedStyle(document.body).backgroundColor))
+    await ctx.close()
+  }
+})
+await paso('idioma', async () => {
+  for (const [nombre, idiomas, ua] of [['ingles', ['en-US', 'en']], ['espanol', ['es-CO', 'en']], ['portugues', ['pt-BR', 'en']], ['frances', ['fr-FR']], ['google', ['en-US'], 'Mozilla/5.0 (Linux; Android 6.0.1) AppleWebKit/537.36 Chrome/143.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)']]) {
+    const ctx = await nav.createBrowserContext(), p = await ctx.newPage()
+    const c = await p.createCDPSession()
+    await c.send('Emulation.setUserAgentOverride', { userAgent: ua ?? await nav.userAgent(), acceptLanguage: idiomas.join(',') })
+    await p.goto(url('/'), { waitUntil: 'networkidle0' })
+    di('IDIOMA', nombre, await p.evaluate(() => ({ lang: document.documentElement.lang, titulo: document.title, nav: navigator.languages, guardado: localStorage.getItem('cv') })))
+    if (nombre === 'ingles') { await idiomaA(p, 'es'); await esp(300); await p.reload({ waitUntil: 'networkidle0' }); di('IDIOMA elegido es y recargado', await p.evaluate(() => document.documentElement.lang)) }
+    await ctx.close()
+  }
+})
+await paso('texto', async () => {
+  for (const r of RUTAS) for (const w of [390, 768, 1366, 1536, 1920]) {
+    const p = await abrir(r, { w, h: 900 })
+    di('TEXTO', r, w, await p.evaluate(() => { const m = {}; for (const e of document.querySelectorAll('main p, main span, main li')) { const t = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').trim(); if (t.length < 40 || getComputedStyle(e).visibility === 'hidden') continue; const k = getComputedStyle(e).fontSize; m[k] = (m[k] ?? 0) + 1 } return { m, alto: document.documentElement.scrollHeight } }))
+    await p.cerrar()
+  }
+})
 await paso('axe', async () => {
   let n = 0
   for (const r of [...RUTAS, '/no-existe'].filter(x => !P[1] || x === P[1])) for (const idioma of ['es', 'en']) for (const tema of ['light', 'dark']) for (const [w, h] of [[390, 844], [1366, 768]]) {
     const p = await abrir(r, { w, h, idioma, tema }); await p.evaluate(AXE)
     const x = await p.evaluate(() => axe.run(document, { rules: { 'target-size': { enabled: true } } })); n++
-    const v = x.violations.map(z => [z.id, z.nodes.length, z.nodes[0].html.slice(0, 160)]), cd = x.incomplete.filter(z => z.id === 'color-contrast').flatMap(z => z.nodes).length
+    const v = x.violations.map(z => [z.id, z.nodes.length, z.nodes[0].html.slice(0, 160)]), cd = x.incomplete.filter(z => z.id === 'color-contrast').flatMap(z => z.nodes).map(q => q.html.replace(/class="[^"]*"/, '').slice(0, 70) + ' ' + q.any[0]?.data?.messageKey)
     const peor = x.passes.flatMap(z => z.nodes.flatMap(q => q.any.map(a => a.data?.contrastRatio))).filter(Boolean).sort((a, b) => a - b)[0]
-    if (v.length || p.errores.length || cd) di('AXE', r, idioma, tema, w, 'fallas', v, 'contraste sin medir', cd, 'errores', p.errores)
+    if (v.length || p.errores.length || cd.length) di('AXE', r, idioma, tema, w, 'fallas', v, 'contraste sin medir', cd, 'errores', p.errores)
     if (r !== '/no-existe') di('CONTRASTE', r, idioma, tema, w, 'peor', peor ?? '-')
     await p.cerrar()
   }
@@ -124,7 +152,8 @@ await paso('tema', async () => {
   await p.evaluate(() => [...document.querySelectorAll('header button')].filter(b => b.offsetParent).slice(-1)[0].click()); await esp(300); di('TEMA tras pulsar boton', await f())
   await p.reload({ waitUntil: 'networkidle0' }); di('TEMA recargado, elegido', await f()); await p.cerrar()
 })
-const FOTOS = [['/', 1366, 768, 1, 'es', 'light'], ['/', 390, 844, 1.5, 'es', 'light'], ['/estudios', 1366, 768, 1, 'es', 'light'], ['/estudios', 390, 844, 1.5, 'es', 'light'], ['/herramientas', 390, 844, 1.5, 'es', 'dark'], ['/proyectos', 390, 844, 1.5, 'en', 'light'], ['/estudios', 500, 900, 1.5, 'es', 'light']]
+const FOTOS = [['/', 1366, 768, 1, 'es', 'light'], ['/', 1920, 1080, 1, 'es', 'dark'], ['/', 390, 844, 1.5, 'es', 'light'], ['/experiencia', 1366, 768, 1, 'es', 'light'], ['/experiencia', 1920, 1080, 1, 'es', 'dark'], ['/experiencia', 390, 844, 1.5, 'es', 'light'], ['/estudios', 1366, 768, 1, 'es', 'light'], ['/estudios', 390, 844, 1.5, 'es', 'light'], ['/herramientas', 1366, 768, 1, 'es', 'light'], ['/proyectos', 1366, 768, 1, 'en', 'dark'], ['/proyectos', 390, 844, 1.5, 'es', 'light']]
+await paso('final', async () => { for (const [w, h, d] of [[1366, 768, 1], [390, 844, 1.5]]) { const p = await abrir('/estudios', { w, h, d }); await p.evaluate(() => scrollTo(0, document.body.scrollHeight)); await esp(400); await foto(p, `estudios-final-${w}`); await p.cerrar() } })
 for (const [r, w, h, d, idioma, tema] of FOTOS) await paso('foto', async () => { const p = await abrir(r, { w, h, d, idioma, tema }); await foto(p, `${r === '/' ? 'inicio' : r.slice(1)}-${w}-${tema}-${idioma}`); await p.cerrar() })
 if (N === 'despues') await paso('readme', async () => { const p = await abrir('/', { w: 1280, h: 820 }); await foto(p, 'README', { quality: 82 }); await p.cerrar() })
 await nav.close(); process.exit(0)
