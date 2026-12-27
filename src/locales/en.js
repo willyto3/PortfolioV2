@@ -51,7 +51,7 @@ export const en = {
     '/estudios': {
       titulo: 'Education | Willy Corzo',
       descripcion:
-        'Master\'s in Project Management (Universidad Isabel I), Chemical Engineering (Universidad del Atlántico) and technical specialization in ISO/IEC 17025.',
+        'Master\'s in Project Management (Universidad Isabel I), Chemical Engineering (Universidad del Atlántico) and technological specialization in ISO/IEC 17025.',
     },
     '/herramientas': {
       titulo: 'Tools & Technologies | Willy Corzo',

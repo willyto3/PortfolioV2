@@ -133,6 +133,19 @@ test('index.html lleva el titulo y la descripcion de la portada', () => {
   }
 })
 
+// Cada estudio se escribe aparte en schema.org, y la maestria llego a tener dos
+// nombres distintos.
+test('schema.org nombra los estudios como la pagina de Estudios', () => {
+  const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8')
+  const json = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]
+  const persona = JSON.parse(json)['@graph'].find(n => n['@type'] === 'Person')
+  for (const { name, credentialCategory, recognizedBy } of persona.hasCredential) {
+    const tarjeta = es.estudios.tarjetas.find(c => c.institucion === recognizedBy.name)
+    assert.equal(credentialCategory, tarjeta.grado)
+    assert.ok([tarjeta.estudio, `${tarjeta.grado} en ${tarjeta.estudio}`].includes(name), name)
+  }
+})
+
 // Los datos de contacto tambien estan en schema.org y en el texto que se ve sin
 // JavaScript.
 test('index.html lleva los mismos datos de contacto que los textos', () => {
