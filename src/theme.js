@@ -1,30 +1,17 @@
-// color design tokens export
-export const colorTokens = {
+// Solo los tonos que se usan mas abajo
+const colorTokens = {
   grey: {
-    0: '#FFFFFF',
-    10: '#F6F6F6',
     50: '#F0F0F0',
     100: '#E0E0E0',
     200: '#C2C2C2',
-    300: '#A3A3A3',
-    400: '#858585',
     500: '#666666',
-    600: '#4D4D4D',
     700: '#333333',
-    800: '#1A1A1A',
-    900: '#0A0A0A',
-    1000: '#000000',
   },
   // Azul del CV maestro (#1F4E79), para que portafolio y hoja de vida se
   // lean como una sola marca.
   primary: {
     50: '#E8F0F8',
     100: '#BFD9F2',
-    200: '#8AB8E6',
-    300: '#5E95CC',
-    400: '#3A73AA',
-    500: '#1F4E79',
-    600: '#163A5A',
   },
 }
 
@@ -73,21 +60,16 @@ export const themeSettings = mode => {
             primary: {
               dark: AZUL_HOVER_OSCURO,
               main: AZUL_SOBRE_OSCURO,
-              light: colorTokens.primary[500],
               soft: AZUL_TENUE_OSCURO,
               onSoft: colorTokens.primary[100],
               softBorder: BORDE_TENUE_OSCURO,
             },
             neutral: {
               dark: colorTokens.grey[100],
-              main: colorTokens.grey[200],
-              mediumMain: colorTokens.grey[300],
-              medium: colorTokens.grey[400],
               light: colorTokens.grey[700],
             },
             background: {
               default: '#111827',
-              alt: '#1F2937',
               // Sin esto MUI usa su #121212, que contra el #111827 de la
               // pagina da 1.06:1 y deja la barra de navegacion invisible.
               paper: '#1F2937',
@@ -98,21 +80,16 @@ export const themeSettings = mode => {
             primary: {
               dark: AZUL_HOVER_CLARO,
               main: AZUL_SOBRE_CLARO,
-              light: colorTokens.primary[50],
               soft: colorTokens.primary[50],
               onSoft: AZUL_SOBRE_CLARO,
               softBorder: BORDE_TENUE_CLARO,
             },
             neutral: {
               dark: colorTokens.grey[700],
-              main: colorTokens.grey[500],
-              mediumMain: colorTokens.grey[400],
-              medium: colorTokens.grey[300],
               light: colorTokens.grey[50],
             },
             background: {
               default: '#F9FAFB',
-              alt: '#FFFFFF',
               paper: '#FFFFFF',
             },
           }),

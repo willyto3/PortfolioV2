@@ -11,6 +11,16 @@
     <link rel="preload" href="/fuentes/fira-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fuentes/fira-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
 
+    <!-- La foto de la portada, a la vez que el JS que la pinta. Solo si se entra
+         por la portada: en las demas paginas seria una descarga de mas -->
+    <script>
+      if (/^(#\/?)?$/.test(location.hash)) {
+        const photo = document.createElement('link')
+        Object.assign(photo, { rel: 'preload', as: 'image', href: '/WillyNegro.webp', fetchPriority: 'high' })
+        document.head.append(photo)
+      }
+    </script>
+
     <!-- SEO -->
     <title>Willy Corzo | Líder de Medición | Ingeniero Químico</title>
     <meta name="description" content="Ingeniero Químico y Máster en Project Management (Gerencia de Proyectos): más de 18 años en hidrocarburos, con foco en medición y transferencia de custodia." />

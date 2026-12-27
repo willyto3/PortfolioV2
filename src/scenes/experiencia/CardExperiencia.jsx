@@ -18,10 +18,10 @@ import { useT } from '../../locales/useT'
 // uno nuevo llega solo con la clara, en modo oscuro se sirve esa y ese caso
 // necesita la placa clara. Los que si tienen variante (Applus.B y companeros) son tinta
 // blanca y sobre una placa clara desapareceran, por eso no se aplica a todos.
-const pickByTheme = (mode, light, dark, fallback) => {
+const pickByTheme = (mode, light, dark) => {
   const propia = mode === 'dark' ? dark : light
   return {
-    src: propia || light || dark || fallback,
+    src: propia || light || dark,
     necesitaPlaca: !propia && mode === 'dark',
   }
 }
@@ -50,10 +50,8 @@ const InfoRow = ({ icon: Icon, children, color }) => (
 )
 
 const CardExperiencia = ({
-  image,
   imageLight,
   imageDark,
-  clientImage,
   clientImageLight,
   clientImageDark,
   clientAlt,
@@ -70,8 +68,8 @@ const CardExperiencia = ({
   const primary = theme.palette.primary.main
   const labels = t.experienciaUI.labels
 
-  const logo = pickByTheme(theme.palette.mode, imageLight, imageDark, image)
-  const logoCliente = pickByTheme(theme.palette.mode, clientImageLight, clientImageDark, clientImage)
+  const logo = pickByTheme(theme.palette.mode, imageLight, imageDark)
+  const logoCliente = pickByTheme(theme.palette.mode, clientImageLight, clientImageDark)
   const placa = theme.palette.placaLogo
 
   const imgCliente = logoCliente.src && (
