@@ -1,6 +1,8 @@
 import {create} from 'zustand'
 import { persist } from 'zustand/middleware'
 
+import { browserLanguage } from './browserLanguage.js'
+
 // Solo cuenta mientras el visitante no elija tema con el boton: desde ahi manda
 // lo guardado. Antes se forzaba 'dark' a todo el mundo, ignorando que el
 // sistema operativo ya expresa esta preferencia.
@@ -17,7 +19,7 @@ export const useCVStore = create(
       modeChosen: false,
       setMode: () =>
         set(state => ({ mode: state.mode === 'dark' ? 'light' : 'dark', modeChosen: true })),
-      language: 'es',
+      language: browserLanguage(),
       setLanguage: lang => set({ language: lang }),
     }),
     {
