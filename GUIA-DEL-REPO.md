@@ -84,7 +84,7 @@ CI runs lint, tests and build on every pull request.
 
 **Entry flow:** `main.jsx` → `RouterProvider` → `LayoutPublic` (wraps every page with NavBar + Footer + MUI ThemeProvider + a `Suspense` boundary) → page-level scene component via `<Outlet>`.
 
-Home and `LayoutPublic` ship in the initial bundle; the other four scenes are `React.lazy` chunks. Note the win is modest — the page chunks are 1–9 kB each because the content lives in the shared locales chunk (~129 kB), and MUI dominates the rest.
+Home and `LayoutPublic` ship in the initial bundle; the other four scenes are `React.lazy` chunks, downloaded in advance by `router/prefetchPages.js` once the browser is idle. Note the win is modest — the page chunks are 1–9 kB each because the content lives in the shared locales chunk (~129 kB), and MUI dominates the rest.
 
 ### Key directories
 
@@ -183,7 +183,7 @@ Per-route `<title>`, `<meta name="description">` and `og:*` are still set at run
 
 `Error404` is only the wildcard route. `ErrorPagina` is the `errorElement`, twice: on a pathless route inside `LayoutPublic`, so a page that fails to load or to render keeps the NavBar, Footer and theme; and on the root, for a failure in the layout itself.
 
-The four lazy pages go through `router/cargarPagina.js`. When a chunk does not arrive it reloads once if the server answers (a tab left open across a deploy asks for a file that no longer exists), and otherwise throws, so `ErrorPagina` offers «Reintentar». `React.lazy` caches the rejection: only a reload recovers that page. **A new lazy page must be wrapped in `cargarPagina` too.**
+The four lazy pages go through `router/cargarPagina.js`. When a chunk does not arrive it reloads once if the server answers (a tab left open across a deploy asks for a file that no longer exists), and otherwise throws, so `ErrorPagina` offers «Reintentar». `React.lazy` caches the rejection: only a reload recovers that page. **A new lazy page goes in the `pages` object of `router/index.jsx`, for `prefetchPages`, and must be wrapped in `cargarPagina` too.**
 
 Vite config lives in `vite.config.mjs` (ESM).
 
