@@ -41,7 +41,8 @@ const Recorrido = () => {
         justifyContent: 'center',
         gap: '0.75rem',
         px: '1rem',
-        pb: '2rem'
+        pb: '2rem',
+        '@media print': { display: 'none' }
       }}>
       <Button
         variant='outlined'

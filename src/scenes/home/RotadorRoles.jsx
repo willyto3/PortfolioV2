@@ -80,7 +80,12 @@ export function RotadorRoles() {
         ),
       )}
       <Fade in={visible || detenido} timeout={menosMovimiento ? 0 : FADE_MS}>
-        <Typography variant='h2' component='p' sx={estiloRol}>
+        <Typography
+          variant='h2'
+          component='p'
+          // En papel sale entero aunque se imprima en medio de un fundido
+          sx={{ ...estiloRol, '@media print': { opacity: '1 !important', visibility: 'visible !important' } }}
+        >
           {rolActual}
         </Typography>
       </Fade>

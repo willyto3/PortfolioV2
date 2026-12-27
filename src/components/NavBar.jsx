@@ -248,6 +248,7 @@ const NavBar = () => {
         // titulo y el aspa de cerrar del propio cajon. El cajon va encima.
         zIndex: theme => theme.zIndex.appBar,
         backgroundColor: 'background.paper',
+        '@media print': { display: 'none' },
       }}
     >
       <Toolbar sx={{ justifyContent: 'space-between' }}>

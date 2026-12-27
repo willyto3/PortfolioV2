@@ -107,7 +107,8 @@ const Presentacion = () => {
           columnGap: { xs: '0.5rem', sm: '0.75rem' },
           order: { xs: 1, md: 0 },
           mt: '1.25rem',
-          justifyContent: { xs: 'center', md: 'flex-start' }
+          justifyContent: { xs: 'center', md: 'flex-start' },
+          '@media print': { display: 'none' }
         }}>
         <Button
           variant='contained'
