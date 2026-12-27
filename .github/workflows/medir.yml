@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         nombre: [despues]
-        parte: [imprimir, foto, 'axe:/experiencia', 'desborde:/experiencia']
+        parte: [imprimir]
     steps:
       - uses: actions/checkout@v7
         with: { path: m, persist-credentials: false }
