@@ -17,6 +17,7 @@ fecha es la del commit.
 
 | Fecha | Decisión | Motivo | Referencia |
 |---|---|---|---|
+| 2026-12-28 | Cada pull request se une a `main` como un solo commit (squash), con el mensaje escrito a mano. Antes se usaba un commit de unión | Cada punto queda en una línea de `main`, se deshace de una vez y los trailers de la rama no llegan a `main`. A cambio, `main` pierde los pasos intermedios | #87 |
 | 2026-12-28 | La cuenta `[team]` lleva este repo y la `[personal]` no lo toca. Cada punto va en un issue con `[team]` al inicio del título | No repetir trabajo entre las dos cuentas | #85 |
 | 2026-12-27 | La primera visita abre en el idioma del navegador, o en español si no es ninguno de los dos. Los buscadores reciben siempre el español | El robot de Google usa un navegador en inglés: sin la excepción indexaría esa versión en la única dirección del sitio | #79 |
 | 2026-12-27 | Las tarjetas se separan de la página solo con el borde: sin sombra, sin franja de color y sin movimiento | Con el movimiento parecían botones, y no abren nada | #79 |

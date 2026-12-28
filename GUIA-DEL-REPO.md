@@ -51,9 +51,12 @@ la carpeta de Drive.
 ## Ramas y commits
 
 - `main` es producción: Render publica el sitio con cada push. Los cambios van en una rama corta
-  (`feat/`, `fix/`, `docs/`) y se unen a `main` desde el pull request en GitHub, con un commit de
-  unión, cuando Willy lo aprueba. GitHub no lo exige: `main` no lleva protección, por decisión de
-  Willy, así que la regla se cuida a mano.
+  (`feat/`, `fix/`, `docs/`) y se unen a `main` desde el pull request en GitHub cuando Willy lo
+  aprueba. GitHub no lo exige: `main` no lleva protección, por decisión de Willy, así que la regla se
+  cuida a mano.
+- Cada pull request entra a `main` como un solo commit («Squash and merge»). El mensaje se escribe a
+  mano, con las reglas del punto siguiente: el que propone GitHub junta los de la rama, con sus
+  trailers.
 - Commits en español, `tipo(alcance): mensaje`. Autor: Willy Corzo. **Sin trailers de atribución**
   (ni coautores ni enlaces a sesiones) ni menciones al asistente en código, docs o nombres de rama.
   El historial anterior se deja como está.
