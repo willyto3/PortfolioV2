@@ -7,9 +7,10 @@ cerrado en [`COMPLETADOS.md`](./COMPLETADOS.md) y las decisiones de código en
 
 ## Trabajo entre las dos cuentas
 
-Willy trabaja este repo desde dos cuentas, `[personal]` y `[team]`, cada una con su proyecto. Las
-conversaciones de una no se ven en la otra: lo que deban saber las dos queda en este repo o en la
-carpeta de Drive.
+Willy trabaja la hoja de vida y esta página desde dos cuentas, `[personal]` y `[team]`, cada una con su
+proyecto. Desde el 28 de diciembre de 2026, la cuenta `[team]` lleva este repo y la `[personal]` no lo
+toca. Las conversaciones de una no se ven en la otra: lo que deban saber las dos queda en este repo o en
+la carpeta de Drive.
 
 - **Dónde va cada cosa:** en este repo, el código, sus reglas y las decisiones de código. En la
   carpeta «Hoja de vida» de Drive, dentro de «01 Personal», el CV maestro, los documentos, las notas y
@@ -22,13 +23,13 @@ carpeta de Drive.
   falla y lo que falta comprobar; en `MEJORAS-FUTURAS.md`, las ideas que no urgen; en
   `COMPLETADOS.md`, lo cerrado. Lo pendiente sobre el contenido del CV va en la carpeta de Drive.
 - **Tareas:** antes de empezar un punto, abrir un issue, para no repetir trabajo. El título empieza por
-  `[personal]` o `[team]`, según la cuenta: las dos usan el mismo usuario de GitHub, así que la
-  asignación no dice cuál lo trabaja. El issue lleva solo el título y el enlace a la lista, sin copiar
-  el detalle, y lo cierra el pull request.
-- **Punto tomado:** un issue o pull request abierto quiere decir que una de las cuentas ya tiene ese
-  punto. La otra no lo toca.
+  `[team]`: las dos cuentas usan el mismo usuario de GitHub, así que la marca dice cuál lo trabaja. El
+  issue lleva solo el título y el enlace a la lista, sin copiar el detalle, y lo cierra el pull
+  request.
+- **Punto tomado:** un issue o pull request abierto quiere decir que ese punto ya se está trabajando en
+  otra conversación. No se empieza de nuevo.
 - **Cambios:** en una rama corta desde `main` y con pull request, que se une solo con el visto bueno de
-  Willy. Desde ninguna cuenta se hace push directo a `main`: ese push publica el sitio.
+  Willy. Nadie hace push directo a `main`: ese push publica el sitio.
 - **Al terminar:** en el mismo pull request, pasar el punto de su lista a `COMPLETADOS.md` y anotar las
   decisiones que la otra cuenta deba conocer: las de código, en `docs/decisiones.md`; las de
   contenido, en la carpeta de Drive.
@@ -52,7 +53,7 @@ carpeta de Drive.
 - `main` es producción: Render publica el sitio con cada push. Los cambios van en una rama corta
   (`feat/`, `fix/`, `docs/`) y se unen a `main` desde el pull request en GitHub, con un commit de
   unión, cuando Willy lo aprueba. GitHub no lo exige: `main` no lleva protección, por decisión de
-  Willy, así que cada cuenta cuida la regla.
+  Willy, así que la regla se cuida a mano.
 - Commits en español, `tipo(alcance): mensaje`. Autor: Willy Corzo. **Sin trailers de atribución**
   (ni coautores ni enlaces a sesiones) ni menciones al asistente en código, docs o nombres de rama.
   El historial anterior se deja como está.
