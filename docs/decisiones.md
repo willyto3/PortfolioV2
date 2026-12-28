@@ -1,8 +1,8 @@
 # Decisiones de código
 
-Lo que ya se decidió sobre el código y sigue vigente, para que las dos cuentas de Willy que trabajan
-en el repo partan de lo mismo. Las decisiones sobre el contenido de la hoja de vida van en la carpeta
-de Drive; el trabajo abierto, en [`PENDIENTES.md`](../PENDIENTES.md).
+Lo que ya se decidió sobre el código y sigue vigente, para que todo el que trabaje en el repo parta de
+lo mismo. Las decisiones sobre el contenido de la hoja de vida van en la carpeta de Drive; el trabajo
+abierto, en [`PENDIENTES.md`](../PENDIENTES.md).
 
 ## Cómo anotar una decisión
 
@@ -17,6 +17,7 @@ fecha es la del commit.
 
 | Fecha | Decisión | Motivo | Referencia |
 |---|---|---|---|
+| 2026-12-28 | La cuenta `[team]` lleva este repo y la `[personal]` no lo toca. Cada punto va en un issue con `[team]` al inicio del título | No repetir trabajo entre las dos cuentas | #85 |
 | 2026-12-27 | La primera visita abre en el idioma del navegador, o en español si no es ninguno de los dos. Los buscadores reciben siempre el español | El robot de Google usa un navegador en inglés: sin la excepción indexaría esa versión en la única dirección del sitio | #79 |
 | 2026-12-27 | Las tarjetas se separan de la página solo con el borde: sin sombra, sin franja de color y sin movimiento | Con el movimiento parecían botones, y no abren nada | #79 |
 | 2026-12-27 | El texto principal es `body1` en todas las páginas: 16 px, y hasta 18 en pantallas de más de 1536 px | En computador iba de 15 a 20 px según la página | #79 |
@@ -29,7 +30,7 @@ fecha es la del commit.
 | 2026-12-24 | Al cambiar de página el foco pasa al contenido (`main`), también desde el menú del teléfono | Se quedaba en el enlace pulsado: con «Siguiente», al pie de la página nueva | #68 |
 | 2026-12-25 | El tema solo se guarda cuando se elige con el botón | Se guardaba también al cambiar de idioma, y el sitio dejaba de seguir el del dispositivo | #74 |
 | 2026-12-24 | Fira Sans se sirve desde `public/fuentes`, no desde Google Fonts | La hoja de Google retrasaba el primer pintado unos 0,7 s en un teléfono con red lenta | #68 |
-| 2026-12-23 | El repo se trabaja solo entre las dos cuentas de Willy, `[personal]` y `[team]`. Los commits de las dos van con el autor Willy Corzo | Así queda cerrado con qué autor se firma | #66 |
+| 2026-12-23 | El repo se trabaja solo entre las dos cuentas de Willy, `[personal]` y `[team]`. Los commits de las dos van con el autor Willy Corzo. Quién lleva el repo, reemplazada por la de la cuenta `[team]` (#85), 2026-12-28; el autor sigue igual | Así queda cerrado con qué autor se firma | #66 |
 | 2026-12-23 | Todo cambio entra a `main` por pull request y se une con el visto bueno de Willy, también los de Dependabot. `main` no lleva protección en GitHub | Un push a `main` publica el sitio. Willy descartó la protección el 22 de diciembre | #66 |
 | 2026-12-22 | El cargo de la portada cambia cada 5 s entre seis y se pausa mientras el ratón está encima, sin botón. Con movimiento reducido se queda en el primero | Willy no quiere el botón a la vista. Con teclado y en pantalla táctil no hay forma de pausarlo | #62 |
 | 2026-12-22 | El cargo de la portada cambia cada 5 s entre seis, con un botón para pausarlo al final de la línea. Con movimiento reducido se queda en el primero, sin botón. Reemplazada por la del cargo sin botón (#62), 2026-12-22 | Willy lo prefiere así. El botón se alcanza con teclado y con el dedo, que era lo que faltaba | #60 |
