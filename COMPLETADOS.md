@@ -13,6 +13,8 @@ propio pull request.
 
 | Fecha | Qué quedó | PR |
 |---|---|---|
+| 28 dic | La guía dice que cada pull request se une a `main` como un solo commit | #87 |
+| 28 dic | Actualización de `zustand`, `vite`, `@vitejs/plugin-react`, `@eslint-react/eslint-plugin` y `globals` | #83 |
 | 28 dic | La guía y las decisiones dicen que la cuenta `[team]` lleva este repo y la `[personal]` no lo toca | #85 |
 | 24 dic | Medidos accesibilidad y velocidad con Lighthouse y Axe, con zoom al 200 %, movimiento reducido y teclado. En un teléfono simulado el primer pintado baja de 1,4 a 0,75 s y los logos pesan un 72 % menos. Corregidos el foco al cambiar de página, la lista del menú del teléfono, el nombre del botón «Ver proyecto» y las transiciones con movimiento reducido | #68 |
 | 23 dic | La guía y las decisiones hablan solo del trabajo entre las dos cuentas de Willy, y `main` queda sin protección en GitHub | #66 |
